@@ -10,7 +10,7 @@ interface RecentFilesWidgetProps {
   basePath?: "/app" | "/demo";
 }
 
-/** One-click resume for the student's 3 most recent Library PDFs. */
+/** One-click resume for recent Library PDFs. */
 export function RecentFilesWidget({
   basePath = "/app",
 }: RecentFilesWidgetProps) {
@@ -30,8 +30,8 @@ export function RecentFilesWidget({
     <HairlineCard className="flex flex-col justify-between p-5">
       <div>
         <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#c89b54]">
-            W-06 · RECENT FILES
+          <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#827b70]">
+            RECENT FILES
           </p>
           <Link
             href={`${basePath}/library`}
@@ -43,15 +43,12 @@ export function RecentFilesWidget({
 
         {recentPdfs.length === 0 ? (
           <div className="mt-4">
-            <p className="text-xs leading-relaxed text-[#827b70]">
-              No PDFs uploaded yet. Upload your notes in Library for quick
-              resume here.
-            </p>
+            <p className="text-xs text-[#827b70]">No PDFs uploaded.</p>
             <Link
               href={`${basePath}/library`}
               className="mt-3 inline-flex border border-[#2d2a25] bg-[#211f1b] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#f0eae0] hover:border-[#433e36]"
             >
-              + Upload PDF
+              + Upload
             </Link>
           </div>
         ) : (
@@ -69,8 +66,7 @@ export function RecentFilesWidget({
                       {pdf.file_name}
                     </p>
                     <p className="font-mono text-[9px] text-[#827b70]">
-                      {pdf.page_count} pages ·{" "}
-                      {pdf.is_scanned ? "Scanned" : "Searchable"}
+                      {pdf.page_count}p · {pdf.is_scanned ? "Scanned" : "Indexed"}
                     </p>
                   </div>
                 </div>

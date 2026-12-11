@@ -13,9 +13,9 @@ export default async function LoginPage({
 
   return (
     <AuthShell
-      codeLabel="ACCOUNT ACCESS"
+      codeLabel="LOG IN"
       title="Welcome back."
-      subtitle="Log in to open your syllabus ledger, sample papers, and PDF library."
+      subtitle="Enter your email and password."
     >
       <AuthForm mode="login" supabaseReady={isConfigured} nextPath={nextPath} />
     </AuthShell>

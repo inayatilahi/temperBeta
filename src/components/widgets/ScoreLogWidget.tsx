@@ -6,7 +6,7 @@ import { HairlineCard } from "@/components/ui/HairlineCard";
 import { useWorkspace } from "@/components/layout/WorkspaceContext";
 import { getTrackSubjects } from "@/lib/cbse-catalog";
 
-/** Objective test & practice paper marks ledger (replaces subjective confidence). */
+/** Objective test marks log. */
 export function ScoreLogWidget() {
   const { profile, scores, addScore, deleteScore } = useWorkspace();
   const [adding, setAdding] = useState(false);
@@ -47,7 +47,7 @@ export function ScoreLogWidget() {
       return;
     }
     if (got > max) {
-      setFormError("Marks obtained cannot exceed max marks.");
+      setFormError("Marks cannot exceed max.");
       return;
     }
 
@@ -70,8 +70,8 @@ export function ScoreLogWidget() {
     <HairlineCard className="flex flex-col justify-between p-5">
       <div>
         <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#c89b54]">
-            W-05 · OBJECTIVE SCORE LOG
+          <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#827b70]">
+            SCORES
           </p>
           <button
             type="button"
@@ -87,7 +87,7 @@ export function ScoreLogWidget() {
             {averagePct !== null ? `${averagePct}%` : "—"}
           </span>
           <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#827b70]">
-            AVERAGE ({scores.length} TESTS)
+            AVG ({scores.length} {scores.length === 1 ? "TEST" : "TESTS"})
           </span>
         </div>
 
@@ -116,7 +116,7 @@ export function ScoreLogWidget() {
               required
               value={assessment}
               onChange={(e) => setAssessment(e.target.value)}
-              placeholder="Test name (e.g., DoE Mock 1)"
+              placeholder="Test name"
               className="w-full border border-[#2d2a25] bg-[#131210] px-2 py-1 text-xs text-[#f0eae0]"
             />
             <div className="grid grid-cols-2 gap-2">
@@ -143,7 +143,7 @@ export function ScoreLogWidget() {
               type="submit"
               className="w-full border border-[#c9bfa9] bg-[#e8e0d0] py-1 font-mono text-[10px] uppercase text-[#161412]"
             >
-              Save Score
+              Save
             </button>
           </form>
         ) : null}

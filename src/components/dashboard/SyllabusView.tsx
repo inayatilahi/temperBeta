@@ -26,7 +26,6 @@ export function SyllabusView({ basePath = "/app" }: SyllabusViewProps) {
     pdfs,
     accentByCode,
     cycleChapterStatus,
-    setChapterStatus,
     linkChapterPdf,
   } = useWorkspace();
 
@@ -93,15 +92,11 @@ export function SyllabusView({ basePath = "/app" }: SyllabusViewProps) {
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#2d2a25] pb-5">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#827b70]">
-            04 — SYLLABUS LEDGER
+            SYLLABUS LEDGER
           </p>
-          <h1 className="mt-2 font-serif text-4xl text-[#f0eae0]">
-            The syllabus, <span className="italic">kept honestly.</span>
+          <h1 className="mt-1.5 font-serif text-4xl text-[#f0eae0]">
+            Chapters
           </h1>
-          <p className="mt-1.5 text-sm text-[#beb6a8]">
-            Click any status pill to cycle: Not Started → In Progress → Not
-            Revised → Revised.
-          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -111,8 +106,8 @@ export function SyllabusView({ basePath = "/app" }: SyllabusViewProps) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Find a topic..."
-              className="w-56 border border-[#2d2a25] bg-[#1a1815] py-2 pl-8 pr-3 text-xs text-[#f0eae0] placeholder:text-[#827b70] focus:border-[#c96a4b] focus:outline-none"
+              placeholder="Find a chapter..."
+              className="w-52 border border-[#2d2a25] bg-[#1a1815] py-2 pl-8 pr-3 text-xs text-[#f0eae0] placeholder:text-[#827b70] focus:border-[#c96a4b] focus:outline-none"
             />
           </div>
 
@@ -126,7 +121,6 @@ export function SyllabusView({ basePath = "/app" }: SyllabusViewProps) {
         </div>
       </div>
 
-      {/* Status Filters */}
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
@@ -163,10 +157,7 @@ export function SyllabusView({ basePath = "/app" }: SyllabusViewProps) {
       {groupedSubjects.length === 0 ? (
         <HairlineCard className="p-8 text-center">
           <p className="font-serif text-xl text-[#f0eae0]">
-            No matching topics found.
-          </p>
-          <p className="mt-1 text-xs text-[#827b70]">
-            Clear your search or switch back to All chapters.
+            No chapters match this filter.
           </p>
         </HairlineCard>
       ) : (
@@ -196,7 +187,7 @@ export function SyllabusView({ basePath = "/app" }: SyllabusViewProps) {
                       {group.name}
                     </span>
                     <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#827b70]">
-                      CODE {group.code}
+                      {group.code}
                     </span>
                   </div>
 
@@ -260,24 +251,6 @@ export function SyllabusView({ basePath = "/app" }: SyllabusViewProps) {
                               onClick={() => cycleChapterStatus(ch.id)}
                             />
 
-                            <select
-                              aria-label={`Set status for ${ch.title}`}
-                              value={st}
-                              onChange={(e) =>
-                                setChapterStatus(
-                                  ch.id,
-                                  e.target.value as SyllabusStatus
-                                )
-                              }
-                              className="border border-[#2d2a25] bg-[#131210] px-2 py-1 font-mono text-[10px] uppercase text-[#827b70] focus:border-[#c96a4b] focus:outline-none"
-                            >
-                              {SYLLABUS_STATUS_ORDER.map((opt) => (
-                                <option key={opt} value={opt}>
-                                  {SYLLABUS_STATUS_META[opt].label}
-                                </option>
-                              ))}
-                            </select>
-
                             {pdfs.length > 0 ? (
                               <div className="flex items-center gap-1.5">
                                 <select
@@ -291,7 +264,7 @@ export function SyllabusView({ basePath = "/app" }: SyllabusViewProps) {
                                   }
                                   className="max-w-[150px] border border-[#2d2a25] bg-[#131210] px-2 py-1 font-mono text-[10px] text-[#beb6a8] focus:border-[#c96a4b] focus:outline-none"
                                 >
-                                  <option value="">+ Attach PDF</option>
+                                  <option value="">+ PDF</option>
                                   {pdfs.map((pdf) => (
                                     <option key={pdf.id} value={pdf.id}>
                                       {pdf.file_name}

@@ -65,14 +65,13 @@ function TodoRow({
   }
 
   return (
-    <div className="group flex flex-col gap-2 border-b border-[#2d2a25] py-2.5 last:border-b-0 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-2 border-b border-[#2d2a25] py-2.5 last:border-b-0 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <button
           type="button"
           onClick={() =>
             void onUpdate(item.id, { status: nextTodoStatus(item.status) })
           }
-          title="Click to cycle To Do / Doing / Done"
           className={`inline-flex shrink-0 items-center gap-1.5 border px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] transition-colors ${badge.badgeClass}`}
         >
           <span>{badge.symbol}</span>
@@ -113,14 +112,14 @@ function TodoRow({
         )}
       </div>
 
-      <div className="flex items-center gap-2 pl-12 sm:pl-0">
+      <div className="flex shrink-0 items-center gap-1.5 pl-12 sm:pl-0">
         <select
           aria-label={`Subject for ${item.title}`}
           value={item.subject_code ?? ""}
           onChange={(e) =>
             void onUpdate(item.id, { subject_code: e.target.value || null })
           }
-          className="border border-[#2d2a25] bg-[#131210] px-1.5 py-0.5 font-mono text-[9px] uppercase text-[#beb6a8] focus:outline-none"
+          className="max-w-[96px] border border-[#2d2a25] bg-[#131210] px-1.5 py-0.5 font-mono text-[9px] uppercase text-[#beb6a8] focus:outline-none"
         >
           <option value="">General</option>
           {subjects.map((s) => (
@@ -137,14 +136,14 @@ function TodoRow({
           onChange={(e) =>
             void onUpdate(item.id, { due_date: e.target.value || null })
           }
-          className="border border-[#2d2a25] bg-[#131210] px-1.5 py-0.5 font-mono text-[9px] text-[#827b70] focus:outline-none"
+          className="w-[104px] border border-[#2d2a25] bg-[#131210] px-1.5 py-0.5 font-mono text-[9px] text-[#827b70] focus:outline-none"
         />
 
         <button
           type="button"
           onClick={() => void onDelete(item.id)}
           aria-label={`Delete task ${item.title}`}
-          className="p-1 text-[#827b70] opacity-75 transition-opacity hover:text-[#c96a4b] sm:opacity-0 sm:group-hover:opacity-100"
+          className="p-1 text-[#827b70] opacity-60 transition-opacity hover:text-[#c96a4b] hover:opacity-100"
         >
           <Trash2 className="h-3.5 w-3.5" />
         </button>
@@ -191,14 +190,9 @@ export function TodoListWidget() {
   return (
     <HairlineCard className="p-5 md:col-span-2">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2d2a25] pb-3">
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#c89b54]">
-            W-01 · STUDY TO-DO LIST (NOTION LIST VIEW)
-          </p>
-          <p className="mt-0.5 text-xs text-[#827b70]">
-            Click any title to edit inline, or click the badge to cycle status.
-          </p>
-        </div>
+        <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#827b70]">
+          TO-DO
+        </p>
 
         <div className="flex border border-[#2d2a25] bg-[#131210]">
           {(["active", "all", "done"] as const).map((tab) => (
@@ -218,7 +212,6 @@ export function TodoListWidget() {
         </div>
       </div>
 
-      {/* Inline Notion-like + New Task bar */}
       <form
         onSubmit={handleCreate}
         className="mt-3 flex flex-col gap-2 border border-[#2d2a25] bg-[#211f1b] p-2 sm:flex-row sm:items-center"
@@ -227,7 +220,7 @@ export function TodoListWidget() {
           type="text"
           value={newTitle}
           onChange={(e) => setNewTitle(e.target.value)}
-          placeholder="+ New study task..."
+          placeholder="+ New task..."
           className="min-w-0 flex-1 bg-transparent px-2 py-1 text-xs text-[#f0eae0] placeholder:text-[#827b70] focus:outline-none"
         />
         <div className="flex flex-wrap items-center gap-2">
@@ -263,10 +256,8 @@ export function TodoListWidget() {
 
       <div className="mt-3">
         {visibleTodos.length === 0 ? (
-          <p className="py-5 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]">
-            {filter === "done"
-              ? "NO COMPLETED TASKS YET"
-              : "LIST CLEAR — ADD A FOCUSED TASK ABOVE"}
+          <p className="py-4 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]">
+            {filter === "done" ? "No completed tasks" : "No tasks"}
           </p>
         ) : (
           visibleTodos.map((item) => (

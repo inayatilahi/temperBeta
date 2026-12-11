@@ -6,7 +6,7 @@ import { HairlineCard } from "@/components/ui/HairlineCard";
 
 type TimerMode = "countdown" | "stopwatch";
 
-/** Minimal editorial study stopwatch & Pomodoro block timer (zero fake streaks). */
+/** Minimal editorial study timer & stopwatch. */
 export function FocusTimerWidget() {
   const [mode, setMode] = useState<TimerMode>("countdown");
   const [presetMinutes, setPresetMinutes] = useState(25);
@@ -57,30 +57,26 @@ export function FocusTimerWidget() {
     <HairlineCard className="flex flex-col justify-between p-5">
       <div>
         <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#c89b54]">
-            W-02 · FOCUS TIMER
+          <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#827b70]">
+            TIMER
           </p>
           <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#827b70]">
-            {mode === "stopwatch" ? "STOPWATCH" : `${presetMinutes}M BLOCK`}
+            {mode === "stopwatch" ? "STOPWATCH" : `${presetMinutes}M`}
           </span>
         </div>
 
-        <p className="mt-5 font-serif text-5xl leading-none tracking-tight text-[#f0eae0]">
+        <p className="mt-4 font-serif text-5xl leading-none tracking-tight text-[#f0eae0]">
           {formatted}
         </p>
 
         {mode === "countdown" && seconds === 0 ? (
           <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#7d9b76]">
-            BLOCK COMPLETE · TAKE A SHORT BREAK
+            COMPLETE
           </p>
-        ) : (
-          <p className="mt-2 text-xs text-[#827b70]">
-            Quiet session clock. No distractions.
-          </p>
-        )}
+        ) : null}
       </div>
 
-      <div className="mt-5 space-y-3 border-t border-[#2d2a25] pt-4">
+      <div className="mt-5 space-y-2.5 border-t border-[#2d2a25] pt-4">
         <div className="flex flex-wrap gap-1.5">
           {[25, 50].map((m) => (
             <button

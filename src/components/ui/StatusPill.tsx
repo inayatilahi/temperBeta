@@ -54,7 +54,7 @@ export function StatusPill({ status, onClick, disabled }: StatusPillProps) {
   const interactive = typeof onClick === "function";
 
   const baseClass =
-    "inline-flex items-center gap-2 border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] transition-all duration-150";
+    "inline-flex shrink-0 whitespace-nowrap items-center gap-2 border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] transition-all duration-150";
   const interactiveClass = interactive
     ? "cursor-pointer active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
     : "";

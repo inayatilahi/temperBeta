@@ -20,13 +20,13 @@ export function WidgetsGrid({
   const active = new Set(enabledWidgets);
 
   return (
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-flow-dense gap-4 md:grid-cols-2 lg:grid-cols-4">
       {active.has("todo-list") ? <TodoListWidget /> : null}
       {active.has("focus-timer") ? <FocusTimerWidget /> : null}
+      {active.has("exam-pace") ? <ExamPaceWidget /> : null}
       {active.has("next-revision") ? (
         <NextRevisionWidget basePath={basePath} />
       ) : null}
-      {active.has("exam-pace") ? <ExamPaceWidget /> : null}
       {active.has("score-log") ? <ScoreLogWidget /> : null}
       {active.has("recent-files") ? (
         <RecentFilesWidget basePath={basePath} />

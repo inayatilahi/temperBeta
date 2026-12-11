@@ -7,9 +7,9 @@ export default function SignupPage() {
 
   return (
     <AuthShell
-      codeLabel="FREE STUDENT ACCOUNT"
-      title="Start your almanac."
-      subtitle="Takes under a minute. Completely free for CBSE Classes 9–12."
+      codeLabel="SIGN UP"
+      title="Create an account."
+      subtitle="Free for CBSE Classes 9–12."
     >
       <AuthForm mode="signup" supabaseReady={isConfigured} />
     </AuthShell>

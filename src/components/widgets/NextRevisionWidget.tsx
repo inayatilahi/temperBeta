@@ -10,7 +10,7 @@ interface NextRevisionWidgetProps {
   basePath?: "/app" | "/demo";
 }
 
-/** Automatically surfaces 3 syllabus chapters awaiting revision or completion. */
+/** Surfaces 3 syllabus chapters awaiting revision or completion. */
 export function NextRevisionWidget({
   basePath = "/app",
 }: NextRevisionWidgetProps) {
@@ -30,11 +30,11 @@ export function NextRevisionWidget({
   }, [chapters, statusMap]);
 
   return (
-    <HairlineCard className="flex flex-col justify-between p-5">
+    <HairlineCard className="flex flex-col justify-between p-5 md:col-span-2">
       <div>
-        <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#c89b54]">
-            W-03 · NEXT UP TO REVISE
+        <div className="flex items-center justify-between gap-2 border-b border-[#2d2a25] pb-3">
+          <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#827b70]">
+            UP NEXT
           </p>
           <Link
             href={`${basePath}/syllabus`}
@@ -46,16 +46,16 @@ export function NextRevisionWidget({
 
         {suggestions.length === 0 ? (
           <p className="mt-5 font-serif text-lg italic text-[#7d9b76]">
-            Every chapter in your track is marked revised.
+            All chapters revised.
           </p>
         ) : (
-          <div className="mt-4 divide-y divide-[#2d2a25]">
+          <div className="mt-2 divide-y divide-[#2d2a25]">
             {suggestions.map((ch) => {
               const status = statusMap[ch.id] ?? "not_started";
               return (
                 <div
                   key={ch.id}
-                  className="flex items-center justify-between gap-2 py-2.5 first:pt-0 last:pb-0"
+                  className="flex items-center justify-between gap-3 py-2.5 last:pb-0"
                 >
                   <div className="min-w-0">
                     <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#827b70]">
@@ -75,10 +75,6 @@ export function NextRevisionWidget({
           </div>
         )}
       </div>
-
-      <p className="mt-4 border-t border-[#2d2a25] pt-3 font-mono text-[9px] uppercase tracking-[0.12em] text-[#827b70]">
-        PRIORITIZES NOT REVISED → IN PROGRESS → TO START
-      </p>
     </HairlineCard>
   );
 }

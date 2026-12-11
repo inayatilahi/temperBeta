@@ -6,74 +6,36 @@ interface HeroSectionProps {
 
 export function HeroSection({ isAuthenticated }: HeroSectionProps) {
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-12 pt-14 sm:px-8 sm:pt-20">
-      <div className="paper-reveal max-w-3xl">
-        <p className="inline-flex items-center gap-2 border border-[#2d2a25] bg-[#1a1815] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#c89b54]">
-          <span className="h-1.5 w-1.5 bg-[#c96a4b]" aria-hidden="true" />
-          STUDY ALMANAC · CLASSES 9 TO 12 (ALL STREAMS) · 100% FREE
+    <section className="mx-auto max-w-5xl px-5 pb-10 pt-14 sm:px-8 sm:pt-20">
+      <div className="paper-reveal max-w-2xl">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#827b70]">
+          CBSE CLASS 9–12 · ALL STREAMS
         </p>
 
-        <h1 className="mt-6 font-serif text-4xl leading-[1.08] tracking-tight text-[#f0eae0] sm:text-6xl">
-          Master your CBSE syllabus,{" "}
-          <span className="italic text-[#e8e0d0]">kept honestly.</span>
+        <h1 className="mt-4 font-serif text-4xl leading-[1.06] tracking-tight text-[#f0eae0] sm:text-6xl">
+          A calm study almanac{" "}
+          <span className="italic text-[#e8e0d0]">for board prep.</span>
         </h1>
 
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#beb6a8] sm:text-lg">
-          One quiet study almanac for Class 9–12 students across Science,
-          Commerce, and Humanities. Track every chapter objectively, practice
-          Delhi DoE sample papers, keep private study PDFs up to 15 MB, and
-          search your notes with exact page citations.
+        <p className="mt-4 max-w-lg text-base leading-relaxed text-[#beb6a8]">
+          Track syllabus chapters, practice Delhi DoE papers, and search your
+          own PDFs by page.
         </p>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="mt-7 flex flex-wrap items-center gap-3">
           <Link
             href={isAuthenticated ? "/app" : "/signup"}
-            className="inline-flex items-center justify-center border border-[#c9bfa9] bg-[#e8e0d0] px-6 py-3 font-mono text-xs uppercase tracking-[0.14em] text-[#161412] transition-colors hover:bg-[#f0eae0]"
+            className="inline-flex items-center justify-center border border-[#c9bfa9] bg-[#e8e0d0] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#161412] transition-colors hover:bg-[#f0eae0]"
           >
-            {isAuthenticated ? "Open Your Dashboard →" : "Create Free Account"}
+            {isAuthenticated ? "Open Dashboard →" : "Start free"}
           </Link>
           <Link
             href="/demo"
-            className="inline-flex items-center justify-center border border-[#2d2a25] bg-[#1a1815] px-6 py-3 font-mono text-xs uppercase tracking-[0.14em] text-[#f0eae0] transition-colors hover:border-[#433e36]"
+            className="inline-flex items-center justify-center border border-[#2d2a25] bg-[#1a1815] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#beb6a8] transition-colors hover:border-[#433e36] hover:text-[#f0eae0]"
           >
-            Try Interactive Almanac
+            Try live sandbox →
           </Link>
         </div>
-
-        <dl className="mt-10 grid grid-cols-2 gap-4 border-t border-[#2d2a25] pt-6 sm:grid-cols-4">
-          <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]">
-              CURRICULUM
-            </dt>
-            <dd className="mt-1 text-sm text-[#f0eae0]">
-              Class 9–12 · All Streams
-            </dd>
-          </div>
-          <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]">
-              SAMPLE PAPERS
-            </dt>
-            <dd className="mt-1 text-sm text-[#f0eae0]">
-              Delhi DoE &amp; Official Sets
-            </dd>
-          </div>
-          <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]">
-              NOTES SEARCH
-            </dt>
-            <dd className="mt-1 text-sm text-[#f0eae0]">
-              Real N-Gram + Page Citations
-            </dd>
-          </div>
-          <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]">
-              ACCESS
-            </dt>
-            <dd className="mt-1 text-sm text-[#7d9b76]">
-              ₹0 / Forever Free v1
-            </dd>
-          </div>
-        </dl>
       </div>
     </section>
   );

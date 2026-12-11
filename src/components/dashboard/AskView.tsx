@@ -133,17 +133,11 @@ export function AskView({ basePath = "/app" }: AskViewProps) {
     <div className="mx-auto max-w-4xl space-y-6">
       <div className="border-b border-[#2d2a25] pb-5">
         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#827b70]">
-          ASK TEMPER · GROUNDED N-GRAM + OKAPI BM25 SEARCH
+          ASK TEMPER · N-GRAM + BM25
         </p>
-        <h1 className="mt-2 font-serif text-4xl text-[#f0eae0]">
-          Search your uploaded notes,{" "}
-          <span className="italic">never guessed.</span>
+        <h1 className="mt-1.5 font-serif text-4xl text-[#f0eae0]">
+          Search your notes
         </h1>
-        <p className="mt-1.5 text-sm text-[#beb6a8]">
-          Returns only a concise matched excerpt with exact PDF and page
-          citation. Low-confidence queries return no answer instead of
-          fabricating one.
-        </p>
       </div>
 
       <form onSubmit={handleSearchSubmit} className="flex flex-col gap-3 sm:flex-row">
@@ -180,18 +174,14 @@ export function AskView({ basePath = "/app" }: AskViewProps) {
 
       {!loadingIndex && searchablePdfs.length === 0 ? (
         <HairlineCard className="p-8 text-center">
-          <p className="font-serif text-2xl text-[#f0eae0]">
-            No searchable PDFs indexed yet.
-          </p>
-          <p className="mt-2 text-xs text-[#beb6a8]">
-            Upload a text-based PDF (notes, NCERT chapter, or study handout) in
-            your Library first.
+          <p className="font-serif text-xl text-[#f0eae0]">
+            No searchable PDFs yet.
           </p>
           <Link
             href={`${basePath}/library`}
-            className="mt-5 inline-flex border border-[#c9bfa9] bg-[#e8e0d0] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#161412]"
+            className="mt-4 inline-flex border border-[#c9bfa9] bg-[#e8e0d0] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#161412]"
           >
-            Go to PDF Library →
+            Upload in Library →
           </Link>
         </HairlineCard>
       ) : null}
@@ -199,15 +189,11 @@ export function AskView({ basePath = "/app" }: AskViewProps) {
       {submittedQuery && !loadingIndex && searchablePdfs.length > 0 ? (
         matches.length === 0 ? (
           <HairlineCard variant="inset" className="p-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#c89b54]">
-              LOW CONFIDENCE · NO ANSWER RETURNED
+            <p className="font-serif text-xl text-[#f0eae0]">
+              No strong match found.
             </p>
-            <p className="mt-2 font-serif text-xl text-[#f0eae0]">
-              No strong match found in your uploaded PDFs.
-            </p>
-            <p className="mt-1.5 text-xs text-[#beb6a8]">
-              Try exact NCERT terminology from your notes, or upload the
-              relevant chapter PDF into your Library.
+            <p className="mt-1 text-xs text-[#827b70]">
+              Try exact textbook keywords or upload the relevant chapter PDF.
             </p>
           </HairlineCard>
         ) : (

@@ -286,12 +286,8 @@ export function SetupWizard({
                 02 — SUBJECTS ({selectedSubjects.length} SELECTED)
               </p>
               <h1 className="mt-2 font-serif text-3xl text-[#f0eae0]">
-                Confirm your CBSE subjects.
+                Confirm your subjects.
               </h1>
-              <p className="mt-1 text-xs text-[#beb6a8]">
-                Chapters and sample papers will load specifically for these
-                subjects. You can adjust them anytime in Settings.
-              </p>
             </div>
 
             <div className="grid gap-2.5 sm:grid-cols-2">
@@ -354,11 +350,8 @@ export function SetupWizard({
                 03 — EXAM TARGET &amp; TERM
               </p>
               <h1 className="mt-2 font-serif text-3xl text-[#f0eae0]">
-                When is your next major sitting?
+                When is your next exam?
               </h1>
-              <p className="mt-1 text-xs text-[#beb6a8]">
-                Powers your Exam Countdown card and honest pace calculator.
-              </p>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -446,7 +439,7 @@ export function SetupWizard({
       </HairlineCard>
 
       <footer className="border-t border-[#2d2a25] pt-4 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]">
-        temper. · step 3 onboarding · takes under 30 seconds
+        temper.
       </footer>
     </main>
   );

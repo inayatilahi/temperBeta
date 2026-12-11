@@ -90,18 +90,14 @@ export function ExamsView() {
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#2d2a25] pb-5">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#827b70]">
-            EXAM CENTRE · SAMPLE PAPERS ONLY (NO MARKING SCHEMES)
-          </p>
-          <h1 className="mt-2 font-serif text-4xl text-[#f0eae0]">
-            Practice papers, <span className="italic">under exam conditions.</span>
-          </h1>
-          <p className="mt-1.5 text-sm text-[#beb6a8]">
-            Filtered to Class {profile.class_code ?? "12"}
+            EXAM CENTRE · CLASS {profile.class_code ?? "12"}
             {profile.stream && profile.stream !== "general"
-              ? ` · ${profile.stream}`
+              ? ` · ${profile.stream.toUpperCase()}`
               : ""}
-            . Sourced from Delhi DoE and official releases.
           </p>
+          <h1 className="mt-1.5 font-serif text-4xl text-[#f0eae0]">
+            Sample papers
+          </h1>
         </div>
 
         {/* Practice Clock */}
@@ -223,26 +219,14 @@ export function ExamsView() {
 
       {/* Paper Grid or Honest Empty Catalog */}
       {filteredPapers.length === 0 ? (
-        <HairlineCard className="p-8">
-          <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#827b70]">
-            SAMPLE PAPER CATALOG
+        <HairlineCard className="p-8 text-center">
+          <p className="font-serif text-xl text-[#f0eae0]">
+            No sample papers uploaded for this filter.
           </p>
-          <h2 className="mt-2 font-serif text-2xl text-[#f0eae0]">
-            No sample papers registered for this filter yet.
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#beb6a8]">
-            Temper never fabricates synthetic question papers. Upload real Delhi
-            DoE or official CBSE sample PDFs into your public{" "}
-            <code className="font-mono text-xs text-[#f0eae0]">exam-papers</code>{" "}
-            bucket and register rows in{" "}
-            <code className="font-mono text-xs text-[#f0eae0]">
-              public.exam_papers
-            </code>{" "}
-            (template in{" "}
-            <code className="font-mono text-xs text-[#f0eae0]">
-              supabase/seed/002_sample_exam_papers_template.sql
-            </code>
-            ).
+          <p className="mt-1.5 text-xs text-[#827b70]">
+            Add official DoE / CBSE papers to the public{" "}
+            <code className="font-mono text-[#beb6a8]">exam-papers</code> bucket
+            to list them here.
           </p>
         </HairlineCard>
       ) : (

@@ -38,7 +38,7 @@ export function AuthShell({
       </HairlineCard>
 
       <footer className="border-t border-[#2d2a25] pt-4 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]">
-        temper. · isolated student accounts · zero fees
+        temper.
       </footer>
     </main>
   );

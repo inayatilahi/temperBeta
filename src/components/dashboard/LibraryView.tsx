@@ -329,15 +329,11 @@ export function LibraryView({ basePath = "/app" }: LibraryViewProps) {
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#2d2a25] pb-5">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#827b70]">
-            PRIVATE PDF LIBRARY · MAX 15 MB PER FILE
+            PDF LIBRARY · 15 MB MAX
           </p>
-          <h1 className="mt-2 font-serif text-4xl text-[#f0eae0]">
-            Your study vault.
+          <h1 className="mt-1.5 font-serif text-4xl text-[#f0eae0]">
+            Study vault
           </h1>
-          <p className="mt-1.5 text-sm text-[#beb6a8]">
-            Upload notes or NCERT chapters. Text PDFs are indexed for Ask
-            Temper; scanned image PDFs under 15 MB remain cleanly readable.
-          </p>
         </div>
 
         <span className="border border-[#2d2a25] bg-[#1a1815] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#beb6a8]">
@@ -382,10 +378,10 @@ export function LibraryView({ basePath = "/app" }: LibraryViewProps) {
             </div>
             <div>
               <p className="text-sm font-medium text-[#f0eae0]">
-                {uploadStage ?? "Drop a study PDF here (Max 15 MB)"}
+                {uploadStage ?? "Drop PDF (15 MB max)"}
               </p>
-              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#827b70]">
-                AUTO-EXTRACTS TEXT VIA PDF.JS · ACCEPTS SCANNED PDFS UNDER 15 MB
+              <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#827b70]">
+                TEXT &amp; SCANNED PDFS ACCEPTED
               </p>
             </div>
           </div>
@@ -469,14 +465,12 @@ export function LibraryView({ basePath = "/app" }: LibraryViewProps) {
       {/* Library Grid */}
       {pdfs.length === 0 ? (
         <HairlineCard className="p-8 text-center">
-          <FolderOpen className="mx-auto h-7 w-7 text-[#827b70]" />
-          <p className="mt-3 font-serif text-2xl text-[#f0eae0]">
-            Your private PDF vault is empty.
+          <FolderOpen className="mx-auto h-6 w-6 text-[#827b70]" />
+          <p className="mt-3 font-serif text-xl text-[#f0eae0]">
+            No PDFs uploaded.
           </p>
           <p className="mt-1 text-xs text-[#827b70]">
-            Upload chapter notes or handouts above (up to 15 MB each) to read
-            them here or search them inside {basePath === "/demo" ? "Sandbox " : ""}
-            Ask Temper.
+            {basePath === "/demo" ? "Local sandbox files clear on refresh." : "15 MB limit per file."}
           </p>
         </HairlineCard>
       ) : (

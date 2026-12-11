@@ -81,59 +81,54 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
 
   const paceMessage = useMemo(() => {
     const midFlight = stats.inProgress + stats.notRevised;
-    if (stats.total === 0) return "Select subjects in Settings to begin tracking.";
-    if (stats.revised === stats.total) {
-      return "Every chapter is marked revised. Use Exam Centre for timed practice.";
-    }
+    if (stats.total === 0) return "Choose subjects in Settings.";
+    if (stats.revised === stats.total) return "All chapters revised.";
     if (midFlight > 0) {
-      return `${midFlight} chapters are underway or awaiting revision. Close a few before opening new ones.`;
+      return `${midFlight} chapters mid-flight. Finish these before starting new ones.`;
     }
-    return "Begin with any foundational chapter in your Syllabus Ledger.";
+    return "Start with any chapter in Syllabus.";
   }, [stats]);
 
+  const remaining = Math.max(0, stats.total - stats.revised);
+  const dailyPace =
+    daysLeft !== null && daysLeft > 0
+      ? (remaining / daysLeft).toFixed(1)
+      : null;
+
   const firstName = (profile.full_name || "Student").split(" ")[0];
-  const activeWidgetDefs = WIDGET_REGISTRY.filter((w) =>
-    profile.enabled_widgets.includes(w.id)
-  );
 
   return (
     <div className="space-y-8">
-      {/* Hero Header + Tilted Next Sitting Stamp Card */}
+      {/* Hero Header + Dark Paper Next Sitting Stamp */}
       <div className="flex flex-wrap items-start justify-between gap-6">
         <div className="max-w-2xl">
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#827b70]">
-            {formatEditorialToday()} · SESSION {profile.term_label}
+            {formatEditorialToday()}
           </p>
           <h1 className="mt-2 font-serif text-4xl leading-tight text-[#f0eae0] sm:text-5xl">
             {getTimeGreeting()}, <span className="italic">{firstName}.</span>
           </h1>
-          <p className="mt-2.5 text-sm text-[#beb6a8]">
-            {primarySitting && daysLeft !== null
-              ? daysLeft >= 0
-                ? `${daysLeft} days to ${primarySitting.title}, and `
-                : `${primarySitting.title} date passed — `
+          <p className="mt-2 text-sm text-[#beb6a8]">
+            {primarySitting && daysLeft !== null && daysLeft >= 0
+              ? `${daysLeft} days to ${primarySitting.title} · `
               : ""}
-            {stats.percentTempered}% of your syllabus revised. One honest chapter
-            at a time.
+            {stats.percentTempered}% revised ({stats.revised}/{stats.total} chapters).
           </p>
         </div>
 
         {primarySitting && daysLeft !== null ? (
-          <div className="rotate-1 border border-[#c9bfa9] bg-[#e8e0d0] px-5 py-3.5 text-[#161412] transition-transform duration-200 hover:rotate-0">
-            <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#5e574d]">
+          <div className="rotate-1 border border-[#433e36] bg-[#1a1815] px-5 py-3.5 text-[#f0eae0] transition-transform duration-200 hover:rotate-0">
+            <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#c96a4b]">
               NEXT SITTING
             </p>
             <p className="mt-1 font-serif text-3xl leading-none">
               {Math.max(daysLeft, 0)}{" "}
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#827b70]">
                 DAYS
               </span>
             </p>
-            <p className="mt-1 font-serif text-sm italic">
+            <p className="mt-1 font-serif text-xs italic text-[#beb6a8]">
               {primarySitting.title}
-            </p>
-            <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#5e574d]">
-              {formatShortDate(primarySitting.exam_date)}
             </p>
           </div>
         ) : null}
@@ -149,7 +144,7 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
                 01 — SYLLABUS PROGRESS
               </span>
               <span className="border border-[#2d2a25] bg-[#211f1b] px-2.5 py-0.5 font-mono text-[10px] text-[#beb6a8]">
-                ✓ {stats.revised} / {stats.total} revised
+                {stats.revised} / {stats.total}
               </span>
             </div>
 
@@ -178,7 +173,7 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
 
             <p className="mt-5 border-t border-[#2d2a25] pt-4 text-xs leading-relaxed text-[#beb6a8]">
               <span className="mr-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]">
-                PACE NOTE
+                NOTE
               </span>
               <span className="font-serif italic text-[#f0eae0]">
                 {paceMessage}
@@ -187,20 +182,12 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
           </div>
 
           <div className="mt-5 border border-[#2d2a25] bg-[#211f1b] p-4">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#827b70]">
-                TERM AT A GLANCE
-              </span>
-              <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#827b70]">
-                OBJECTIVE COUNTS
-              </span>
-            </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div>
                 <p className="font-serif text-2xl leading-none text-[#7d9b76]">
                   {stats.revised}
                 </p>
-                <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#827b70]">
+                <p className="mt-1.5 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.1em] text-[#827b70]">
                   REVISED
                 </p>
               </div>
@@ -208,31 +195,31 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
                 <p className="font-serif text-2xl leading-none text-[#6e8ca0]">
                   {stats.notRevised}
                 </p>
-                <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#827b70]">
-                  NOT REVISED
+                <p className="mt-1.5 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.1em] text-[#827b70]">
+                  UNREVISED
                 </p>
               </div>
               <div>
                 <p className="font-serif text-2xl leading-none text-[#c89b54]">
                   {stats.inProgress}
                 </p>
-                <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#827b70]">
-                  IN PROGRESS
+                <p className="mt-1.5 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.1em] text-[#827b70]">
+                  ACTIVE
                 </p>
               </div>
               <div>
                 <p className="font-serif text-2xl leading-none text-[#beb6a8]">
                   {stats.notStarted}
                 </p>
-                <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#827b70]">
-                  NOT STARTED
+                <p className="mt-1.5 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.1em] text-[#827b70]">
+                  TO START
                 </p>
               </div>
             </div>
           </div>
         </HairlineCard>
 
-        {/* Card 02: Contrast Exam Countdown */}
+        {/* Card 02: Inverted Linen Exam Countdown */}
         <HairlineCard variant="contrast" className="flex flex-col justify-between p-6">
           <div>
             <div className="flex items-center justify-between">
@@ -265,24 +252,31 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
                 <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#5e574d]">
                   {formatShortDate(primarySitting.exam_date)}
                 </p>
+
+                {dailyPace ? (
+                  <p className="mt-5 border-l-2 border-[#c96a4b] pl-3 font-serif text-xs italic leading-relaxed text-[#433e36]">
+                    {remaining} chapters left · {dailyPace} chapters/day keeps
+                    you on schedule.
+                  </p>
+                ) : null}
               </>
             ) : (
               <p className="mt-6 font-serif text-lg italic text-[#5e574d]">
-                No exam sitting added yet. Add your next test or board date below.
+                No exam dates added.
               </p>
             )}
 
             {addingExam ? (
               <form
                 onSubmit={handleCreateSitting}
-                className="mt-4 space-y-2.5 border border-[#c9bfa9] bg-[#f4efe4] p-3"
+                className="mt-4 space-y-2 border border-[#c9bfa9] bg-[#f4efe4] p-3"
               >
                 <input
                   type="text"
                   required
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  placeholder="Exam title (e.g., Pre-Board I)"
+                  placeholder="Exam title"
                   className="w-full border border-[#c9bfa9] bg-[#fffcf5] px-2.5 py-1.5 text-xs text-[#161412] focus:outline-none"
                 />
                 <input
@@ -364,7 +358,7 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
                 03 — SUBJECTS
               </span>
               <span className="font-mono text-[10px] text-[#827b70]">
-                {subjectSummaries.length} TOTAL
+                {subjectSummaries.length}
               </span>
             </div>
 
@@ -400,9 +394,8 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
                   STILL OPEN
                 </p>
                 <p className="mt-1 font-serif text-sm italic text-[#f0eae0]">
-                  {stillOpenSubject.name} has{" "}
-                  {stillOpenSubject.total - stillOpenSubject.revised} unrevised
-                  chapters.
+                  {stillOpenSubject.name} ·{" "}
+                  {stillOpenSubject.total - stillOpenSubject.revised} left
                 </p>
               </div>
             ) : null}
@@ -422,24 +415,19 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
               href={`${basePath}/syllabus`}
               className="flex items-center justify-between border-t border-[#2d2a25] pt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#f0eae0] hover:text-[#c96a4b]"
             >
-              <span>OPEN THE FULL LEDGER</span>
+              <span>FULL LEDGER</span>
               <span>→</span>
             </Link>
           </div>
         </HairlineCard>
       </div>
 
-      {/* Section 04: Customizable Study Widgets (Populated live in Step 6) */}
+      {/* Section 04: Workspace Widgets */}
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2d2a25] pb-3">
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#827b70]">
-              04 — STUDY WIDGETS &amp; NOTION LIST
-            </p>
-            <h2 className="mt-1 font-serif text-2xl text-[#f0eae0]">
-              Daily workspace utilities
-            </h2>
-          </div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#827b70]">
+            04 — WORKSPACE
+          </p>
 
           <button
             type="button"
@@ -447,15 +435,12 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
             className="inline-flex items-center gap-2 border border-[#2d2a25] bg-[#1a1815] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#beb6a8] hover:border-[#433e36] hover:text-[#f0eae0]"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
-            Customize ({activeWidgetDefs.length}/6)
+            Widgets ({profile.enabled_widgets.length}/6)
           </button>
         </div>
 
         {showWidgetPicker ? (
           <HairlineCard variant="inset" className="p-4">
-            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]">
-              TOGGLE VISIBLE WIDGETS
-            </p>
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {WIDGET_REGISTRY.map((w) => {
                 const enabled = profile.enabled_widgets.includes(w.id);
