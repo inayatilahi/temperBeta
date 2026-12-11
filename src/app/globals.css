@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  /* Dark Editorial Study Almanac Surface Tokens */
+  --bg-canvas: #131210;
+  --bg-grid-line: rgba(240, 234, 224, 0.032);
+  --bg-card: #1a1815;
+  --bg-card-inset: #211f1b;
+  --border-hairline: #2d2a25;
+  --border-hover: #433e36;
+
+  /* Inverted Warm Archival Linen Focal Contrast Card */
+  --bg-contrast: #e8e0d0;
+  --text-contrast-primary: #161412;
+  --text-contrast-muted: #5e574d;
+  --border-contrast: #c9bfa9;
+
+  /* Ink Tokens */
+  --text-primary: #f0eae0;
+  --text-secondary: #beb6a8;
+  --text-muted: #827b70;
+
+  /* Muted Subject & Objective Status Accents */
+  --accent-terracotta: #c96a4b;
+  --accent-sage: #7d9b76;
+  --accent-ochre: #c89b54;
+  --accent-slate: #6e8ca0;
+  --accent-plum: #9e7b82;
+  --track-empty: #2b2823;
+
+  /* Paper-Like Motion */
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-serif: var(--font-newsreader), Georgia, Cambria, serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-ibm-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  background-image:
+    linear-gradient(to right, var(--bg-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hatched progress track matching the Study Almanac reference */
+.hatched-track {
+  background-color: var(--track-empty);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    rgba(240, 234, 224, 0.085) 4px,
+    rgba(240, 234, 224, 0.085) 5px
+  );
+}
+
+/* Subtle paper-like reveal animation (GPU transform + opacity only) */
+@keyframes paperSettle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.paper-reveal {
+  animation: paperSettle 360ms var(--ease-paper) both;
+}
+
+.paper-reveal-delay-1 {
+  animation-delay: 60ms;
+}
+
+.paper-reveal-delay-2 {
+  animation-delay: 120ms;
+}
+
+.paper-reveal-delay-3 {
+  animation-delay: 180ms;
+}
+
+/* Quiet editorial skeleton shimmer */
+@keyframes warmPulse {
+  0%,
+  100% {
+    background-color: #1e1c18;
+  }
+  50% {
+    background-color: #25221d;
+  }
+}
+
+.skeleton-pulse {
+  animation: warmPulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .paper-reveal,
+  .paper-reveal-delay-1,
+  .paper-reveal-delay-2,
+  .paper-reveal-delay-3 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .skeleton-pulse {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
