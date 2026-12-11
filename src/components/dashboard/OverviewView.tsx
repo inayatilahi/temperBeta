@@ -14,6 +14,7 @@ import {
   getTimeGreeting,
 } from "@/lib/syllabus-stats";
 import { WIDGET_REGISTRY } from "@/components/widgets/widget-registry";
+import { WidgetsGrid } from "@/components/widgets/WidgetsGrid";
 
 interface OverviewViewProps {
   basePath?: "/app" | "/demo";
@@ -480,18 +481,10 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
           </HairlineCard>
         ) : null}
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {activeWidgetDefs.map((w) => (
-            <HairlineCard key={w.id} variant="inset" className="p-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#c89b54]">
-                {w.code} · {w.title}
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-[#beb6a8]">
-                {w.description}
-              </p>
-            </HairlineCard>
-          ))}
-        </div>
+        <WidgetsGrid
+          enabledWidgets={profile.enabled_widgets}
+          basePath={basePath}
+        />
       </section>
     </div>
   );
