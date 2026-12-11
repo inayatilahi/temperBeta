@@ -2,23 +2,23 @@
 
 :root {
   /* Dark Editorial Study Almanac Surface Tokens */
-  --bg-canvas: #131210;
-  --bg-grid-line: rgba(240, 234, 224, 0.032);
-  --bg-card: #1a1815;
-  --bg-card-inset: #211f1b;
-  --border-hairline: #2d2a25;
-  --border-hover: #433e36;
+  --bg-canvas: #12110f;
+  --bg-grid-line: rgba(240, 234, 224, 0.028);
+  --bg-card: rgba(26, 24, 21, 0.62);
+  --bg-card-inset: rgba(240, 234, 224, 0.035);
+  --border-hairline: rgba(240, 234, 224, 0.12);
+  --border-hover: rgba(240, 234, 224, 0.24);
 
-  /* Inverted Warm Archival Linen Focal Contrast Card */
+  /* Frosted Warm Linen Focal Contrast Card */
   --bg-contrast: #e8e0d0;
   --text-contrast-primary: #161412;
   --text-contrast-muted: #5e574d;
-  --border-contrast: #c9bfa9;
+  --border-contrast: rgba(255, 252, 245, 0.62);
 
   /* Ink Tokens */
   --text-primary: #f0eae0;
-  --text-secondary: #beb6a8;
-  --text-muted: #827b70;
+  --text-secondary: #c2b9aa;
+  --text-muted: #8a8276;
 
   /* Muted Subject & Objective Status Accents */
   --accent-terracotta: #c96a4b;
@@ -26,9 +26,9 @@
   --accent-ochre: #c89b54;
   --accent-slate: #6e8ca0;
   --accent-plum: #9e7b82;
-  --track-empty: #2b2823;
+  --track-empty: rgba(240, 234, 224, 0.06);
 
-  /* Paper-Like Motion */
+  /* Liquid Glass Motion */
   --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -44,17 +44,144 @@ html {
   scroll-behavior: smooth;
 }
 
+/*
+ * Static multi-stop ambient depth behind the archival grid.
+ * Costs 0ms per scroll frame while giving Liquid Glass surfaces warm light to refract.
+ */
 body {
   min-height: 100vh;
   background-color: var(--bg-canvas);
   background-image:
+    radial-gradient(58% 42% at 12% 4%, rgba(201, 106, 75, 0.15), transparent 72%),
+    radial-gradient(48% 38% at 88% 10%, rgba(232, 224, 208, 0.09), transparent 70%),
+    radial-gradient(55% 40% at 50% 94%, rgba(110, 140, 160, 0.08), transparent 74%),
     linear-gradient(to right, var(--bg-grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--bg-grid-line) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
   color: var(--text-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================================
+ * Zero-Lag Liquid Glass Surfaces
+ * Rule: Blur (10px-14px) ONLY on top-level panes & nav chrome.
+ * Nested panels, buttons, and rows use specular gradients with ZERO extra blur.
+ * ============================================================================ */
+
+.glass-pane {
+  background: linear-gradient(
+    155deg,
+    rgba(240, 234, 224, 0.075) 0%,
+    rgba(28, 25, 22, 0.56) 46%,
+    rgba(18, 17, 15, 0.74) 100%
+  );
+  border-color: rgba(240, 234, 224, 0.13);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 250, 240, 0.2),
+    inset 1px 0 0 0 rgba(255, 250, 240, 0.06),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.35),
+    0 14px 34px -14px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  contain: layout style;
+}
+
+.glass-inset {
+  background: linear-gradient(
+    160deg,
+    rgba(240, 234, 224, 0.055) 0%,
+    rgba(240, 234, 224, 0.018) 100%
+  );
+  border-color: rgba(240, 234, 224, 0.11);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 250, 240, 0.13),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.2);
+}
+
+.glass-contrast {
+  background: linear-gradient(
+    155deg,
+    rgba(246, 240, 229, 0.93) 0%,
+    rgba(232, 223, 205, 0.85) 55%,
+    rgba(218, 207, 186, 0.9) 100%
+  );
+  border-color: rgba(255, 252, 245, 0.65);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 0 rgba(94, 87, 77, 0.18),
+    0 16px 38px -14px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px) saturate(125%);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  contain: layout style;
+}
+
+.glass-chrome {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 16, 14, 0.95) 0%,
+    rgba(14, 13, 11, 0.92) 100%
+  );
+  border-color: rgba(240, 234, 224, 0.13);
+  box-shadow:
+    inset 0 -1px 0 0 rgba(255, 250, 240, 0.07),
+    0 10px 28px -10px rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+
+.glass-btn-primary {
+  background: linear-gradient(
+    180deg,
+    rgba(246, 240, 229, 0.96) 0%,
+    rgba(226, 217, 198, 0.9) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #161412;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+    0 6px 18px -6px rgba(0, 0, 0, 0.45);
+  transition: transform 150ms var(--ease-paper), opacity 150ms ease;
+}
+
+.glass-btn-primary:hover {
+  opacity: 0.95;
+}
+
+.glass-btn-primary:active {
+  transform: scale(0.985);
+}
+
+.glass-btn-ghost {
+  background: linear-gradient(
+    180deg,
+    rgba(240, 234, 224, 0.07) 0%,
+    rgba(240, 234, 224, 0.025) 100%
+  );
+  border-color: rgba(240, 234, 224, 0.14);
+  box-shadow: inset 0 1px 0 0 rgba(255, 250, 240, 0.14);
+  transition:
+    border-color 150ms ease,
+    transform 150ms var(--ease-paper);
+}
+
+.glass-btn-ghost:hover {
+  border-color: rgba(240, 234, 224, 0.28);
+}
+
+.glass-btn-ghost:active {
+  transform: scale(0.985);
+}
+
+.glass-input {
+  background: rgba(14, 13, 11, 0.58);
+  border-color: rgba(240, 234, 224, 0.13);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.glass-input:focus {
+  border-color: rgba(201, 106, 75, 0.75);
 }
 
 /* Hatched progress track matching the Study Almanac reference */
@@ -101,15 +228,36 @@ body {
 @keyframes warmPulse {
   0%,
   100% {
-    background-color: #1e1c18;
+    background-color: rgba(240, 234, 224, 0.04);
   }
   50% {
-    background-color: #25221d;
+    background-color: rgba(240, 234, 224, 0.08);
   }
 }
 
 .skeleton-pulse {
   animation: warmPulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-pane,
+  .glass-contrast,
+  .glass-chrome {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .glass-pane {
+    background: #1a1815;
+  }
+
+  .glass-contrast {
+    background: #e8e0d0;
+  }
+
+  .glass-chrome {
+    background: #131210;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

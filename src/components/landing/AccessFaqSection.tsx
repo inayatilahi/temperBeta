@@ -32,17 +32,17 @@ export function AccessFaqSection() {
           </p>
           <Link
             href="/signup"
-            className="mt-6 inline-flex w-full items-center justify-center bg-[#161412] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#e8e0d0] transition-colors hover:bg-[#2b2823]"
+            className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-[#161412] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#e8e0d0] shadow-sm transition-colors hover:bg-[#2b2823]"
           >
             Create account →
           </Link>
         </HairlineCard>
 
-        <div className="divide-y divide-[#2d2a25] border-t border-b border-[#2d2a25]">
+        <div className="divide-y divide-white/10 border-t border-b border-white/10">
           {FAQS.map((item) => (
             <div key={item.q} className="py-4">
               <h3 className="font-serif text-lg text-[#f0eae0]">{item.q}</h3>
-              <p className="mt-1 text-sm text-[#beb6a8]">{item.a}</p>
+              <p className="mt-1 text-sm text-[#c2b9aa]">{item.a}</p>
             </div>
           ))}
         </div>

@@ -117,17 +117,17 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
         </div>
 
         {primarySitting && daysLeft !== null ? (
-          <div className="rotate-1 border border-[#433e36] bg-[#1a1815] px-5 py-3.5 text-[#f0eae0] transition-transform duration-200 hover:rotate-0">
+          <div className="glass-pane rotate-1 rounded-2xl border px-5 py-3.5 text-[#f0eae0] transition-transform duration-200 hover:rotate-0">
             <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#c96a4b]">
               NEXT SITTING
             </p>
             <p className="mt-1 font-serif text-3xl leading-none">
               {Math.max(daysLeft, 0)}{" "}
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#827b70]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8a8276]">
                 DAYS
               </span>
             </p>
-            <p className="mt-1 font-serif text-xs italic text-[#beb6a8]">
+            <p className="mt-1 font-serif text-xs italic text-[#c2b9aa]">
               {primarySitting.title}
             </p>
           </div>
@@ -143,7 +143,7 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
               <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#827b70]">
                 01 — SYLLABUS PROGRESS
               </span>
-              <span className="border border-[#2d2a25] bg-[#211f1b] px-2.5 py-0.5 font-mono text-[10px] text-[#beb6a8]">
+              <span className="glass-inset rounded-full border px-2.5 py-0.5 font-mono text-[10px] text-[#c2b9aa]">
                 {stats.revised} / {stats.total}
               </span>
             </div>
@@ -152,14 +152,14 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
               <span className="font-serif text-5xl leading-none text-[#f0eae0] sm:text-6xl">
                 {stats.percentTempered}%
               </span>
-              <span className="font-serif text-lg italic text-[#beb6a8]">
+              <span className="font-serif text-lg italic text-[#c2b9aa]">
                 tempered
               </span>
             </div>
 
-            <div className="hatched-track mt-5 h-3.5 w-full overflow-hidden border border-[#2d2a25]">
+            <div className="hatched-track mt-5 h-3.5 w-full overflow-hidden rounded-full border border-white/10">
               <div
-                className="h-full bg-[#c96a4b] transition-[width] duration-300"
+                className="h-full rounded-full bg-[#c96a4b] transition-[width] duration-300"
                 style={{ width: `${stats.percentTempered}%` }}
               />
             </div>
@@ -181,7 +181,7 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
             </p>
           </div>
 
-          <div className="mt-5 border border-[#2d2a25] bg-[#211f1b] p-4">
+          <div className="glass-inset mt-5 rounded-xl border p-4">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div>
                 <p className="font-serif text-2xl leading-none text-[#7d9b76]">
@@ -229,7 +229,7 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
               <button
                 type="button"
                 onClick={() => setAddingExam((v) => !v)}
-                className="inline-flex items-center gap-1 border border-[#c9bfa9] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#161412] hover:bg-[#ded5c2]"
+                className="inline-flex items-center gap-1 rounded-full border border-[#5e574d]/30 bg-white/40 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#161412] transition-colors hover:bg-white/60"
               >
                 <Plus className="h-3 w-3" />
                 Add
@@ -269,7 +269,7 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
             {addingExam ? (
               <form
                 onSubmit={handleCreateSitting}
-                className="mt-4 space-y-2 border border-[#c9bfa9] bg-[#f4efe4] p-3"
+                className="mt-4 space-y-2 rounded-xl border border-[#5e574d]/25 bg-white/45 p-3"
               >
                 <input
                   type="text"
@@ -277,14 +277,14 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="Exam title"
-                  className="w-full border border-[#c9bfa9] bg-[#fffcf5] px-2.5 py-1.5 text-xs text-[#161412] focus:outline-none"
+                  className="w-full rounded-lg border border-[#5e574d]/30 bg-white/75 px-2.5 py-1.5 text-xs text-[#161412] focus:outline-none"
                 />
                 <input
                   type="date"
                   required
                   value={newDate}
                   onChange={(e) => setNewDate(e.target.value)}
-                  className="w-full border border-[#c9bfa9] bg-[#fffcf5] px-2.5 py-1.5 text-xs text-[#161412] focus:outline-none"
+                  className="w-full rounded-lg border border-[#5e574d]/30 bg-white/75 px-2.5 py-1.5 text-xs text-[#161412] focus:outline-none"
                 />
                 <div className="flex justify-end gap-2">
                   <button
@@ -296,7 +296,7 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
                   </button>
                   <button
                     type="submit"
-                    className="bg-[#161412] px-3 py-1 font-mono text-[10px] uppercase text-[#e8e0d0]"
+                    className="rounded-full bg-[#161412] px-3 py-1 font-mono text-[10px] uppercase text-[#e8e0d0]"
                   >
                     Save
                   </button>
@@ -373,9 +373,9 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
                       {subj.revised}/{subj.total}
                     </span>
                   </div>
-                  <div className="hatched-track mt-1.5 h-1.5 w-full overflow-hidden">
+                  <div className="hatched-track mt-1.5 h-1.5 w-full overflow-hidden rounded-full">
                     <div
-                      className="h-full transition-[width] duration-300"
+                      className="h-full rounded-full transition-[width] duration-300"
                       style={{
                         width: `${subj.percentTempered}%`,
                         backgroundColor: subj.accentColor,
@@ -387,9 +387,9 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
             </div>
           </div>
 
-          <div className="mt-5 space-y-3 border-t border-[#2d2a25] pt-4">
+          <div className="mt-5 space-y-3 border-t border-white/10 pt-4">
             {stillOpenSubject ? (
-              <div className="border border-[#2d2a25] bg-[#211f1b] p-3">
+              <div className="glass-inset rounded-xl border p-3">
                 <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#827b70]">
                   STILL OPEN
                 </p>
@@ -432,7 +432,7 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
           <button
             type="button"
             onClick={() => setShowWidgetPicker((v) => !v)}
-            className="inline-flex items-center gap-2 border border-[#2d2a25] bg-[#1a1815] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#beb6a8] hover:border-[#433e36] hover:text-[#f0eae0]"
+            className="glass-btn-ghost inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#c2b9aa] hover:text-[#f0eae0]"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
             Widgets ({profile.enabled_widgets.length}/6)
@@ -449,10 +449,10 @@ export function OverviewView({ basePath = "/app" }: OverviewViewProps) {
                     key={w.id}
                     type="button"
                     onClick={() => toggleWidget(w.id)}
-                    className={`flex items-center justify-between border px-3 py-2 text-left text-xs transition-colors ${
+                    className={`flex items-center justify-between rounded-xl border px-3 py-2 text-left text-xs transition-colors ${
                       enabled
-                        ? "border-[#c96a4b] bg-[#1a1815] text-[#f0eae0]"
-                        : "border-[#2d2a25] bg-[#131210] text-[#827b70]"
+                        ? "border-[#c96a4b]/70 bg-[#c96a4b]/12 text-[#f0eae0]"
+                        : "glass-inset text-[#8a8276]"
                     }`}
                   >
                     <span>{w.title}</span>

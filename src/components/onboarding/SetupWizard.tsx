@@ -204,12 +204,12 @@ export function SetupWizard({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g., Ada"
-                className="mt-1.5 w-full border border-[#2d2a25] bg-[#131210] px-3.5 py-2.5 text-sm text-[#f0eae0] focus:border-[#c96a4b] focus:outline-none"
+                className="glass-input mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm text-[#f0eae0] focus:outline-none"
               />
             </div>
 
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8a8276]">
                 CBSE Class
               </p>
               <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -220,16 +220,16 @@ export function SetupWizard({
                       key={opt.code}
                       type="button"
                       onClick={() => handleTrackChange(opt.code, stream)}
-                      className={`border p-3 text-left transition-colors ${
+                      className={`rounded-xl border p-3 text-left transition-colors ${
                         active
-                          ? "border-[#c9bfa9] bg-[#e8e0d0] text-[#161412]"
-                          : "border-[#2d2a25] bg-[#211f1b] text-[#f0eae0] hover:border-[#433e36]"
+                          ? "glass-btn-primary"
+                          : "glass-btn-ghost text-[#f0eae0]"
                       }`}
                     >
                       <p className="font-serif text-lg">{opt.label}</p>
                       <p
                         className={`mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] ${
-                          active ? "text-[#5e574d]" : "text-[#827b70]"
+                          active ? "text-[#5e574d]" : "text-[#8a8276]"
                         }`}
                       >
                         {opt.note}
@@ -242,7 +242,7 @@ export function SetupWizard({
 
             {classCode === "11" || classCode === "12" ? (
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8a8276]">
                   Stream
                 </p>
                 <div className="mt-2 grid gap-2.5 sm:grid-cols-3">
@@ -253,10 +253,10 @@ export function SetupWizard({
                         key={opt.code}
                         type="button"
                         onClick={() => handleTrackChange(classCode, opt.code)}
-                        className={`border px-3.5 py-2.5 text-left text-xs transition-colors ${
+                        className={`rounded-xl border px-3.5 py-2.5 text-left text-xs transition-colors ${
                           active
-                            ? "border-[#c96a4b] bg-[#c96a4b]/18 text-[#f0eae0]"
-                            : "border-[#2d2a25] bg-[#211f1b] text-[#beb6a8] hover:border-[#433e36]"
+                            ? "border-[#c96a4b]/75 bg-[#c96a4b]/18 text-[#f0eae0]"
+                            : "glass-btn-ghost text-[#c2b9aa]"
                         }`}
                       >
                         {opt.label}
@@ -267,11 +267,11 @@ export function SetupWizard({
               </div>
             ) : null}
 
-            <div className="flex justify-end border-t border-[#2d2a25] pt-5">
+            <div className="flex justify-end border-t border-white/10 pt-5">
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="border border-[#c9bfa9] bg-[#e8e0d0] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#161412] hover:bg-[#f0eae0]"
+                className="glass-btn-primary rounded-full border px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em]"
               >
                 Next: Subjects →
               </button>
@@ -298,20 +298,20 @@ export function SetupWizard({
                     key={subj.code}
                     type="button"
                     onClick={() => toggleSubject(subj.code)}
-                    className={`flex items-center justify-between border px-3.5 py-3 text-left transition-colors ${
+                    className={`flex items-center justify-between rounded-xl border px-3.5 py-3 text-left transition-colors ${
                       selected
-                        ? "border-[#c96a4b] bg-[#211f1b] text-[#f0eae0]"
-                        : "border-[#2d2a25] bg-[#131210] text-[#827b70] hover:border-[#433e36]"
+                        ? "border-[#c96a4b]/75 bg-[#c96a4b]/14 text-[#f0eae0]"
+                        : "glass-btn-ghost text-[#8a8276]"
                     }`}
                   >
                     <div>
                       <p className="text-sm font-medium">{subj.name}</p>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#827b70]">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8a8276]">
                         CODE {subj.code} · {subj.chapters.length} CHAPTERS
                       </p>
                     </div>
                     <span
-                      className="h-2.5 w-2.5 border"
+                      className="h-2.5 w-2.5 rounded-full border"
                       style={{
                         backgroundColor: selected
                           ? subj.accentColor
@@ -324,18 +324,18 @@ export function SetupWizard({
               })}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#2d2a25] pt-5">
+            <div className="flex items-center justify-between border-t border-white/10 pt-5">
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="border border-[#2d2a25] bg-[#211f1b] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#beb6a8] hover:border-[#433e36]"
+                className="glass-btn-ghost rounded-full border px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#c2b9aa]"
               >
                 ← Back
               </button>
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="border border-[#c9bfa9] bg-[#e8e0d0] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#161412] hover:bg-[#f0eae0]"
+                className="glass-btn-primary rounded-full border px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em]"
               >
                 Next: Exam Target →
               </button>
@@ -366,7 +366,7 @@ export function SetupWizard({
                   id="exam-title"
                   value={examTitle}
                   onChange={(e) => setExamTitle(e.target.value)}
-                  className="mt-1.5 w-full border border-[#2d2a25] bg-[#131210] px-3.5 py-2.5 text-sm text-[#f0eae0] focus:border-[#c96a4b] focus:outline-none"
+                  className="glass-input mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm text-[#f0eae0] focus:outline-none"
                 >
                   <option value="Unit Test / Periodic Test">
                     Unit Test / Periodic Test
@@ -386,7 +386,7 @@ export function SetupWizard({
               <div>
                 <label
                   htmlFor="exam-date"
-                  className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]"
+                  className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#8a8276]"
                 >
                   Target Date
                 </label>
@@ -395,7 +395,7 @@ export function SetupWizard({
                   type="date"
                   value={examDate}
                   onChange={(e) => setExamDate(e.target.value)}
-                  className="mt-1.5 w-full border border-[#2d2a25] bg-[#131210] px-3.5 py-2.5 text-sm text-[#f0eae0] focus:border-[#c96a4b] focus:outline-none"
+                  className="glass-input mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm text-[#f0eae0] focus:outline-none"
                 />
               </div>
             </div>
@@ -403,7 +403,7 @@ export function SetupWizard({
             <div>
               <label
                 htmlFor="term-label"
-                className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]"
+                className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#8a8276]"
               >
                 Academic Session Label
               </label>
@@ -413,15 +413,15 @@ export function SetupWizard({
                 value={termLabel}
                 onChange={(e) => setTermLabel(e.target.value)}
                 placeholder="2026-27"
-                className="mt-1.5 w-full border border-[#2d2a25] bg-[#131210] px-3.5 py-2.5 text-sm text-[#f0eae0] focus:border-[#c96a4b] focus:outline-none"
+                className="glass-input mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm text-[#f0eae0] focus:outline-none"
               />
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#2d2a25] pt-5">
+            <div className="flex items-center justify-between border-t border-white/10 pt-5">
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="border border-[#2d2a25] bg-[#211f1b] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#beb6a8] hover:border-[#433e36]"
+                className="glass-btn-ghost rounded-full border px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#c2b9aa]"
               >
                 ← Back
               </button>
@@ -429,7 +429,7 @@ export function SetupWizard({
                 type="button"
                 disabled={saving}
                 onClick={handleFinish}
-                className="border border-[#c96a4b] bg-[#c96a4b] px-6 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#131210] transition-colors hover:bg-[#d87959] disabled:opacity-60"
+                className="glass-btn-primary rounded-full border px-6 py-2.5 font-mono text-xs uppercase tracking-[0.14em] disabled:opacity-60"
               >
                 {saving ? "Building Almanac..." : "Build My Almanac →"}
               </button>

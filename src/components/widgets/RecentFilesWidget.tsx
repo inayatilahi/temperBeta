@@ -46,7 +46,7 @@ export function RecentFilesWidget({
             <p className="text-xs text-[#827b70]">No PDFs uploaded.</p>
             <Link
               href={`${basePath}/library`}
-              className="mt-3 inline-flex border border-[#2d2a25] bg-[#211f1b] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#f0eae0] hover:border-[#433e36]"
+              className="glass-btn-ghost mt-3 inline-flex rounded-full border px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#f0eae0]"
             >
               + Upload
             </Link>

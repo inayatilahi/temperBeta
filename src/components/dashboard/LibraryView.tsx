@@ -336,7 +336,7 @@ export function LibraryView({ basePath = "/app" }: LibraryViewProps) {
           </h1>
         </div>
 
-        <span className="border border-[#2d2a25] bg-[#1a1815] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#beb6a8]">
+        <span className="glass-inset rounded-full border px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#c2b9aa]">
           {pdfs.length} / {MAX_FREE_USER_PDFS} PDFS · {usedMb} / 50 MB USED
         </span>
       </div>
@@ -344,7 +344,7 @@ export function LibraryView({ basePath = "/app" }: LibraryViewProps) {
       {errorMsg ? (
         <div
           role="alert"
-          className="border border-[#c96a4b] bg-[#c96a4b]/12 p-3.5 text-xs text-[#f0eae0]"
+          className="rounded-xl border border-[#c96a4b] bg-[#c96a4b]/12 p-3.5 text-xs text-[#f0eae0]"
         >
           {errorMsg}
         </div>
@@ -354,8 +354,8 @@ export function LibraryView({ basePath = "/app" }: LibraryViewProps) {
       <HairlineCard
         className={`border-dashed p-6 transition-colors ${
           dragActive
-            ? "border-[#c96a4b] bg-[#211f1b]"
-            : "border-[#433e36] bg-[#1a1815]"
+            ? "border-[#c96a4b]"
+            : ""
         }`}
       >
         <div
@@ -373,14 +373,14 @@ export function LibraryView({ basePath = "/app" }: LibraryViewProps) {
           className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
         >
           <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#2d2a25] bg-[#211f1b] text-[#c96a4b]">
+            <div className="glass-inset flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-[#c96a4b]">
               <FileUp className="h-5 w-5" />
             </div>
             <div>
               <p className="text-sm font-medium text-[#f0eae0]">
                 {uploadStage ?? "Drop PDF (15 MB max)"}
               </p>
-              <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#827b70]">
+              <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#8a8276]">
                 TEXT &amp; SCANNED PDFS ACCEPTED
               </p>
             </div>
@@ -391,7 +391,7 @@ export function LibraryView({ basePath = "/app" }: LibraryViewProps) {
               aria-label="Tag PDF with subject"
               value={selectedSubject}
               onChange={(e) => setSelectedSubject(e.target.value)}
-              className="border border-[#2d2a25] bg-[#131210] px-3 py-2 font-mono text-[10px] uppercase text-[#beb6a8] focus:border-[#c96a4b] focus:outline-none"
+              className="glass-input rounded-full border px-3.5 py-2 font-mono text-[10px] uppercase text-[#c2b9aa] focus:outline-none"
             >
               <option value="">General / All</option>
               {subjects.map((s) => (
@@ -417,7 +417,7 @@ export function LibraryView({ basePath = "/app" }: LibraryViewProps) {
               type="button"
               disabled={Boolean(uploadStage)}
               onClick={() => fileInputRef.current?.click()}
-              className="border border-[#c9bfa9] bg-[#e8e0d0] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#161412] hover:bg-[#f0eae0] disabled:opacity-60"
+              className="glass-btn-primary rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] disabled:opacity-60"
             >
               {uploadStage ? "Working..." : "+ Upload PDF"}
             </button>
@@ -510,11 +510,11 @@ export function LibraryView({ basePath = "/app" }: LibraryViewProps) {
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center gap-2 border-t border-[#2d2a25] pt-4">
+                <div className="mt-5 flex items-center gap-2 border-t border-white/10 pt-4">
                   <button
                     type="button"
                     onClick={() => openPdfInReader(pdf, 1)}
-                    className="flex-1 border border-[#c9bfa9] bg-[#e8e0d0] py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#161412] hover:bg-[#f0eae0]"
+                    className="glass-btn-primary flex-1 rounded-full border py-1.5 font-mono text-[10px] uppercase tracking-[0.14em]"
                   >
                     Read
                   </button>
@@ -522,7 +522,7 @@ export function LibraryView({ basePath = "/app" }: LibraryViewProps) {
                     type="button"
                     onClick={() => handleDelete(pdf)}
                     aria-label={`Delete ${pdf.file_name}`}
-                    className="border border-[#2d2a25] bg-[#211f1b] px-3 py-1.5 text-[#827b70] hover:border-[#c96a4b] hover:text-[#f0eae0]"
+                    className="glass-btn-ghost rounded-full border px-3 py-1.5 text-[#8a8276] hover:border-[#c96a4b] hover:text-[#f0eae0]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

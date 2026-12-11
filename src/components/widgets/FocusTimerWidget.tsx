@@ -76,17 +76,17 @@ export function FocusTimerWidget() {
         ) : null}
       </div>
 
-      <div className="mt-5 space-y-2.5 border-t border-[#2d2a25] pt-4">
+      <div className="mt-5 space-y-2.5 border-t border-white/10 pt-4">
         <div className="flex flex-wrap gap-1.5">
           {[25, 50].map((m) => (
             <button
               key={m}
               type="button"
               onClick={() => selectPreset(m)}
-              className={`border px-2.5 py-1 font-mono text-[9px] uppercase ${
+              className={`rounded-full border px-2.5 py-1 font-mono text-[9px] uppercase ${
                 mode === "countdown" && presetMinutes === m
-                  ? "border-[#c96a4b] bg-[#c96a4b]/18 text-[#f0eae0]"
-                  : "border-[#2d2a25] bg-[#211f1b] text-[#827b70] hover:text-[#f0eae0]"
+                  ? "border-[#c96a4b]/75 bg-[#c96a4b]/18 text-[#f0eae0]"
+                  : "glass-btn-ghost text-[#8a8276] hover:text-[#f0eae0]"
               }`}
             >
               {m}m
@@ -95,10 +95,10 @@ export function FocusTimerWidget() {
           <button
             type="button"
             onClick={switchToStopwatch}
-            className={`border px-2.5 py-1 font-mono text-[9px] uppercase ${
+            className={`rounded-full border px-2.5 py-1 font-mono text-[9px] uppercase ${
               mode === "stopwatch"
-                ? "border-[#c96a4b] bg-[#c96a4b]/18 text-[#f0eae0]"
-                : "border-[#2d2a25] bg-[#211f1b] text-[#827b70] hover:text-[#f0eae0]"
+                ? "border-[#c96a4b]/75 bg-[#c96a4b]/18 text-[#f0eae0]"
+                : "glass-btn-ghost text-[#8a8276] hover:text-[#f0eae0]"
             }`}
           >
             Stopwatch
@@ -109,7 +109,7 @@ export function FocusTimerWidget() {
           <button
             type="button"
             onClick={() => setRunning((r) => !r)}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 border border-[#c9bfa9] bg-[#e8e0d0] py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#161412] hover:bg-[#f0eae0]"
+            className="glass-btn-primary inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border py-1.5 font-mono text-[10px] uppercase tracking-[0.14em]"
           >
             {running ? (
               <>
@@ -125,7 +125,7 @@ export function FocusTimerWidget() {
             type="button"
             onClick={resetClock}
             aria-label="Reset focus timer"
-            className="border border-[#2d2a25] bg-[#211f1b] px-3 py-1.5 text-[#827b70] hover:text-[#f0eae0]"
+            className="glass-btn-ghost rounded-full border px-3 py-1.5 text-[#8a8276] hover:text-[#f0eae0]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </button>

@@ -65,14 +65,14 @@ function TodoRow({
   }
 
   return (
-    <div className="flex flex-col gap-2 border-b border-[#2d2a25] py-2.5 last:border-b-0 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-2 border-b border-white/10 py-2.5 last:border-b-0 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <button
           type="button"
           onClick={() =>
             void onUpdate(item.id, { status: nextTodoStatus(item.status) })
           }
-          className={`inline-flex shrink-0 items-center gap-1.5 border px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] transition-colors ${badge.badgeClass}`}
+          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] transition-colors ${badge.badgeClass}`}
         >
           <span>{badge.symbol}</span>
           <span>{badge.label}</span>
@@ -101,7 +101,7 @@ function TodoRow({
               setDraftTitle(item.title);
               setEditing(true);
             }}
-            className={`truncate text-left text-xs ${
+            className={`text-left text-xs leading-snug ${
               item.status === "done"
                 ? "text-[#827b70] line-through"
                 : "text-[#f0eae0] hover:text-[#e8e0d0]"
@@ -119,7 +119,7 @@ function TodoRow({
           onChange={(e) =>
             void onUpdate(item.id, { subject_code: e.target.value || null })
           }
-          className="max-w-[96px] border border-[#2d2a25] bg-[#131210] px-1.5 py-0.5 font-mono text-[9px] uppercase text-[#beb6a8] focus:outline-none"
+          className="glass-input max-w-[92px] rounded-lg border px-1.5 py-0.5 font-mono text-[9px] uppercase text-[#c2b9aa] focus:outline-none"
         >
           <option value="">General</option>
           {subjects.map((s) => (
@@ -136,7 +136,7 @@ function TodoRow({
           onChange={(e) =>
             void onUpdate(item.id, { due_date: e.target.value || null })
           }
-          className="w-[104px] border border-[#2d2a25] bg-[#131210] px-1.5 py-0.5 font-mono text-[9px] text-[#827b70] focus:outline-none"
+          className="glass-input w-[112px] rounded-lg border px-1.5 py-0.5 font-mono text-[9px] text-[#8a8276] focus:outline-none"
         />
 
         <button
@@ -189,21 +189,21 @@ export function TodoListWidget() {
 
   return (
     <HairlineCard className="p-5 md:col-span-2">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2d2a25] pb-3">
-        <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#827b70]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+        <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#8a8276]">
           TO-DO
         </p>
 
-        <div className="flex border border-[#2d2a25] bg-[#131210]">
+        <div className="glass-inset flex overflow-hidden rounded-full border p-0.5">
           {(["active", "all", "done"] as const).map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setFilter(tab)}
-              className={`px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] ${
+              className={`rounded-full px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] ${
                 filter === tab
-                  ? "bg-[#e8e0d0] text-[#161412]"
-                  : "text-[#827b70] hover:text-[#f0eae0]"
+                  ? "glass-btn-primary"
+                  : "text-[#8a8276] hover:text-[#f0eae0]"
               }`}
             >
               {tab}
@@ -214,21 +214,21 @@ export function TodoListWidget() {
 
       <form
         onSubmit={handleCreate}
-        className="mt-3 flex flex-col gap-2 border border-[#2d2a25] bg-[#211f1b] p-2 sm:flex-row sm:items-center"
+        className="glass-inset mt-3 flex flex-col gap-2 rounded-xl border p-2 sm:flex-row sm:items-center"
       >
         <input
           type="text"
           value={newTitle}
           onChange={(e) => setNewTitle(e.target.value)}
           placeholder="+ New task..."
-          className="min-w-0 flex-1 bg-transparent px-2 py-1 text-xs text-[#f0eae0] placeholder:text-[#827b70] focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent px-2 py-1 text-xs text-[#f0eae0] placeholder:text-[#8a8276] focus:outline-none"
         />
         <div className="flex flex-wrap items-center gap-2">
           <select
             aria-label="New task subject"
             value={newSubject}
             onChange={(e) => setNewSubject(e.target.value)}
-            className="border border-[#2d2a25] bg-[#131210] px-2 py-1 font-mono text-[9px] uppercase text-[#beb6a8] focus:outline-none"
+            className="glass-input rounded-lg border px-2 py-1 font-mono text-[9px] uppercase text-[#c2b9aa] focus:outline-none"
           >
             <option value="">General</option>
             {subjects.map((s) => (
@@ -242,11 +242,11 @@ export function TodoListWidget() {
             aria-label="New task due date"
             value={newDue}
             onChange={(e) => setNewDue(e.target.value)}
-            className="border border-[#2d2a25] bg-[#131210] px-2 py-1 font-mono text-[9px] text-[#827b70] focus:outline-none"
+            className="glass-input rounded-lg border px-2 py-1 font-mono text-[9px] text-[#8a8276] focus:outline-none"
           />
           <button
             type="submit"
-            className="inline-flex items-center gap-1 border border-[#c9bfa9] bg-[#e8e0d0] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#161412] hover:bg-[#f0eae0]"
+            className="glass-btn-primary inline-flex items-center gap-1 rounded-full border px-3 py-1 font-mono text-[9px] uppercase tracking-[0.12em]"
           >
             <Plus className="h-3 w-3" />
             Add

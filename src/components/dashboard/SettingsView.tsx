@@ -138,14 +138,14 @@ export function SettingsView() {
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="mt-1.5 w-full border border-[#2d2a25] bg-[#131210] px-3.5 py-2 text-sm text-[#f0eae0] focus:border-[#c96a4b] focus:outline-none"
+                className="glass-input mt-1.5 w-full rounded-xl border px-3.5 py-2 text-sm text-[#f0eae0] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="settings-term"
-                className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]"
+                className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#8a8276]"
               >
                 Session Label
               </label>
@@ -154,7 +154,7 @@ export function SettingsView() {
                 type="text"
                 value={termLabel}
                 onChange={(e) => setTermLabel(e.target.value)}
-                className="mt-1.5 w-full border border-[#2d2a25] bg-[#131210] px-3.5 py-2 text-sm text-[#f0eae0] focus:border-[#c96a4b] focus:outline-none"
+                className="glass-input mt-1.5 w-full rounded-xl border px-3.5 py-2 text-sm text-[#f0eae0] focus:outline-none"
               />
             </div>
           </div>
@@ -163,7 +163,7 @@ export function SettingsView() {
             <div>
               <label
                 htmlFor="settings-class"
-                className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]"
+                className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#8a8276]"
               >
                 Class
               </label>
@@ -173,7 +173,7 @@ export function SettingsView() {
                 onChange={(e) =>
                   handleTrackSwitch(e.target.value as ClassCode, stream)
                 }
-                className="mt-1.5 w-full border border-[#2d2a25] bg-[#131210] px-3.5 py-2 text-sm text-[#f0eae0] focus:border-[#c96a4b] focus:outline-none"
+                className="glass-input mt-1.5 w-full rounded-xl border px-3.5 py-2 text-sm text-[#f0eae0] focus:outline-none"
               >
                 <option value="9">Class 9</option>
                 <option value="10">Class 10</option>
@@ -186,7 +186,7 @@ export function SettingsView() {
               <div>
                 <label
                   htmlFor="settings-stream"
-                  className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]"
+                  className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#8a8276]"
                 >
                   Stream
                 </label>
@@ -196,7 +196,7 @@ export function SettingsView() {
                   onChange={(e) =>
                     handleTrackSwitch(classCode, e.target.value as StreamCode)
                   }
-                  className="mt-1.5 w-full border border-[#2d2a25] bg-[#131210] px-3.5 py-2 text-sm text-[#f0eae0] focus:border-[#c96a4b] focus:outline-none"
+                  className="glass-input mt-1.5 w-full rounded-xl border px-3.5 py-2 text-sm text-[#f0eae0] focus:outline-none"
                 >
                   <option value="science">Science</option>
                   <option value="commerce">Commerce</option>
@@ -207,7 +207,7 @@ export function SettingsView() {
           </div>
 
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8a8276]">
               Active Subjects
             </p>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -218,10 +218,10 @@ export function SettingsView() {
                     key={subj.code}
                     type="button"
                     onClick={() => toggleSubject(subj.code)}
-                    className={`flex items-center justify-between border px-3 py-2 text-left text-xs ${
+                    className={`flex items-center justify-between rounded-xl border px-3 py-2 text-left text-xs ${
                       active
-                        ? "border-[#c96a4b] bg-[#211f1b] text-[#f0eae0]"
-                        : "border-[#2d2a25] bg-[#131210] text-[#827b70]"
+                        ? "border-[#c96a4b]/70 bg-[#c96a4b]/12 text-[#f0eae0]"
+                        : "glass-inset text-[#8a8276]"
                     }`}
                   >
                     <span>{subj.name}</span>
@@ -232,11 +232,11 @@ export function SettingsView() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#2d2a25] pt-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
             <button
               type="button"
               onClick={handleLogout}
-              className="border border-[#2d2a25] bg-[#211f1b] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#beb6a8] hover:border-[#c96a4b] hover:text-[#f0eae0]"
+              className="glass-btn-ghost rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#c2b9aa] hover:border-[#c96a4b] hover:text-[#f0eae0]"
             >
               {mode === "sandbox" ? "Exit Sandbox" : "Log Out"}
             </button>
@@ -244,7 +244,7 @@ export function SettingsView() {
             <button
               type="submit"
               disabled={saving}
-              className="border border-[#c9bfa9] bg-[#e8e0d0] px-5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#161412] hover:bg-[#f0eae0] disabled:opacity-60"
+              className="glass-btn-primary rounded-full border px-5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] disabled:opacity-60"
             >
               {saving ? "Saving..." : "Save Changes"}
             </button>

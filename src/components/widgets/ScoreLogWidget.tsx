@@ -76,7 +76,7 @@ export function ScoreLogWidget() {
           <button
             type="button"
             onClick={() => setAdding((v) => !v)}
-            className="inline-flex items-center gap-1 border border-[#2d2a25] bg-[#211f1b] px-2 py-0.5 font-mono text-[9px] uppercase text-[#f0eae0] hover:border-[#433e36]"
+            className="glass-btn-ghost inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[9px] uppercase text-[#f0eae0]"
           >
             <Plus className="h-3 w-3" /> Log
           </button>
@@ -86,7 +86,7 @@ export function ScoreLogWidget() {
           <span className="font-serif text-3xl text-[#f0eae0]">
             {averagePct !== null ? `${averagePct}%` : "—"}
           </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#827b70]">
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8a8276]">
             AVG ({scores.length} {scores.length === 1 ? "TEST" : "TESTS"})
           </span>
         </div>
@@ -94,7 +94,7 @@ export function ScoreLogWidget() {
         {adding ? (
           <form
             onSubmit={handleSubmit}
-            className="mt-3 space-y-2 border border-[#2d2a25] bg-[#211f1b] p-3"
+            className="glass-inset mt-3 space-y-2 rounded-xl border p-3"
           >
             {formError ? (
               <p className="text-[11px] text-[#c96a4b]">{formError}</p>
@@ -103,7 +103,7 @@ export function ScoreLogWidget() {
               aria-label="Subject for test score"
               value={subjectCode}
               onChange={(e) => setSubjectCode(e.target.value)}
-              className="w-full border border-[#2d2a25] bg-[#131210] px-2 py-1 text-xs text-[#f0eae0]"
+              className="glass-input w-full rounded-lg border px-2 py-1 text-xs text-[#f0eae0] focus:outline-none"
             >
               {subjects.map((s) => (
                 <option key={s.code} value={s.code}>
@@ -117,7 +117,7 @@ export function ScoreLogWidget() {
               value={assessment}
               onChange={(e) => setAssessment(e.target.value)}
               placeholder="Test name"
-              className="w-full border border-[#2d2a25] bg-[#131210] px-2 py-1 text-xs text-[#f0eae0]"
+              className="glass-input w-full rounded-lg border px-2 py-1 text-xs text-[#f0eae0] focus:outline-none"
             />
             <div className="grid grid-cols-2 gap-2">
               <input
@@ -127,7 +127,7 @@ export function ScoreLogWidget() {
                 value={obtained}
                 onChange={(e) => setObtained(e.target.value)}
                 placeholder="Scored"
-                className="border border-[#2d2a25] bg-[#131210] px-2 py-1 text-xs text-[#f0eae0]"
+                className="glass-input rounded-lg border px-2 py-1 text-xs text-[#f0eae0] focus:outline-none"
               />
               <input
                 type="number"
@@ -136,12 +136,12 @@ export function ScoreLogWidget() {
                 value={maxMarks}
                 onChange={(e) => setMaxMarks(e.target.value)}
                 placeholder="Max"
-                className="border border-[#2d2a25] bg-[#131210] px-2 py-1 text-xs text-[#f0eae0]"
+                className="glass-input rounded-lg border px-2 py-1 text-xs text-[#f0eae0] focus:outline-none"
               />
             </div>
             <button
               type="submit"
-              className="w-full border border-[#c9bfa9] bg-[#e8e0d0] py-1 font-mono text-[10px] uppercase text-[#161412]"
+              className="glass-btn-primary w-full rounded-full border py-1 font-mono text-[10px] uppercase"
             >
               Save
             </button>

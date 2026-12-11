@@ -142,18 +142,18 @@ export function AskView({ basePath = "/app" }: AskViewProps) {
 
       <form onSubmit={handleSearchSubmit} className="flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#827b70]" />
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a8276]" />
           <input
             type="search"
             value={query}
             onChange={(e) => handleQueryChange(e.target.value)}
             placeholder="Ask a specific term or concept from your uploaded PDFs..."
-            className="w-full border border-[#2d2a25] bg-[#1a1815] py-3 pl-10 pr-4 text-sm text-[#f0eae0] placeholder:text-[#827b70] focus:border-[#c96a4b] focus:outline-none"
+            className="glass-input w-full rounded-full border py-3 pl-11 pr-4 text-sm text-[#f0eae0] placeholder:text-[#8a8276] focus:outline-none"
           />
         </div>
         <button
           type="submit"
-          className="border border-[#c9bfa9] bg-[#e8e0d0] px-6 py-3 font-mono text-xs uppercase tracking-[0.14em] text-[#161412] hover:bg-[#f0eae0]"
+          className="glass-btn-primary rounded-full border px-6 py-3 font-mono text-xs uppercase tracking-[0.14em]"
         >
           Search PDFs
         </button>

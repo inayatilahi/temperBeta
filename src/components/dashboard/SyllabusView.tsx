@@ -107,14 +107,14 @@ export function SyllabusView({ basePath = "/app" }: SyllabusViewProps) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Find a chapter..."
-              className="w-52 border border-[#2d2a25] bg-[#1a1815] py-2 pl-8 pr-3 text-xs text-[#f0eae0] placeholder:text-[#827b70] focus:border-[#c96a4b] focus:outline-none"
+              className="glass-input w-52 rounded-full border py-2 pl-8 pr-3 text-xs text-[#f0eae0] placeholder:text-[#8a8276] focus:outline-none"
             />
           </div>
 
           <button
             type="button"
             onClick={toggleExpandAll}
-            className="border border-[#2d2a25] bg-[#1a1815] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#beb6a8] hover:border-[#433e36] hover:text-[#f0eae0]"
+            className="glass-btn-ghost rounded-full border px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#c2b9aa] hover:text-[#f0eae0]"
           >
             {allCollapsed ? "+ Expand All" : "− Collapse All"}
           </button>
@@ -125,10 +125,10 @@ export function SyllabusView({ basePath = "/app" }: SyllabusViewProps) {
         <button
           type="button"
           onClick={() => setFilter("all")}
-          className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${
+          className={`rounded-full border px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${
             filter === "all"
-              ? "border-[#c9bfa9] bg-[#e8e0d0] text-[#161412]"
-              : "border-[#2d2a25] bg-[#1a1815] text-[#beb6a8] hover:border-[#433e36]"
+              ? "glass-btn-primary"
+              : "glass-btn-ghost text-[#c2b9aa]"
           }`}
         >
           All ({chapters.length})
@@ -142,10 +142,10 @@ export function SyllabusView({ basePath = "/app" }: SyllabusViewProps) {
               key={status}
               type="button"
               onClick={() => setFilter(status)}
-              className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${
+              className={`rounded-full border px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${
                 active
-                  ? "border-[#c96a4b] bg-[#c96a4b]/20 text-[#f0eae0]"
-                  : "border-[#2d2a25] bg-[#1a1815] text-[#beb6a8] hover:border-[#433e36]"
+                  ? "border-[#c96a4b]/70 bg-[#c96a4b]/20 text-[#f0eae0]"
+                  : "glass-btn-ghost text-[#c2b9aa]"
               }`}
             >
               {meta.label}
@@ -173,14 +173,14 @@ export function SyllabusView({ basePath = "/app" }: SyllabusViewProps) {
                 <button
                   type="button"
                   onClick={() => toggleSubject(group.code)}
-                  className="flex w-full flex-wrap items-center justify-between gap-4 bg-[#1a1815] px-5 py-4 text-left transition-colors hover:bg-[#211f1b]"
+                  className="flex w-full flex-wrap items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-white/[0.03]"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-[10px] text-[#827b70]">
+                    <span className="font-mono text-[10px] text-[#8a8276]">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <span
-                      className="h-2.5 w-2.5"
+                      className="h-2.5 w-2.5 rounded-full"
                       style={{ backgroundColor: group.accent }}
                     />
                     <span className="font-serif text-2xl text-[#f0eae0]">
@@ -225,7 +225,7 @@ export function SyllabusView({ basePath = "/app" }: SyllabusViewProps) {
                 </button>
 
                 {!collapsed ? (
-                  <div className="divide-y divide-[#2d2a25] border-t border-[#2d2a25]">
+                  <div className="divide-y divide-white/10 border-t border-white/10">
                     {group.items.map((ch) => {
                       const st = statusMap[ch.id] ?? "not_started";
                       const linkedPdfId = linkedPdfMap[ch.id] ?? null;
@@ -234,7 +234,7 @@ export function SyllabusView({ basePath = "/app" }: SyllabusViewProps) {
                       return (
                         <div
                           key={ch.id}
-                          className="flex flex-col gap-3 px-5 py-3.5 transition-colors hover:bg-[#1f1d19] sm:flex-row sm:items-center sm:justify-between"
+                          className="flex flex-col gap-3 px-5 py-3.5 transition-colors hover:bg-white/[0.025] sm:flex-row sm:items-center sm:justify-between"
                         >
                           <div className="flex items-baseline gap-3">
                             <span className="w-6 shrink-0 font-mono text-[10px] text-[#827b70]">

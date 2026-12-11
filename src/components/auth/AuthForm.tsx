@@ -133,7 +133,7 @@ export function AuthForm({ mode, supabaseReady, nextPath = "/app" }: AuthFormPro
   return (
     <div className="space-y-5">
       {!supabaseReady ? (
-        <div className="border border-[#c89b54]/50 bg-[#211f1b] p-3.5 text-xs leading-relaxed text-[#e0b872]">
+        <div className="glass-inset rounded-xl border border-[#c89b54]/45 p-3.5 text-xs leading-relaxed text-[#e0b872]">
           <p className="font-mono text-[10px] uppercase tracking-[0.14em]">
             SUPABASE NOT CONNECTED YET
           </p>
@@ -150,14 +150,14 @@ export function AuthForm({ mode, supabaseReady, nextPath = "/app" }: AuthFormPro
       {errorMsg ? (
         <div
           role="alert"
-          className="border border-[#c96a4b]/60 bg-[#c96a4b]/10 p-3 text-xs text-[#f0eae0]"
+          className="rounded-xl border border-[#c96a4b]/60 bg-[#c96a4b]/10 p-3 text-xs text-[#f0eae0]"
         >
           {errorMsg}
         </div>
       ) : null}
 
       {infoMsg ? (
-        <div className="border border-[#7d9b76]/60 bg-[#7d9b76]/12 p-3 text-xs text-[#f0eae0]">
+        <div className="rounded-xl border border-[#7d9b76]/60 bg-[#7d9b76]/12 p-3 text-xs text-[#f0eae0]">
           {infoMsg}
         </div>
       ) : null}
@@ -167,7 +167,7 @@ export function AuthForm({ mode, supabaseReady, nextPath = "/app" }: AuthFormPro
           <div>
             <label
               htmlFor="auth-name"
-              className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]"
+              className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#8a8276]"
             >
               Student Name
             </label>
@@ -178,7 +178,7 @@ export function AuthForm({ mode, supabaseReady, nextPath = "/app" }: AuthFormPro
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="e.g., Aarav Sharma"
-              className="mt-1.5 w-full border border-[#2d2a25] bg-[#131210] px-3.5 py-2.5 text-sm text-[#f0eae0] placeholder:text-[#666057] focus:border-[#c96a4b] focus:outline-none"
+              className="glass-input mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm text-[#f0eae0] placeholder:text-[#666057] focus:outline-none"
             />
           </div>
         ) : null}
@@ -187,7 +187,7 @@ export function AuthForm({ mode, supabaseReady, nextPath = "/app" }: AuthFormPro
           <div>
             <label
               htmlFor="auth-email"
-              className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]"
+              className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#8a8276]"
             >
               Email Address
             </label>
@@ -199,7 +199,7 @@ export function AuthForm({ mode, supabaseReady, nextPath = "/app" }: AuthFormPro
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="mt-1.5 w-full border border-[#2d2a25] bg-[#131210] px-3.5 py-2.5 text-sm text-[#f0eae0] placeholder:text-[#666057] focus:border-[#c96a4b] focus:outline-none"
+              className="glass-input mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm text-[#f0eae0] placeholder:text-[#666057] focus:outline-none"
             />
           </div>
         ) : null}
@@ -209,14 +209,14 @@ export function AuthForm({ mode, supabaseReady, nextPath = "/app" }: AuthFormPro
             <div className="flex items-center justify-between">
               <label
                 htmlFor="auth-password"
-                className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#827b70]"
+                className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#8a8276]"
               >
                 {mode === "reset" ? "New Password" : "Password"}
               </label>
               {mode === "login" ? (
                 <Link
                   href="/forgot-password"
-                  className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#827b70] hover:text-[#f0eae0]"
+                  className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8a8276] hover:text-[#f0eae0]"
                 >
                   Forgot?
                 </Link>
@@ -232,7 +232,7 @@ export function AuthForm({ mode, supabaseReady, nextPath = "/app" }: AuthFormPro
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Minimum 8 characters"
-              className="mt-1.5 w-full border border-[#2d2a25] bg-[#131210] px-3.5 py-2.5 text-sm text-[#f0eae0] placeholder:text-[#666057] focus:border-[#c96a4b] focus:outline-none"
+              className="glass-input mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm text-[#f0eae0] placeholder:text-[#666057] focus:outline-none"
             />
           </div>
         ) : null}
@@ -240,7 +240,7 @@ export function AuthForm({ mode, supabaseReady, nextPath = "/app" }: AuthFormPro
         <button
           type="submit"
           disabled={loading}
-          className="w-full border border-[#c9bfa9] bg-[#e8e0d0] py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#161412] transition-colors hover:bg-[#f0eae0] disabled:cursor-not-allowed disabled:opacity-60"
+          className="glass-btn-primary w-full rounded-full border py-2.5 font-mono text-xs uppercase tracking-[0.14em] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading
             ? "Please wait..."
@@ -268,7 +268,7 @@ export function AuthForm({ mode, supabaseReady, nextPath = "/app" }: AuthFormPro
             type="button"
             onClick={handleGoogleAuth}
             disabled={loading}
-            className="w-full border border-[#2d2a25] bg-[#211f1b] py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#f0eae0] transition-colors hover:border-[#433e36] disabled:opacity-60"
+            className="glass-btn-ghost w-full rounded-full border py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#f0eae0] disabled:opacity-60"
           >
             Continue with Google
           </button>

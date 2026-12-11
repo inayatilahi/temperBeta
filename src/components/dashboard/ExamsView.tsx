@@ -101,7 +101,7 @@ export function ExamsView() {
         </div>
 
         {/* Practice Clock */}
-        <HairlineCard variant="inset" className="flex items-center gap-3 px-4 py-2.5">
+        <HairlineCard variant="inset" className="flex items-center gap-3 rounded-full px-4 py-2">
           <Clock className="h-4 w-4 text-[#c96a4b]" />
           <span className="font-mono text-sm tracking-[0.1em] text-[#f0eae0]">
             {formatClock(secondsLeft)}
@@ -110,7 +110,7 @@ export function ExamsView() {
             type="button"
             onClick={() => setTimerRunning((v) => !v)}
             aria-label={timerRunning ? "Pause exam timer" : "Start exam timer"}
-            className="border border-[#2d2a25] bg-[#1a1815] p-1.5 text-[#f0eae0] hover:border-[#433e36]"
+            className="glass-btn-ghost rounded-full border p-1.5 text-[#f0eae0]"
           >
             {timerRunning ? (
               <Pause className="h-3.5 w-3.5" />
@@ -125,7 +125,7 @@ export function ExamsView() {
               setSecondsLeft((activePaper?.duration_minutes ?? 180) * 60);
             }}
             aria-label="Reset exam timer"
-            className="border border-[#2d2a25] bg-[#1a1815] p-1.5 text-[#827b70] hover:text-[#f0eae0]"
+            className="glass-btn-ghost rounded-full border p-1.5 text-[#8a8276] hover:text-[#f0eae0]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
@@ -140,10 +140,10 @@ export function ExamsView() {
               key={type}
               type="button"
               onClick={() => setTypeFilter(type)}
-              className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${
+              className={`rounded-full border px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${
                 typeFilter === type
-                  ? "border-[#c9bfa9] bg-[#e8e0d0] text-[#161412]"
-                  : "border-[#2d2a25] bg-[#1a1815] text-[#beb6a8] hover:border-[#433e36]"
+                  ? "glass-btn-primary"
+                  : "glass-btn-ghost text-[#c2b9aa]"
               }`}
             >
               {type}
@@ -156,7 +156,7 @@ export function ExamsView() {
             aria-label="Filter papers by subject"
             value={subjectFilter}
             onChange={(e) => setSubjectFilter(e.target.value)}
-            className="border border-[#2d2a25] bg-[#1a1815] px-3 py-2 font-mono text-[10px] uppercase text-[#f0eae0] focus:border-[#c96a4b] focus:outline-none"
+            className="glass-input rounded-full border px-3.5 py-2 font-mono text-[10px] uppercase text-[#f0eae0] focus:outline-none"
           >
             <option value="all">All Subjects</option>
             {subjectsInPapers.map(([code, name]) => (
@@ -255,7 +255,7 @@ export function ExamsView() {
               <button
                 type="button"
                 onClick={() => openPaper(paper)}
-                className="mt-5 w-full border border-[#c9bfa9] bg-[#e8e0d0] py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#161412] transition-colors hover:bg-[#f0eae0]"
+                className="glass-btn-primary mt-5 w-full rounded-full border py-2 font-mono text-[11px] uppercase tracking-[0.14em]"
               >
                 Open Paper &amp; Start Practice
               </button>
