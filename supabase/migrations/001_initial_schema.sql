@@ -448,3 +448,22 @@ drop policy if exists "test_scores_delete_own" on public.test_scores;
 create policy "test_scores_delete_own"
   on public.test_scores for delete
   using (auth.uid() = user_id);
+
+-- ----------------------------------------------------------------------------
+-- 11. Explicit Table & Schema Privileges (Required alongside RLS Policies)
+-- ----------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+
+-- Public read-only catalogs
+grant select on table public.syllabus_chapters to anon, authenticated;
+grant select on table public.exam_papers to anon, authenticated;
+
+-- User-owned workspace tables (row access strictly gated by RLS auth.uid())
+grant select, insert, update, delete on table public.profiles to authenticated;
+grant select, insert, update, delete on table public.user_pdfs to authenticated;
+grant select, insert, update, delete on table public.user_progress to authenticated;
+grant select, insert, delete on table public.pdf_chunks to authenticated;
+grant select, insert, update, delete on table public.exam_sittings to authenticated;
+grant select, insert, update, delete on table public.todos to authenticated;
+grant select, insert, update, delete on table public.test_scores to authenticated;
