@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { getSupabaseEnv } from "@/lib/env";
-import { loadLiveWorkspace } from "@/lib/workspace-data";
+import { loadLiveWorkspaceState } from "@/lib/workspace-data";
 import { WorkspaceProvider } from "@/components/layout/WorkspaceContext";
 import { AppShell } from "@/components/layout/AppShell";
 
@@ -17,13 +17,25 @@ export default async function AppLayout({
     redirect("/demo");
   }
 
-  const snapshot = await loadLiveWorkspace();
-  if (!snapshot) {
+  const state = await loadLiveWorkspaceState();
+  if (state.status === "unauthenticated") {
     redirect("/login");
   }
+  if (state.status === "needs_setup") {
+    redirect("/setup");
+  }
+
+  const { snapshot } = state;
+  const providerKey = [
+    snapshot.profile.id,
+    snapshot.profile.class_code ?? "",
+    snapshot.profile.stream ?? "",
+    snapshot.profile.selected_subjects.join(","),
+    snapshot.profile.updated_at,
+  ].join(":");
 
   return (
-    <WorkspaceProvider initial={snapshot}>
+    <WorkspaceProvider key={providerKey} initial={snapshot}>
       <AppShell basePath="/app">{children}</AppShell>
     </WorkspaceProvider>
   );

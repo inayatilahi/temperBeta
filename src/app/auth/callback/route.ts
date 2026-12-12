@@ -23,7 +23,10 @@ export async function GET(request: Request) {
             .eq("id", user.id)
             .maybeSingle();
 
-          const destination = profile?.setup_done ? safeNext : "/setup";
+          const destination =
+            safeNext === "/reset-password" || profile?.setup_done
+              ? safeNext
+              : "/setup";
           return NextResponse.redirect(`${origin}${destination}`);
         }
       }

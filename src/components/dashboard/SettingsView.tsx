@@ -16,7 +16,9 @@ export function SettingsView() {
   const [classCode, setClassCode] = useState<ClassCode>(
     profile.class_code ?? "12"
   );
-  const [stream, setStream] = useState<StreamCode>(profile.stream ?? "science");
+  const [stream, setStream] = useState<StreamCode>(
+    profile.stream && profile.stream !== "general" ? profile.stream : "science"
+  );
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>(
     profile.selected_subjects
   );
@@ -33,10 +35,12 @@ export function SettingsView() {
   );
 
   function handleTrackSwitch(nextClass: ClassCode, nextStream: StreamCode) {
+    const normalizedSeniorStream: StreamCode =
+      nextStream === "general" ? "science" : nextStream;
     setClassCode(nextClass);
-    setStream(nextStream);
+    setStream(normalizedSeniorStream);
     const resolved: StreamCode =
-      nextClass === "9" || nextClass === "10" ? "general" : nextStream;
+      nextClass === "9" || nextClass === "10" ? "general" : normalizedSeniorStream;
     setSelectedSubjects(
       getTrackSubjects(nextClass, resolved)
         .slice(0, 5)
@@ -73,15 +77,18 @@ export function SettingsView() {
     const supabase = createBrowserSupabaseClient();
     if (!supabase) return;
 
+    const nextName = fullName.trim() || "Student";
+    const nextTerm = termLabel.trim() || "2026-27";
+
     setSaving(true);
     const { error } = await supabase
       .from("profiles")
       .update({
-        full_name: fullName.trim() || "Student",
+        full_name: nextName,
         class_code: classCode,
         stream: effectiveStream,
         selected_subjects: selectedSubjects,
-        term_label: termLabel.trim() || "2026-27",
+        term_label: nextTerm,
       })
       .eq("id", profile.id);
 
@@ -91,6 +98,13 @@ export function SettingsView() {
       return;
     }
 
+    updateProfileLocal({
+      full_name: nextName,
+      class_code: classCode,
+      stream: effectiveStream,
+      selected_subjects: selectedSubjects,
+      term_label: nextTerm,
+    });
     setStatusMsg("Profile saved. Refreshing your syllabus track...");
     router.refresh();
   }

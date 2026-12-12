@@ -24,7 +24,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
   {
     "classCode": "9",
     "stream": "general",
-    "label": "Class 9 · CBSE",
+    "label": "Class 9 · Delhi DoE & CBSE",
     "subjects": [
       {
         "code": "041",
@@ -34,42 +34,77 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "9-general-041-01",
             "chapterNo": 1,
-            "title": "Brief History of Coordinate Geometry"
+            "title": "Number System"
           },
           {
             "id": "9-general-041-02",
             "chapterNo": 2,
-            "title": "Algebraic Expressions"
+            "title": "Introduction to Linear Polynomials"
           },
           {
             "id": "9-general-041-03",
             "chapterNo": 3,
-            "title": "Introduction to Rational Numbers"
+            "title": "Exploring Algebraic Identities"
           },
           {
             "id": "9-general-041-04",
             "chapterNo": 4,
-            "title": "Revisiting Algebraic Identities"
+            "title": "Sequences and Progressions"
           },
           {
             "id": "9-general-041-05",
             "chapterNo": 5,
-            "title": "Practical Applications and Uses of Circles"
+            "title": "Linear Equations in Two Variables"
           },
           {
             "id": "9-general-041-06",
             "chapterNo": 6,
-            "title": "Perimeter of Shapes"
+            "title": "Coordinate Geometry"
           },
           {
             "id": "9-general-041-07",
             "chapterNo": 7,
-            "title": "Concept of Probability and Randomness"
+            "title": "Introduction to Euclid’s Geometry: Axioms and Postulates"
           },
           {
             "id": "9-general-041-08",
             "chapterNo": 8,
-            "title": "Introduction to Sequences"
+            "title": "Lines and Angles"
+          },
+          {
+            "id": "9-general-041-09",
+            "chapterNo": 9,
+            "title": "Triangles – Congruence Theorems"
+          },
+          {
+            "id": "9-general-041-10",
+            "chapterNo": 10,
+            "title": "4-gons (Quadrilaterals)"
+          },
+          {
+            "id": "9-general-041-11",
+            "chapterNo": 11,
+            "title": "Circles"
+          },
+          {
+            "id": "9-general-041-12",
+            "chapterNo": 12,
+            "title": "Area and Perimeter"
+          },
+          {
+            "id": "9-general-041-13",
+            "chapterNo": 13,
+            "title": "Surface Area and Volume"
+          },
+          {
+            "id": "9-general-041-14",
+            "chapterNo": 14,
+            "title": "Statistics"
+          },
+          {
+            "id": "9-general-041-15",
+            "chapterNo": 15,
+            "title": "Introduction to Probability"
           }
         ]
       },
@@ -148,59 +183,89 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "9-general-087-01",
             "chapterNo": 1,
-            "title": "Understanding Social Science"
+            "title": "Part I: Understanding Social Science"
           },
           {
             "id": "9-general-087-02",
             "chapterNo": 2,
-            "title": "Shaping of the Earth’s Surface"
+            "title": "Part I: Shaping of the Earth’s Surface"
           },
           {
             "id": "9-general-087-03",
             "chapterNo": 3,
-            "title": "Atmosphere and Climate"
+            "title": "Part I: Atmosphere and Climate"
           },
           {
             "id": "9-general-087-04",
             "chapterNo": 4,
-            "title": "Early Humans and Beginning of Civilisation"
+            "title": "Part I: Early Humans and Beginning of Civilisation"
           },
           {
             "id": "9-general-087-05",
             "chapterNo": 5,
-            "title": "State and Society (up to 1000 CE)"
+            "title": "Part I: State and Society (up to 1000 CE)"
           },
           {
             "id": "9-general-087-06",
             "chapterNo": 6,
-            "title": "Democracy"
+            "title": "Part I: Democracy"
           },
           {
             "id": "9-general-087-07",
             "chapterNo": 7,
-            "title": "Elections"
+            "title": "Part I: Elections"
           },
           {
             "id": "9-general-087-08",
             "chapterNo": 8,
-            "title": "Building Blocks in Economics"
+            "title": "Part I: Building Blocks in Economics"
           },
           {
             "id": "9-general-087-09",
             "chapterNo": 9,
-            "title": "The Price Puzzle: What Drives the Market"
+            "title": "Part I: The Price Puzzle: What Drives the Market"
+          },
+          {
+            "id": "9-general-087-10",
+            "chapterNo": 10,
+            "title": "Part II: Oceans and Life"
+          },
+          {
+            "id": "9-general-087-11",
+            "chapterNo": 11,
+            "title": "Part II: Life on Earth"
+          },
+          {
+            "id": "9-general-087-12",
+            "chapterNo": 12,
+            "title": "Part II: Resistance and Resilience (1000–1700 CE)"
+          },
+          {
+            "id": "9-general-087-13",
+            "chapterNo": 13,
+            "title": "Part II: India and the World-I (1900 BCE–1200 CE)"
+          },
+          {
+            "id": "9-general-087-14",
+            "chapterNo": 14,
+            "title": "Part II: Authority (Roots, Constitutional Justice & Security)"
+          },
+          {
+            "id": "9-general-087-15",
+            "chapterNo": 15,
+            "title": "Part II: From Ideas to Startups"
           }
         ]
       },
       {
         "code": "184",
         "name": "English",
-        "accentColor": "#6e8ca0",
+        "accentColor": "#6e8599",
         "chapters": [
           {
             "id": "9-general-184-01",
             "chapterNo": 1,
-            "title": "Reading Skills"
+            "title": "Reading Skills (Descriptive, Discursive & Case-Based)"
           },
           {
             "id": "9-general-184-02",
@@ -210,34 +275,159 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "9-general-184-03",
             "chapterNo": 3,
-            "title": "Literature (Prose)"
+            "title": "Kaveri, Prose 1: How I Taught My Grandmother to Read"
+          },
+          {
+            "id": "9-general-184-04",
+            "chapterNo": 4,
+            "title": "Kaveri, Prose 2: The Pot Maker"
+          },
+          {
+            "id": "9-general-184-05",
+            "chapterNo": 5,
+            "title": "Kaveri, Prose 3: Winds of Change"
+          },
+          {
+            "id": "9-general-184-06",
+            "chapterNo": 6,
+            "title": "Kaveri, Prose 4: Vitamin-M"
+          },
+          {
+            "id": "9-general-184-07",
+            "chapterNo": 7,
+            "title": "Kaveri, Prose 5: The World of Limitless Possibilities"
+          },
+          {
+            "id": "9-general-184-08",
+            "chapterNo": 8,
+            "title": "Kaveri, Prose 6: Twin Melodies"
+          },
+          {
+            "id": "9-general-184-09",
+            "chapterNo": 9,
+            "title": "Kaveri, Prose 7: Carrier of Words"
+          },
+          {
+            "id": "9-general-184-10",
+            "chapterNo": 10,
+            "title": "Kaveri, Prose 8: Follow That Dream"
+          },
+          {
+            "id": "9-general-184-11",
+            "chapterNo": 11,
+            "title": "Kaveri, Poem 1: Bharat Our Land"
+          },
+          {
+            "id": "9-general-184-12",
+            "chapterNo": 12,
+            "title": "Kaveri, Poem 2: Gifts of Grace: Honouring Our Vocations"
+          },
+          {
+            "id": "9-general-184-13",
+            "chapterNo": 13,
+            "title": "Kaveri, Poem 3: Canvas of Soil"
+          },
+          {
+            "id": "9-general-184-14",
+            "chapterNo": 14,
+            "title": "Kaveri, Poem 4: I Cannot Remember My Mother"
+          },
+          {
+            "id": "9-general-184-15",
+            "chapterNo": 15,
+            "title": "Kaveri, Poem 5: Nine Gold Medals"
+          },
+          {
+            "id": "9-general-184-16",
+            "chapterNo": 16,
+            "title": "Kaveri, Poem 6: A Friend Found in Music"
+          },
+          {
+            "id": "9-general-184-17",
+            "chapterNo": 17,
+            "title": "Kaveri, Poem 7: Words"
+          },
+          {
+            "id": "9-general-184-18",
+            "chapterNo": 18,
+            "title": "Kaveri, Poem 8: Believe in Yourself"
           }
         ]
       },
       {
         "code": "002",
         "name": "Hindi",
-        "accentColor": "#9e7b82",
+        "accentColor": "#9c7b9e",
         "chapters": [
           {
             "id": "9-general-002-01",
             "chapterNo": 1,
-            "title": "गंगा: गद्य खंड"
+            "title": "अपठित बोध (गद्यांश एवं काव्यांश)"
           },
           {
             "id": "9-general-002-02",
             "chapterNo": 2,
-            "title": "गंगा: काव्य खंड"
+            "title": "व्यावहारिक व्याकरण एवं रचनात्मक लेखन"
           },
           {
             "id": "9-general-002-03",
             "chapterNo": 3,
-            "title": "अपठित बोध"
+            "title": "गंगा, गद्य 1: दो बैलों की कथा (प्रेमचंद)"
           },
           {
             "id": "9-general-002-04",
             "chapterNo": 4,
-            "title": "व्याकरण और रचनात्मक लेखन"
+            "title": "गंगा, गद्य 2: क्या लिखूँ? (पदुमलाल पुन्नालाल बख्शी)"
+          },
+          {
+            "id": "9-general-002-05",
+            "chapterNo": 5,
+            "title": "गंगा, गद्य 3: संवादहीन (शेखर जोशी)"
+          },
+          {
+            "id": "9-general-002-06",
+            "chapterNo": 6,
+            "title": "गंगा, गद्य 4: ऐसी भी बातें होती हैं (यतींद्र मिश्र)"
+          },
+          {
+            "id": "9-general-002-07",
+            "chapterNo": 7,
+            "title": "गंगा, गद्य 5: आखिरी चट्टान तक (मोहन राकेश)"
+          },
+          {
+            "id": "9-general-002-08",
+            "chapterNo": 8,
+            "title": "गंगा, गद्य 6: रीढ़ की हड्डी (जगदीशचंद्र माथुर)"
+          },
+          {
+            "id": "9-general-002-09",
+            "chapterNo": 9,
+            "title": "गंगा, गद्य 7: मैं और मेरा देश (कन्हैयालाल मिश्र 'प्रभाकर')"
+          },
+          {
+            "id": "9-general-002-10",
+            "chapterNo": 10,
+            "title": "गंगा, काव्य 1: पद (रैदास)"
+          },
+          {
+            "id": "9-general-002-11",
+            "chapterNo": 11,
+            "title": "गंगा, काव्य 2: राम-लक्ष्मण-परशुराम संवाद (तुलसीदास)"
+          },
+          {
+            "id": "9-general-002-12",
+            "chapterNo": 12,
+            "title": "गंगा, काव्य 3: भारति, जय, विजयकरे! (सूर्यकांत त्रिपाठी 'निराला')"
+          },
+          {
+            "id": "9-general-002-13",
+            "chapterNo": 13,
+            "title": "गंगा, काव्य 4: झाँसी की रानी (सुभद्रा कुमारी चौहान)"
+          },
+          {
+            "id": "9-general-002-14",
+            "chapterNo": 14,
+            "title": "गंगा, काव्य 5: घर की याद (भवानी प्रसाद मिश्र)"
           }
         ]
       }
@@ -246,7 +436,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
   {
     "classCode": "10",
     "stream": "general",
-    "label": "Class 10 · CBSE",
+    "label": "Class 10 · Delhi DoE & CBSE",
     "subjects": [
       {
         "code": "041",
@@ -296,36 +486,31 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "10-general-041-09",
             "chapterNo": 9,
-            "title": "Trigonometric Identities"
+            "title": "Some Applications of Trigonometry (Heights and Distances)"
           },
           {
             "id": "10-general-041-10",
             "chapterNo": 10,
-            "title": "Heights and Distances"
+            "title": "Circles"
           },
           {
             "id": "10-general-041-11",
             "chapterNo": 11,
-            "title": "Circles"
+            "title": "Areas Related to Circles"
           },
           {
             "id": "10-general-041-12",
             "chapterNo": 12,
-            "title": "Areas Related to Circles"
+            "title": "Surface Areas and Volumes"
           },
           {
             "id": "10-general-041-13",
             "chapterNo": 13,
-            "title": "Surface Areas and Volumes"
+            "title": "Statistics"
           },
           {
             "id": "10-general-041-14",
             "chapterNo": 14,
-            "title": "Statistics"
-          },
-          {
-            "id": "10-general-041-15",
-            "chapterNo": 15,
             "title": "Probability"
           }
         ]
@@ -420,12 +605,12 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "10-general-087-03",
             "chapterNo": 3,
-            "title": "History: The Making of a Global World"
+            "title": "History: The Making of a Global World (Pre-Modern World)"
           },
           {
             "id": "10-general-087-04",
             "chapterNo": 4,
-            "title": "History: The Age of Industrialisation"
+            "title": "History: The Age of Industrialisation (Periodic Assessment Only)"
           },
           {
             "id": "10-general-087-05",
@@ -465,12 +650,12 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "10-general-087-12",
             "chapterNo": 12,
-            "title": "Geography: Lifelines of National Economy"
+            "title": "Geography: Lifelines of National Economy (Map Work Only)"
           },
           {
             "id": "10-general-087-13",
             "chapterNo": 13,
-            "title": "Political Science: Power Sharing"
+            "title": "Political Science: Power-sharing"
           },
           {
             "id": "10-general-087-14",
@@ -515,29 +700,29 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "10-general-087-22",
             "chapterNo": 22,
-            "title": "Economics: Consumer Rights"
+            "title": "Economics: Consumer Rights (Project Work)"
           }
         ]
       },
       {
         "code": "184",
         "name": "English Language and Literature",
-        "accentColor": "#6e8ca0",
+        "accentColor": "#6e8599",
         "chapters": [
           {
             "id": "10-general-184-01",
             "chapterNo": 1,
-            "title": "Reading Skill"
+            "title": "Reading Skills (Discursive & Case-Based)"
           },
           {
             "id": "10-general-184-02",
             "chapterNo": 2,
-            "title": "Writing Skill"
+            "title": "Writing Skills (Formal Letter & Analytical Paragraph)"
           },
           {
             "id": "10-general-184-03",
             "chapterNo": 3,
-            "title": "Grammar"
+            "title": "Grammar (Tenses, Modals, Determiners & Reported Speech)"
           },
           {
             "id": "10-general-184-04",
@@ -567,79 +752,209 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "10-general-184-09",
             "chapterNo": 9,
-            "title": "First Flight, Poem 1: Dust of Snow"
+            "title": "First Flight, Ch 6: Mijbil the Otter"
           },
           {
             "id": "10-general-184-10",
             "chapterNo": 10,
-            "title": "First Flight, Poem 2: Fire and Ice"
+            "title": "First Flight, Ch 7: Madam Rides the Bus"
           },
           {
             "id": "10-general-184-11",
             "chapterNo": 11,
-            "title": "First Flight, Poem 3: A Tiger in the Zoo"
+            "title": "First Flight, Ch 8: The Sermon at Benares"
           },
           {
             "id": "10-general-184-12",
             "chapterNo": 12,
-            "title": "First Flight, Poem 4: How to Tell Wild Animals"
+            "title": "First Flight, Ch 9: The Proposal (Play)"
           },
           {
             "id": "10-general-184-13",
             "chapterNo": 13,
-            "title": "First Flight, Poem 5: The Ball Poem"
+            "title": "First Flight, Poem 1: Dust of Snow"
           },
           {
             "id": "10-general-184-14",
             "chapterNo": 14,
-            "title": "Footprints Without Feet, Ch 1: A Triumph of Surgery"
+            "title": "First Flight, Poem 2: Fire and Ice"
           },
           {
             "id": "10-general-184-15",
             "chapterNo": 15,
-            "title": "Footprints Without Feet, Ch 2: The Thief’s Story"
+            "title": "First Flight, Poem 3: A Tiger in the Zoo"
           },
           {
             "id": "10-general-184-16",
             "chapterNo": 16,
-            "title": "Footprints Without Feet, Ch 3: The Midnight Visitor"
+            "title": "First Flight, Poem 4: How to Tell Wild Animals"
           },
           {
             "id": "10-general-184-17",
             "chapterNo": 17,
-            "title": "Footprints Without Feet, Ch 4: A Question of Trust"
+            "title": "First Flight, Poem 5: The Ball Poem"
           },
           {
             "id": "10-general-184-18",
             "chapterNo": 18,
+            "title": "First Flight, Poem 6: Amanda!"
+          },
+          {
+            "id": "10-general-184-19",
+            "chapterNo": 19,
+            "title": "First Flight, Poem 7: The Trees"
+          },
+          {
+            "id": "10-general-184-20",
+            "chapterNo": 20,
+            "title": "First Flight, Poem 8: Fog"
+          },
+          {
+            "id": "10-general-184-21",
+            "chapterNo": 21,
+            "title": "First Flight, Poem 9: The Tale of Custard the Dragon"
+          },
+          {
+            "id": "10-general-184-22",
+            "chapterNo": 22,
+            "title": "First Flight, Poem 10: For Anne Gregory"
+          },
+          {
+            "id": "10-general-184-23",
+            "chapterNo": 23,
+            "title": "Footprints Without Feet, Ch 1: A Triumph of Surgery"
+          },
+          {
+            "id": "10-general-184-24",
+            "chapterNo": 24,
+            "title": "Footprints Without Feet, Ch 2: The Thief’s Story"
+          },
+          {
+            "id": "10-general-184-25",
+            "chapterNo": 25,
+            "title": "Footprints Without Feet, Ch 3: The Midnight Visitor"
+          },
+          {
+            "id": "10-general-184-26",
+            "chapterNo": 26,
+            "title": "Footprints Without Feet, Ch 4: A Question of Trust"
+          },
+          {
+            "id": "10-general-184-27",
+            "chapterNo": 27,
             "title": "Footprints Without Feet, Ch 5: Footprints Without Feet"
+          },
+          {
+            "id": "10-general-184-28",
+            "chapterNo": 28,
+            "title": "Footprints Without Feet, Ch 6: The Making of a Scientist"
+          },
+          {
+            "id": "10-general-184-29",
+            "chapterNo": 29,
+            "title": "Footprints Without Feet, Ch 7: The Necklace"
+          },
+          {
+            "id": "10-general-184-30",
+            "chapterNo": 30,
+            "title": "Footprints Without Feet, Ch 8: Bholi"
+          },
+          {
+            "id": "10-general-184-31",
+            "chapterNo": 31,
+            "title": "Footprints Without Feet, Ch 9: The Book That Saved the Earth"
           }
         ]
       },
       {
         "code": "002",
-        "name": "Hindi",
-        "accentColor": "#9e7b82",
+        "name": "Hindi Course A",
+        "accentColor": "#9c7b9e",
         "chapters": [
           {
             "id": "10-general-002-01",
             "chapterNo": 1,
-            "title": "क्षितिज भाग 2: काव्य खंड"
+            "title": "अपठित बोध (गद्यांश एवं काव्यांश)"
           },
           {
             "id": "10-general-002-02",
             "chapterNo": 2,
-            "title": "क्षितिज भाग 2: गद्य खंड"
+            "title": "व्यावहारिक व्याकरण एवं रचनात्मक लेखन"
           },
           {
             "id": "10-general-002-03",
             "chapterNo": 3,
-            "title": "अपठित बोध"
+            "title": "क्षितिज भाग-2, काव्य 1: पद (सूरदास)"
           },
           {
             "id": "10-general-002-04",
             "chapterNo": 4,
-            "title": "व्याकरण एवं रचनात्मक लेखन"
+            "title": "क्षितिज भाग-2, काव्य 2: राम-लक्ष्मण-परशुराम संवाद (तुलसीदास)"
+          },
+          {
+            "id": "10-general-002-05",
+            "chapterNo": 5,
+            "title": "क्षितिज भाग-2, काव्य 3: आत्मकथ्य (जयशंकर प्रसाद)"
+          },
+          {
+            "id": "10-general-002-06",
+            "chapterNo": 6,
+            "title": "क्षितिज भाग-2, काव्य 4: उत्साह, अट नहीं रही है (निराला)"
+          },
+          {
+            "id": "10-general-002-07",
+            "chapterNo": 7,
+            "title": "क्षितिज भाग-2, काव्य 5: यह दंतुरित मुसकान, फसल (नागार्जुन)"
+          },
+          {
+            "id": "10-general-002-08",
+            "chapterNo": 8,
+            "title": "क्षितिज भाग-2, काव्य 6: संगतकार (मंगलेश डबराल)"
+          },
+          {
+            "id": "10-general-002-09",
+            "chapterNo": 9,
+            "title": "क्षितिज भाग-2, गद्य 1: नेताजी का चश्मा (स्वयं प्रकाश)"
+          },
+          {
+            "id": "10-general-002-10",
+            "chapterNo": 10,
+            "title": "क्षितिज भाग-2, गद्य 2: बालगोबिन भगत (रामवृक्ष बेनीपुरी)"
+          },
+          {
+            "id": "10-general-002-11",
+            "chapterNo": 11,
+            "title": "क्षितिज भाग-2, गद्य 3: लखनवी अंदाज़ (यशपाल)"
+          },
+          {
+            "id": "10-general-002-12",
+            "chapterNo": 12,
+            "title": "क्षितिज भाग-2, गद्य 4: एक कहानी यह भी (मन्नू भंडारी)"
+          },
+          {
+            "id": "10-general-002-13",
+            "chapterNo": 13,
+            "title": "क्षितिज भाग-2, गद्य 5: नौबतखाने में इबादत (यतीन्द्र मिश्र)"
+          },
+          {
+            "id": "10-general-002-14",
+            "chapterNo": 14,
+            "title": "क्षितिज भाग-2, गद्य 6: संस्कृति (भदंत आनंद कौसल्यायन)"
+          },
+          {
+            "id": "10-general-002-15",
+            "chapterNo": 15,
+            "title": "कृतिका भाग-2, पाठ 1: माता का अँचल (शिवपूजन सहाय)"
+          },
+          {
+            "id": "10-general-002-16",
+            "chapterNo": 16,
+            "title": "कृतिका भाग-2, पाठ 2: साना-साना हाथ जोड़ि (मधु कांकरिया)"
+          },
+          {
+            "id": "10-general-002-17",
+            "chapterNo": 17,
+            "title": "कृतिका भाग-2, पाठ 3: मैं क्यों लिखता हूँ? (अज्ञेय)"
           }
         ]
       }
@@ -755,7 +1070,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-science-043-05",
             "chapterNo": 5,
-            "title": "Chemical Thermodynamics"
+            "title": "Thermodynamics"
           },
           {
             "id": "11-science-043-06",
@@ -782,7 +1097,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
       {
         "code": "044",
         "name": "Biology",
-        "accentColor": "#c89b54",
+        "accentColor": "#8ca472",
         "chapters": [
           {
             "id": "11-science-044-01",
@@ -817,7 +1132,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-science-044-07",
             "chapterNo": 7,
-            "title": "Structural Organisation in Animals"
+            "title": "Structural Organisation in Animals (Frog)"
           },
           {
             "id": "11-science-044-08",
@@ -884,7 +1199,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
       {
         "code": "041",
         "name": "Mathematics",
-        "accentColor": "#6e8ca0",
+        "accentColor": "#c89b54",
         "chapters": [
           {
             "id": "11-science-041-01",
@@ -894,7 +1209,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-science-041-02",
             "chapterNo": 2,
-            "title": "Relations & Functions"
+            "title": "Relations and Functions"
           },
           {
             "id": "11-science-041-03",
@@ -961,7 +1276,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
       {
         "code": "083",
         "name": "Computer Science",
-        "accentColor": "#9e7b82",
+        "accentColor": "#6e8599",
         "chapters": [
           {
             "id": "11-science-083-01",
@@ -971,11 +1286,36 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-science-083-02",
             "chapterNo": 2,
-            "title": "Computational Thinking and Programming"
+            "title": "Boolean Logic, Number Systems and Encoding Schemes"
           },
           {
             "id": "11-science-083-03",
             "chapterNo": 3,
+            "title": "Problem Solving and Python Basics"
+          },
+          {
+            "id": "11-science-083-04",
+            "chapterNo": 4,
+            "title": "Flow of Control: Conditionals and Loops"
+          },
+          {
+            "id": "11-science-083-05",
+            "chapterNo": 5,
+            "title": "Strings"
+          },
+          {
+            "id": "11-science-083-06",
+            "chapterNo": 6,
+            "title": "Lists and Tuples"
+          },
+          {
+            "id": "11-science-083-07",
+            "chapterNo": 7,
+            "title": "Dictionaries and Python Modules"
+          },
+          {
+            "id": "11-science-083-08",
+            "chapterNo": 8,
             "title": "Society, Law and Ethics"
           }
         ]
@@ -983,74 +1323,89 @@ export const CBSE_CATALOG: CatalogTrack[] = [
       {
         "code": "046",
         "name": "Engineering Graphics",
-        "accentColor": "#c96a4b",
+        "accentColor": "#b3835a",
         "chapters": [
           {
             "id": "11-science-046-01",
             "chapterNo": 1,
-            "title": "Introduction"
+            "title": "Introduction, Lettering and Dimensioning (SP 46:2003)"
           },
           {
             "id": "11-science-046-02",
             "chapterNo": 2,
-            "title": "Construction of Lines and Angles"
+            "title": "Construction of Lines, Angles and Rectilinear Figures"
           },
           {
             "id": "11-science-046-03",
             "chapterNo": 3,
-            "title": "Construction of Circles and Polygons"
+            "title": "Construction of Circles, Inscribing and Circumscribing Polygons"
           },
           {
             "id": "11-science-046-04",
             "chapterNo": 4,
-            "title": "Engineering Curves"
+            "title": "Orthographic Projection of Points and Lines"
           },
           {
             "id": "11-science-046-05",
             "chapterNo": 5,
-            "title": "Section of Solids"
+            "title": "Orthographic Projection of Regular Plane Figures"
           },
           {
             "id": "11-science-046-06",
             "chapterNo": 6,
-            "title": "Orthographic Projections"
+            "title": "Orthographic Projection of Right Regular Solids"
+          },
+          {
+            "id": "11-science-046-07",
+            "chapterNo": 7,
+            "title": "Section of Right Regular Solids"
+          },
+          {
+            "id": "11-science-046-08",
+            "chapterNo": 8,
+            "title": "Orthographic Projections of Simple Machine Blocks"
+          },
+          {
+            "id": "11-science-046-09",
+            "chapterNo": 9,
+            "title": "Isometric Projection of Laminae (Plane Figures)"
           }
         ]
       },
       {
         "code": "064",
         "name": "Home Science",
-        "accentColor": "#7d9b76",
+        "accentColor": "#a87b8a",
         "chapters": [
           {
             "id": "11-science-064-01",
             "chapterNo": 1,
-            "title": "Understanding Oneself: Adolescence"
+            "title": "Introduction to Home Science"
           },
           {
             "id": "11-science-064-02",
             "chapterNo": 2,
-            "title": "Food, Nutrition, Health and Fitness"
+            "title": "Understanding the Self"
           },
           {
             "id": "11-science-064-03",
             "chapterNo": 3,
-            "title": "Management of Resources"
+            "title": "Food, Nutrition, Health and Fitness"
           },
           {
             "id": "11-science-064-04",
             "chapterNo": 4,
-            "title": "Fabric Around Us"
+            "title": "Management of Resources"
           },
           {
             "id": "11-science-064-05",
             "chapterNo": 5,
-            "title": "Media and Communication Technology"
+            "title": "Fabric Around Us"
           },
           {
             "id": "11-science-064-06",
             "chapterNo": 6,
-            "title": "Understanding Family, Community and Society"
+            "title": "Media and Communication Technology"
           },
           {
             "id": "11-science-064-07",
@@ -1060,31 +1415,21 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-science-064-08",
             "chapterNo": 8,
-            "title": "Childhood"
+            "title": "Nutrition, Health and Well-being"
           },
           {
             "id": "11-science-064-09",
             "chapterNo": 9,
-            "title": "Nutrition, Health and Well-being"
+            "title": "Our Apparel"
           },
           {
             "id": "11-science-064-10",
             "chapterNo": 10,
-            "title": "Our Apparel"
+            "title": "Financial Management and Planning"
           },
           {
             "id": "11-science-064-11",
             "chapterNo": 11,
-            "title": "Adulthood"
-          },
-          {
-            "id": "11-science-064-12",
-            "chapterNo": 12,
-            "title": "Financial Management and Planning"
-          },
-          {
-            "id": "11-science-064-13",
-            "chapterNo": 13,
             "title": "Care and Maintenance of Fabrics"
           }
         ]
@@ -1092,22 +1437,22 @@ export const CBSE_CATALOG: CatalogTrack[] = [
       {
         "code": "301",
         "name": "English Core",
-        "accentColor": "#c89b54",
+        "accentColor": "#9c7b9e",
         "chapters": [
           {
             "id": "11-science-301-01",
             "chapterNo": 1,
-            "title": "Reading Skills"
+            "title": "Reading Skills (Unseen Passages & Note-Making)"
           },
           {
             "id": "11-science-301-02",
             "chapterNo": 2,
-            "title": "Writing Skills"
+            "title": "Creative Writing Skills (Advertisements, Poster, Speech & Debate)"
           },
           {
             "id": "11-science-301-03",
             "chapterNo": 3,
-            "title": "Grammar"
+            "title": "Grammar (Tenses, Clauses & Sentence Transformation)"
           },
           {
             "id": "11-science-301-04",
@@ -1117,62 +1462,62 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-science-301-05",
             "chapterNo": 5,
-            "title": "Hornbill, Poem 1: A Photograph"
+            "title": "Hornbill, Lesson 2: We’re Not Afraid to Die… If We Can All Be Together"
           },
           {
             "id": "11-science-301-06",
             "chapterNo": 6,
-            "title": "Hornbill, Lesson 2: We’re Not Afraid to Die… If We Can All Be Together"
+            "title": "Hornbill, Lesson 3: Discovering Tut: The Saga Continues"
           },
           {
             "id": "11-science-301-07",
             "chapterNo": 7,
-            "title": "Hornbill, Lesson 3: Discovering Tut: The Saga Continues"
+            "title": "Hornbill, Lesson 4: The Adventure"
           },
           {
             "id": "11-science-301-08",
             "chapterNo": 8,
-            "title": "Hornbill, Poem 2: The Laburnum Top"
+            "title": "Hornbill, Lesson 5: Silk Road"
           },
           {
             "id": "11-science-301-09",
             "chapterNo": 9,
-            "title": "Snapshots, Lesson 1: The Summer of the Beautiful White Horse"
+            "title": "Hornbill, Poem 1: A Photograph"
           },
           {
             "id": "11-science-301-10",
             "chapterNo": 10,
-            "title": "Snapshots, Lesson 2: The Address"
+            "title": "Hornbill, Poem 2: The Laburnum Top"
           },
           {
             "id": "11-science-301-11",
             "chapterNo": 11,
-            "title": "Snapshots, Lesson 3: Mother’s Day"
+            "title": "Hornbill, Poem 3: The Voice of the Rain"
           },
           {
             "id": "11-science-301-12",
             "chapterNo": 12,
-            "title": "Hornbill, Poem 3: The Voice of the Rain"
+            "title": "Hornbill, Poem 4: Childhood"
           },
           {
             "id": "11-science-301-13",
             "chapterNo": 13,
-            "title": "Hornbill, Poem 4: Childhood"
+            "title": "Hornbill, Poem 5: Father to Son"
           },
           {
             "id": "11-science-301-14",
             "chapterNo": 14,
-            "title": "Hornbill, Lesson 4: The Adventure"
+            "title": "Snapshots, Lesson 1: The Summer of the Beautiful White Horse"
           },
           {
             "id": "11-science-301-15",
             "chapterNo": 15,
-            "title": "Hornbill, Lesson 5: Silk Road"
+            "title": "Snapshots, Lesson 2: The Address"
           },
           {
             "id": "11-science-301-16",
             "chapterNo": 16,
-            "title": "Hornbill, Poem 5: Father to Son"
+            "title": "Snapshots, Lesson 3: Mother’s Day"
           },
           {
             "id": "11-science-301-17",
@@ -1183,36 +1528,100 @@ export const CBSE_CATALOG: CatalogTrack[] = [
             "id": "11-science-301-18",
             "chapterNo": 18,
             "title": "Snapshots, Lesson 5: The Tale of Melon City"
+          }
+        ]
+      },
+      {
+        "code": "065",
+        "name": "Informatics Practices",
+        "accentColor": "#7798a8",
+        "chapters": [
+          {
+            "id": "11-science-065-01",
+            "chapterNo": 1,
+            "title": "Introduction to Computer System"
           },
           {
-            "id": "11-science-301-19",
-            "chapterNo": 19,
-            "title": "Hornbill, Lesson 6: Landscape of the Soul"
+            "id": "11-science-065-02",
+            "chapterNo": 2,
+            "title": "Python Basics and Control Statements"
           },
           {
-            "id": "11-science-301-20",
-            "chapterNo": 20,
-            "title": "Hornbill, Lesson 7: The Ailing Planet: the Green Movement's Role"
+            "id": "11-science-065-03",
+            "chapterNo": 3,
+            "title": "Lists and Dictionaries in Python"
           },
           {
-            "id": "11-science-301-21",
-            "chapterNo": 21,
-            "title": "Hornbill, Lesson 8: The Browning Version"
+            "id": "11-science-065-04",
+            "chapterNo": 4,
+            "title": "Introduction to NumPy Arrays"
           },
           {
-            "id": "11-science-301-22",
-            "chapterNo": 22,
-            "title": "Snapshots, Lesson 6: Ranga's Marriage"
+            "id": "11-science-065-05",
+            "chapterNo": 5,
+            "title": "Database Concepts and Structured Query Language (SQL)"
           },
           {
-            "id": "11-science-301-23",
-            "chapterNo": 23,
-            "title": "Snapshots, Lesson 7: Albert Einstein at School"
+            "id": "11-science-065-06",
+            "chapterNo": 6,
+            "title": "Introduction to Emerging Trends (AI, IoT, Cloud & Blockchain)"
+          }
+        ]
+      },
+      {
+        "code": "048",
+        "name": "Physical Education",
+        "accentColor": "#8c9169",
+        "chapters": [
+          {
+            "id": "11-science-048-01",
+            "chapterNo": 1,
+            "title": "Changing Trends and Careers in Physical Education"
           },
           {
-            "id": "11-science-301-24",
-            "chapterNo": 24,
-            "title": "Snapshots, Lesson 8: The Ghat of the Only World"
+            "id": "11-science-048-02",
+            "chapterNo": 2,
+            "title": "Olympism Value Education"
+          },
+          {
+            "id": "11-science-048-03",
+            "chapterNo": 3,
+            "title": "Yoga"
+          },
+          {
+            "id": "11-science-048-04",
+            "chapterNo": 4,
+            "title": "Physical Education and Sports for Children with Special Needs"
+          },
+          {
+            "id": "11-science-048-05",
+            "chapterNo": 5,
+            "title": "Physical Fitness, Wellness, and Lifestyle"
+          },
+          {
+            "id": "11-science-048-06",
+            "chapterNo": 6,
+            "title": "Test, Measurement and Evaluation"
+          },
+          {
+            "id": "11-science-048-07",
+            "chapterNo": 7,
+            "title": "Fundamentals of Anatomy and Physiology in Sports"
+          },
+          {
+            "id": "11-science-048-08",
+            "chapterNo": 8,
+            "title": "Fundamentals of Kinesiology and Biomechanics in Sports"
+          },
+          {
+            "id": "11-science-048-09",
+            "chapterNo": 9,
+            "title": "Psychology and Sports"
+          },
+          {
+            "id": "11-science-048-10",
+            "chapterNo": 10,
+            "title": "Training and Doping in Sports"
           }
         ]
       }
@@ -1236,7 +1645,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-commerce-041-02",
             "chapterNo": 2,
-            "title": "Relations & Functions"
+            "title": "Relations and Functions"
           },
           {
             "id": "11-commerce-041-03",
@@ -1323,12 +1732,12 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-commerce-055-04",
             "chapterNo": 4,
-            "title": "Recording of Business Transactions"
+            "title": "Recording of Business Transactions and Ledger"
           },
           {
             "id": "11-commerce-055-05",
             "chapterNo": 5,
-            "title": "Special Purpose Books"
+            "title": "Special Purpose Books (Cash & Subsidiary Books)"
           },
           {
             "id": "11-commerce-055-06",
@@ -1348,12 +1757,12 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-commerce-055-09",
             "chapterNo": 9,
-            "title": "Financial Statements"
+            "title": "Financial Statements of Sole Proprietorship"
           },
           {
             "id": "11-commerce-055-10",
             "chapterNo": 10,
-            "title": "Incomplete Records"
+            "title": "Accounts from Incomplete Records"
           }
         ]
       },
@@ -1417,37 +1826,37 @@ export const CBSE_CATALOG: CatalogTrack[] = [
       {
         "code": "030",
         "name": "Economics",
-        "accentColor": "#6e8ca0",
+        "accentColor": "#6e8599",
         "chapters": [
           {
             "id": "11-commerce-030-01",
             "chapterNo": 1,
-            "title": "Introduction"
+            "title": "Statistics: Introduction"
           },
           {
             "id": "11-commerce-030-02",
             "chapterNo": 2,
-            "title": "Collection of Data"
+            "title": "Collection and Organisation of Data"
           },
           {
             "id": "11-commerce-030-03",
             "chapterNo": 3,
-            "title": "Organisation of Data"
+            "title": "Presentation of Data"
           },
           {
             "id": "11-commerce-030-04",
             "chapterNo": 4,
-            "title": "Presentation of Data"
+            "title": "Measures of Central Tendency (Mean, Median, Mode)"
           },
           {
             "id": "11-commerce-030-05",
             "chapterNo": 5,
-            "title": "Statistical Tools and Interpretation"
+            "title": "Correlation and Index Numbers"
           },
           {
             "id": "11-commerce-030-06",
             "chapterNo": 6,
-            "title": "Introduction to Microeconomics"
+            "title": "Microeconomics: Introduction and Central Problems"
           },
           {
             "id": "11-commerce-030-07",
@@ -1457,34 +1866,39 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-commerce-030-08",
             "chapterNo": 8,
-            "title": "Producer Behaviour and Supply"
+            "title": "Production Function, Cost and Revenue"
           },
           {
             "id": "11-commerce-030-09",
             "chapterNo": 9,
-            "title": "Perfect Competition: Price Determination"
+            "title": "Producer’s Equilibrium and Supply"
+          },
+          {
+            "id": "11-commerce-030-10",
+            "chapterNo": 10,
+            "title": "Forms of Market and Price Determination under Perfect Competition"
           }
         ]
       },
       {
         "code": "301",
         "name": "English Core",
-        "accentColor": "#9e7b82",
+        "accentColor": "#9c7b9e",
         "chapters": [
           {
             "id": "11-commerce-301-01",
             "chapterNo": 1,
-            "title": "Reading Skills"
+            "title": "Reading Skills (Unseen Passages & Note-Making)"
           },
           {
             "id": "11-commerce-301-02",
             "chapterNo": 2,
-            "title": "Writing Skills"
+            "title": "Creative Writing Skills (Advertisements, Poster, Speech & Debate)"
           },
           {
             "id": "11-commerce-301-03",
             "chapterNo": 3,
-            "title": "Grammar"
+            "title": "Grammar (Tenses, Clauses & Sentence Transformation)"
           },
           {
             "id": "11-commerce-301-04",
@@ -1494,62 +1908,62 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-commerce-301-05",
             "chapterNo": 5,
-            "title": "Hornbill, Poem 1: A Photograph"
+            "title": "Hornbill, Lesson 2: We’re Not Afraid to Die… If We Can All Be Together"
           },
           {
             "id": "11-commerce-301-06",
             "chapterNo": 6,
-            "title": "Hornbill, Lesson 2: We’re Not Afraid to Die… If We Can All Be Together"
+            "title": "Hornbill, Lesson 3: Discovering Tut: The Saga Continues"
           },
           {
             "id": "11-commerce-301-07",
             "chapterNo": 7,
-            "title": "Hornbill, Lesson 3: Discovering Tut: The Saga Continues"
+            "title": "Hornbill, Lesson 4: The Adventure"
           },
           {
             "id": "11-commerce-301-08",
             "chapterNo": 8,
-            "title": "Hornbill, Poem 2: The Laburnum Top"
+            "title": "Hornbill, Lesson 5: Silk Road"
           },
           {
             "id": "11-commerce-301-09",
             "chapterNo": 9,
-            "title": "Snapshots, Lesson 1: The Summer of the Beautiful White Horse"
+            "title": "Hornbill, Poem 1: A Photograph"
           },
           {
             "id": "11-commerce-301-10",
             "chapterNo": 10,
-            "title": "Snapshots, Lesson 2: The Address"
+            "title": "Hornbill, Poem 2: The Laburnum Top"
           },
           {
             "id": "11-commerce-301-11",
             "chapterNo": 11,
-            "title": "Snapshots, Lesson 3: Mother’s Day"
+            "title": "Hornbill, Poem 3: The Voice of the Rain"
           },
           {
             "id": "11-commerce-301-12",
             "chapterNo": 12,
-            "title": "Hornbill, Poem 3: The Voice of the Rain"
+            "title": "Hornbill, Poem 4: Childhood"
           },
           {
             "id": "11-commerce-301-13",
             "chapterNo": 13,
-            "title": "Hornbill, Poem 4: Childhood"
+            "title": "Hornbill, Poem 5: Father to Son"
           },
           {
             "id": "11-commerce-301-14",
             "chapterNo": 14,
-            "title": "Hornbill, Lesson 4: The Adventure"
+            "title": "Snapshots, Lesson 1: The Summer of the Beautiful White Horse"
           },
           {
             "id": "11-commerce-301-15",
             "chapterNo": 15,
-            "title": "Hornbill, Lesson 5: Silk Road"
+            "title": "Snapshots, Lesson 2: The Address"
           },
           {
             "id": "11-commerce-301-16",
             "chapterNo": 16,
-            "title": "Hornbill, Poem 5: Father to Son"
+            "title": "Snapshots, Lesson 3: Mother’s Day"
           },
           {
             "id": "11-commerce-301-17",
@@ -1560,73 +1974,217 @@ export const CBSE_CATALOG: CatalogTrack[] = [
             "id": "11-commerce-301-18",
             "chapterNo": 18,
             "title": "Snapshots, Lesson 5: The Tale of Melon City"
-          },
-          {
-            "id": "11-commerce-301-19",
-            "chapterNo": 19,
-            "title": "Hornbill, Lesson 6: Landscape of the Soul"
-          },
-          {
-            "id": "11-commerce-301-20",
-            "chapterNo": 20,
-            "title": "Hornbill, Lesson 7: The Ailing Planet: the Green Movement's Role"
-          },
-          {
-            "id": "11-commerce-301-21",
-            "chapterNo": 21,
-            "title": "Hornbill, Lesson 8: The Browning Version"
-          },
-          {
-            "id": "11-commerce-301-22",
-            "chapterNo": 22,
-            "title": "Snapshots, Lesson 6: Ranga's Marriage"
-          },
-          {
-            "id": "11-commerce-301-23",
-            "chapterNo": 23,
-            "title": "Snapshots, Lesson 7: Albert Einstein at School"
-          },
-          {
-            "id": "11-commerce-301-24",
-            "chapterNo": 24,
-            "title": "Snapshots, Lesson 8: The Ghat of the Only World"
           }
         ]
       },
       {
-        "code": "302",
+        "code": "002",
         "name": "Hindi (Elective)",
-        "accentColor": "#c96a4b",
+        "accentColor": "#b3835a",
         "chapters": [
           {
-            "id": "11-commerce-302-01",
+            "id": "11-commerce-002-01",
             "chapterNo": 1,
-            "title": "अंतरा भाग-1: गद्य खंड"
+            "title": "अपठित बोध एवं रचनात्मक दृश्य लेखन"
           },
           {
-            "id": "11-commerce-302-02",
+            "id": "11-commerce-002-02",
             "chapterNo": 2,
-            "title": "अंतरा भाग-1: काव्य खंड"
+            "title": "अभिव्यक्ति और माध्यम: जनसंचार माध्यम एवं पत्रकारिता के विविध आयाम"
           },
           {
-            "id": "11-commerce-302-03",
+            "id": "11-commerce-002-03",
             "chapterNo": 3,
-            "title": "अंतराल भाग-1"
+            "title": "अभिव्यक्ति और माध्यम: डायरी लिखने की कला एवं कथा-पटकथा"
           },
           {
-            "id": "11-commerce-302-04",
+            "id": "11-commerce-002-04",
             "chapterNo": 4,
-            "title": "अभिव्यक्ति और माध्यम, इकाई 1: जनसंचार माध्यम और लेखन"
+            "title": "अभिव्यक्ति और माध्यम: कार्यालयी लेखन, स्ववृत्त और आवेदन पत्र"
           },
           {
-            "id": "11-commerce-302-05",
+            "id": "11-commerce-002-05",
             "chapterNo": 5,
-            "title": "अभिव्यक्ति और माध्यम, इकाई 2: सृजनात्मक लेखन"
+            "title": "अंतरा भाग-1, गद्य 1: ईदगाह (प्रेमचंद)"
           },
           {
-            "id": "11-commerce-302-06",
+            "id": "11-commerce-002-06",
             "chapterNo": 6,
-            "title": "अभिव्यक्ति और माध्यम, इकाई 3: व्यावहारिक लेखन"
+            "title": "अंतरा भाग-1, गद्य 2: दोपहर का भोजन (अमरकांत)"
+          },
+          {
+            "id": "11-commerce-002-07",
+            "chapterNo": 7,
+            "title": "अंतरा भाग-1, गद्य 3: टॉर्च बेचने वाले (हरिशंकर परसाई)"
+          },
+          {
+            "id": "11-commerce-002-08",
+            "chapterNo": 8,
+            "title": "अंतरा भाग-1, गद्य 4: गूँगे (रांगेय राघव)"
+          },
+          {
+            "id": "11-commerce-002-09",
+            "chapterNo": 9,
+            "title": "अंतरा भाग-1, गद्य 5: ज्योतिबा फुले (सुधा अरोड़ा)"
+          },
+          {
+            "id": "11-commerce-002-10",
+            "chapterNo": 10,
+            "title": "अंतरा भाग-1, गद्य 6: खानाबदोश (ओमप्रकाश वाल्मीकि)"
+          },
+          {
+            "id": "11-commerce-002-11",
+            "chapterNo": 11,
+            "title": "अंतरा भाग-1, गद्य 7: उसकी माँ (पांडेय बेचन शर्मा 'उग्र')"
+          },
+          {
+            "id": "11-commerce-002-12",
+            "chapterNo": 12,
+            "title": "अंतरा भाग-1, गद्य 8: भारतवर्ष की उन्नति कैसे हो सकती है? (भारतेंदु हरिश्चंद्र)"
+          },
+          {
+            "id": "11-commerce-002-13",
+            "chapterNo": 13,
+            "title": "अंतरा भाग-1, काव्य 1: पद — अरे इन दोहुन राह न पाई / बालम आवो हमारे गेह रे (कबीरदास)"
+          },
+          {
+            "id": "11-commerce-002-14",
+            "chapterNo": 14,
+            "title": "अंतरा भाग-1, काव्य 2: पद — खेलन में को काको गुसैयाँ / मुरली तऊ गुपालहिं भावति (सूरदास)"
+          },
+          {
+            "id": "11-commerce-002-15",
+            "chapterNo": 15,
+            "title": "अंतरा भाग-1, काव्य 3: हँसी की चोट / सपना / दरबार (देव)"
+          },
+          {
+            "id": "11-commerce-002-16",
+            "chapterNo": 16,
+            "title": "अंतरा भाग-1, काव्य 4: संध्या के बाद (सुमित्रानंदन पंत)"
+          },
+          {
+            "id": "11-commerce-002-17",
+            "chapterNo": 17,
+            "title": "अंतरा भाग-1, काव्य 5: जाग तुझको दूर जाना (महादेवी वर्मा)"
+          },
+          {
+            "id": "11-commerce-002-18",
+            "chapterNo": 18,
+            "title": "अंतरा भाग-1, काव्य 6: बादल को घिरते देखा है (नागार्जुन)"
+          },
+          {
+            "id": "11-commerce-002-19",
+            "chapterNo": 19,
+            "title": "अंतरा भाग-1, काव्य 7: हस्तक्षेप (श्रीकांत वर्मा)"
+          },
+          {
+            "id": "11-commerce-002-20",
+            "chapterNo": 20,
+            "title": "अंतरा भाग-1, काव्य 8: घर में वापसी (धूमिल)"
+          },
+          {
+            "id": "11-commerce-002-21",
+            "chapterNo": 21,
+            "title": "अंतराल भाग-1, पाठ 1: हुसैन की कहानी अपनी ज़बानी (मकबूल फ़िदा हुसैन)"
+          },
+          {
+            "id": "11-commerce-002-22",
+            "chapterNo": 22,
+            "title": "अंतराल भाग-1, पाठ 2: आवारा मसीहा (विष्णु प्रभाकर)"
+          }
+        ]
+      },
+      {
+        "code": "065",
+        "name": "Informatics Practices",
+        "accentColor": "#7798a8",
+        "chapters": [
+          {
+            "id": "11-commerce-065-01",
+            "chapterNo": 1,
+            "title": "Introduction to Computer System"
+          },
+          {
+            "id": "11-commerce-065-02",
+            "chapterNo": 2,
+            "title": "Python Basics and Control Statements"
+          },
+          {
+            "id": "11-commerce-065-03",
+            "chapterNo": 3,
+            "title": "Lists and Dictionaries in Python"
+          },
+          {
+            "id": "11-commerce-065-04",
+            "chapterNo": 4,
+            "title": "Introduction to NumPy Arrays"
+          },
+          {
+            "id": "11-commerce-065-05",
+            "chapterNo": 5,
+            "title": "Database Concepts and Structured Query Language (SQL)"
+          },
+          {
+            "id": "11-commerce-065-06",
+            "chapterNo": 6,
+            "title": "Introduction to Emerging Trends (AI, IoT, Cloud & Blockchain)"
+          }
+        ]
+      },
+      {
+        "code": "048",
+        "name": "Physical Education",
+        "accentColor": "#8c9169",
+        "chapters": [
+          {
+            "id": "11-commerce-048-01",
+            "chapterNo": 1,
+            "title": "Changing Trends and Careers in Physical Education"
+          },
+          {
+            "id": "11-commerce-048-02",
+            "chapterNo": 2,
+            "title": "Olympism Value Education"
+          },
+          {
+            "id": "11-commerce-048-03",
+            "chapterNo": 3,
+            "title": "Yoga"
+          },
+          {
+            "id": "11-commerce-048-04",
+            "chapterNo": 4,
+            "title": "Physical Education and Sports for Children with Special Needs"
+          },
+          {
+            "id": "11-commerce-048-05",
+            "chapterNo": 5,
+            "title": "Physical Fitness, Wellness, and Lifestyle"
+          },
+          {
+            "id": "11-commerce-048-06",
+            "chapterNo": 6,
+            "title": "Test, Measurement and Evaluation"
+          },
+          {
+            "id": "11-commerce-048-07",
+            "chapterNo": 7,
+            "title": "Fundamentals of Anatomy and Physiology in Sports"
+          },
+          {
+            "id": "11-commerce-048-08",
+            "chapterNo": 8,
+            "title": "Fundamentals of Kinesiology and Biomechanics in Sports"
+          },
+          {
+            "id": "11-commerce-048-09",
+            "chapterNo": 9,
+            "title": "Psychology and Sports"
+          },
+          {
+            "id": "11-commerce-048-10",
+            "chapterNo": 10,
+            "title": "Training and Doping in Sports"
           }
         ]
       }
@@ -1640,7 +2198,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
       {
         "code": "029",
         "name": "Geography",
-        "accentColor": "#c96a4b",
+        "accentColor": "#7d9b76",
         "chapters": [
           {
             "id": "11-humanities-029-01",
@@ -1685,7 +2243,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-humanities-029-09",
             "chapterNo": 9,
-            "title": "Atmospheric Circulation and Weather Systems"
+            "title": "Atmospheric Circulations and Weather Systems"
           },
           {
             "id": "11-humanities-029-10",
@@ -1695,7 +2253,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-humanities-029-11",
             "chapterNo": 11,
-            "title": "World Climate and Climate Change"
+            "title": "World Climate and Climate Change (Internal Assessment)"
           },
           {
             "id": "11-humanities-029-12",
@@ -1710,7 +2268,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-humanities-029-14",
             "chapterNo": 14,
-            "title": "Biodiversity and Conservation"
+            "title": "Biodiversity and Conservation (Internal Assessment)"
           },
           {
             "id": "11-humanities-029-15",
@@ -1740,49 +2298,44 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-humanities-029-20",
             "chapterNo": 20,
-            "title": "Soils"
+            "title": "Natural Hazards and Disasters (Internal Assessment)"
           },
           {
             "id": "11-humanities-029-21",
             "chapterNo": 21,
-            "title": "Natural Hazards and Disasters"
+            "title": "Practical: Introduction to Maps"
           },
           {
             "id": "11-humanities-029-22",
             "chapterNo": 22,
-            "title": "Introduction to Maps"
+            "title": "Practical: Map Scale"
           },
           {
             "id": "11-humanities-029-23",
             "chapterNo": 23,
-            "title": "Map Scale"
+            "title": "Practical: Latitude, Longitude and Time"
           },
           {
             "id": "11-humanities-029-24",
             "chapterNo": 24,
-            "title": "Latitude, Longitude and Time"
+            "title": "Practical: Map Projections"
           },
           {
             "id": "11-humanities-029-25",
             "chapterNo": 25,
-            "title": "Map Projections"
+            "title": "Practical: Topographical Maps"
           },
           {
             "id": "11-humanities-029-26",
             "chapterNo": 26,
-            "title": "Topographical Maps"
-          },
-          {
-            "id": "11-humanities-029-27",
-            "chapterNo": 27,
-            "title": "Introduction to Remote Sensing"
+            "title": "Practical: Introduction to Remote Sensing"
           }
         ]
       },
       {
         "code": "027",
         "name": "History",
-        "accentColor": "#7d9b76",
+        "accentColor": "#c96a4b",
         "chapters": [
           {
             "id": "11-humanities-027-01",
@@ -1904,11 +2457,16 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-humanities-028-16",
             "chapterNo": 16,
-            "title": "Nationalism"
+            "title": "Citizenship"
           },
           {
             "id": "11-humanities-028-17",
             "chapterNo": 17,
+            "title": "Nationalism"
+          },
+          {
+            "id": "11-humanities-028-18",
+            "chapterNo": 18,
             "title": "Secularism"
           }
         ]
@@ -1916,12 +2474,12 @@ export const CBSE_CATALOG: CatalogTrack[] = [
       {
         "code": "039",
         "name": "Sociology",
-        "accentColor": "#6e8ca0",
+        "accentColor": "#a87b8a",
         "chapters": [
           {
             "id": "11-humanities-039-01",
             "chapterNo": 1,
-            "title": "Sociology and Society"
+            "title": "Sociology, Society and its Relationship with Other Social Sciences"
           },
           {
             "id": "11-humanities-039-02",
@@ -1936,31 +2494,21 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-humanities-039-04",
             "chapterNo": 4,
-            "title": "Culture and Socialisation"
+            "title": "Culture and Socialization"
           },
           {
             "id": "11-humanities-039-05",
             "chapterNo": 5,
-            "title": "Doing Sociology: Research Methods"
+            "title": "Social Change and Social Order in Rural and Urban Society"
           },
           {
             "id": "11-humanities-039-06",
             "chapterNo": 6,
-            "title": "Social Structure, Stratification and Social Processes"
+            "title": "Introducing Western Sociologists"
           },
           {
             "id": "11-humanities-039-07",
             "chapterNo": 7,
-            "title": "Social Change and Social Order in Rural and Urban Society"
-          },
-          {
-            "id": "11-humanities-039-08",
-            "chapterNo": 8,
-            "title": "Introducing Western Sociologists"
-          },
-          {
-            "id": "11-humanities-039-09",
-            "chapterNo": 9,
             "title": "Indian Sociologists"
           }
         ]
@@ -1968,37 +2516,37 @@ export const CBSE_CATALOG: CatalogTrack[] = [
       {
         "code": "030",
         "name": "Economics",
-        "accentColor": "#9e7b82",
+        "accentColor": "#6e8599",
         "chapters": [
           {
             "id": "11-humanities-030-01",
             "chapterNo": 1,
-            "title": "Introduction"
+            "title": "Statistics: Introduction"
           },
           {
             "id": "11-humanities-030-02",
             "chapterNo": 2,
-            "title": "Collection of Data"
+            "title": "Collection and Organisation of Data"
           },
           {
             "id": "11-humanities-030-03",
             "chapterNo": 3,
-            "title": "Organisation of Data"
+            "title": "Presentation of Data"
           },
           {
             "id": "11-humanities-030-04",
             "chapterNo": 4,
-            "title": "Presentation of Data"
+            "title": "Measures of Central Tendency (Mean, Median, Mode)"
           },
           {
             "id": "11-humanities-030-05",
             "chapterNo": 5,
-            "title": "Statistical Tools and Interpretation"
+            "title": "Correlation and Index Numbers"
           },
           {
             "id": "11-humanities-030-06",
             "chapterNo": 6,
-            "title": "Introduction to Microeconomics"
+            "title": "Microeconomics: Introduction and Central Problems"
           },
           {
             "id": "11-humanities-030-07",
@@ -2008,34 +2556,39 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-humanities-030-08",
             "chapterNo": 8,
-            "title": "Producer Behaviour and Supply"
+            "title": "Production Function, Cost and Revenue"
           },
           {
             "id": "11-humanities-030-09",
             "chapterNo": 9,
-            "title": "Perfect Competition: Price Determination"
+            "title": "Producer’s Equilibrium and Supply"
+          },
+          {
+            "id": "11-humanities-030-10",
+            "chapterNo": 10,
+            "title": "Forms of Market and Price Determination under Perfect Competition"
           }
         ]
       },
       {
         "code": "301",
         "name": "English Core",
-        "accentColor": "#c96a4b",
+        "accentColor": "#9c7b9e",
         "chapters": [
           {
             "id": "11-humanities-301-01",
             "chapterNo": 1,
-            "title": "Reading Skills"
+            "title": "Reading Skills (Unseen Passages & Note-Making)"
           },
           {
             "id": "11-humanities-301-02",
             "chapterNo": 2,
-            "title": "Writing Skills"
+            "title": "Creative Writing Skills (Advertisements, Poster, Speech & Debate)"
           },
           {
             "id": "11-humanities-301-03",
             "chapterNo": 3,
-            "title": "Grammar"
+            "title": "Grammar (Tenses, Clauses & Sentence Transformation)"
           },
           {
             "id": "11-humanities-301-04",
@@ -2045,62 +2598,62 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "11-humanities-301-05",
             "chapterNo": 5,
-            "title": "Hornbill, Poem 1: A Photograph"
+            "title": "Hornbill, Lesson 2: We’re Not Afraid to Die… If We Can All Be Together"
           },
           {
             "id": "11-humanities-301-06",
             "chapterNo": 6,
-            "title": "Hornbill, Lesson 2: We’re Not Afraid to Die… If We Can All Be Together"
+            "title": "Hornbill, Lesson 3: Discovering Tut: The Saga Continues"
           },
           {
             "id": "11-humanities-301-07",
             "chapterNo": 7,
-            "title": "Hornbill, Lesson 3: Discovering Tut: The Saga Continues"
+            "title": "Hornbill, Lesson 4: The Adventure"
           },
           {
             "id": "11-humanities-301-08",
             "chapterNo": 8,
-            "title": "Hornbill, Poem 2: The Laburnum Top"
+            "title": "Hornbill, Lesson 5: Silk Road"
           },
           {
             "id": "11-humanities-301-09",
             "chapterNo": 9,
-            "title": "Snapshots, Lesson 1: The Summer of the Beautiful White Horse"
+            "title": "Hornbill, Poem 1: A Photograph"
           },
           {
             "id": "11-humanities-301-10",
             "chapterNo": 10,
-            "title": "Snapshots, Lesson 2: The Address"
+            "title": "Hornbill, Poem 2: The Laburnum Top"
           },
           {
             "id": "11-humanities-301-11",
             "chapterNo": 11,
-            "title": "Snapshots, Lesson 3: Mother’s Day"
+            "title": "Hornbill, Poem 3: The Voice of the Rain"
           },
           {
             "id": "11-humanities-301-12",
             "chapterNo": 12,
-            "title": "Hornbill, Poem 3: The Voice of the Rain"
+            "title": "Hornbill, Poem 4: Childhood"
           },
           {
             "id": "11-humanities-301-13",
             "chapterNo": 13,
-            "title": "Hornbill, Poem 4: Childhood"
+            "title": "Hornbill, Poem 5: Father to Son"
           },
           {
             "id": "11-humanities-301-14",
             "chapterNo": 14,
-            "title": "Hornbill, Lesson 4: The Adventure"
+            "title": "Snapshots, Lesson 1: The Summer of the Beautiful White Horse"
           },
           {
             "id": "11-humanities-301-15",
             "chapterNo": 15,
-            "title": "Hornbill, Lesson 5: Silk Road"
+            "title": "Snapshots, Lesson 2: The Address"
           },
           {
             "id": "11-humanities-301-16",
             "chapterNo": 16,
-            "title": "Hornbill, Poem 5: Father to Son"
+            "title": "Snapshots, Lesson 3: Mother’s Day"
           },
           {
             "id": "11-humanities-301-17",
@@ -2111,73 +2664,180 @@ export const CBSE_CATALOG: CatalogTrack[] = [
             "id": "11-humanities-301-18",
             "chapterNo": 18,
             "title": "Snapshots, Lesson 5: The Tale of Melon City"
-          },
-          {
-            "id": "11-humanities-301-19",
-            "chapterNo": 19,
-            "title": "Hornbill, Lesson 6: Landscape of the Soul"
-          },
-          {
-            "id": "11-humanities-301-20",
-            "chapterNo": 20,
-            "title": "Hornbill, Lesson 7: The Ailing Planet: the Green Movement's Role"
-          },
-          {
-            "id": "11-humanities-301-21",
-            "chapterNo": 21,
-            "title": "Hornbill, Lesson 8: The Browning Version"
-          },
-          {
-            "id": "11-humanities-301-22",
-            "chapterNo": 22,
-            "title": "Snapshots, Lesson 6: Ranga's Marriage"
-          },
-          {
-            "id": "11-humanities-301-23",
-            "chapterNo": 23,
-            "title": "Snapshots, Lesson 7: Albert Einstein at School"
-          },
-          {
-            "id": "11-humanities-301-24",
-            "chapterNo": 24,
-            "title": "Snapshots, Lesson 8: The Ghat of the Only World"
           }
         ]
       },
       {
-        "code": "302",
+        "code": "002",
         "name": "Hindi (Elective)",
-        "accentColor": "#7d9b76",
+        "accentColor": "#b3835a",
         "chapters": [
           {
-            "id": "11-humanities-302-01",
+            "id": "11-humanities-002-01",
             "chapterNo": 1,
-            "title": "अंतरा भाग-1: गद्य खंड"
+            "title": "अपठित बोध एवं रचनात्मक दृश्य लेखन"
           },
           {
-            "id": "11-humanities-302-02",
+            "id": "11-humanities-002-02",
             "chapterNo": 2,
-            "title": "अंतरा भाग-1: काव्य खंड"
+            "title": "अभिव्यक्ति और माध्यम: जनसंचार माध्यम एवं पत्रकारिता के विविध आयाम"
           },
           {
-            "id": "11-humanities-302-03",
+            "id": "11-humanities-002-03",
             "chapterNo": 3,
-            "title": "अंतराल भाग-1"
+            "title": "अभिव्यक्ति और माध्यम: डायरी लिखने की कला एवं कथा-पटकथा"
           },
           {
-            "id": "11-humanities-302-04",
+            "id": "11-humanities-002-04",
             "chapterNo": 4,
-            "title": "अभिव्यक्ति और माध्यम, इकाई 1: जनसंचार माध्यम और लेखन"
+            "title": "अभिव्यक्ति और माध्यम: कार्यालयी लेखन, स्ववृत्त और आवेदन पत्र"
           },
           {
-            "id": "11-humanities-302-05",
+            "id": "11-humanities-002-05",
             "chapterNo": 5,
-            "title": "अभिव्यक्ति और माध्यम, इकाई 2: सृजनात्मक लेखन"
+            "title": "अंतरा भाग-1, गद्य 1: ईदगाह (प्रेमचंद)"
           },
           {
-            "id": "11-humanities-302-06",
+            "id": "11-humanities-002-06",
             "chapterNo": 6,
-            "title": "अभिव्यक्ति और माध्यम, इकाई 3: व्यावहारिक लेखन"
+            "title": "अंतरा भाग-1, गद्य 2: दोपहर का भोजन (अमरकांत)"
+          },
+          {
+            "id": "11-humanities-002-07",
+            "chapterNo": 7,
+            "title": "अंतरा भाग-1, गद्य 3: टॉर्च बेचने वाले (हरिशंकर परसाई)"
+          },
+          {
+            "id": "11-humanities-002-08",
+            "chapterNo": 8,
+            "title": "अंतरा भाग-1, गद्य 4: गूँगे (रांगेय राघव)"
+          },
+          {
+            "id": "11-humanities-002-09",
+            "chapterNo": 9,
+            "title": "अंतरा भाग-1, गद्य 5: ज्योतिबा फुले (सुधा अरोड़ा)"
+          },
+          {
+            "id": "11-humanities-002-10",
+            "chapterNo": 10,
+            "title": "अंतरा भाग-1, गद्य 6: खानाबदोश (ओमप्रकाश वाल्मीकि)"
+          },
+          {
+            "id": "11-humanities-002-11",
+            "chapterNo": 11,
+            "title": "अंतरा भाग-1, गद्य 7: उसकी माँ (पांडेय बेचन शर्मा 'उग्र')"
+          },
+          {
+            "id": "11-humanities-002-12",
+            "chapterNo": 12,
+            "title": "अंतरा भाग-1, गद्य 8: भारतवर्ष की उन्नति कैसे हो सकती है? (भारतेंदु हरिश्चंद्र)"
+          },
+          {
+            "id": "11-humanities-002-13",
+            "chapterNo": 13,
+            "title": "अंतरा भाग-1, काव्य 1: पद — अरे इन दोहुन राह न पाई / बालम आवो हमारे गेह रे (कबीरदास)"
+          },
+          {
+            "id": "11-humanities-002-14",
+            "chapterNo": 14,
+            "title": "अंतरा भाग-1, काव्य 2: पद — खेलन में को काको गुसैयाँ / मुरली तऊ गुपालहिं भावति (सूरदास)"
+          },
+          {
+            "id": "11-humanities-002-15",
+            "chapterNo": 15,
+            "title": "अंतरा भाग-1, काव्य 3: हँसी की चोट / सपना / दरबार (देव)"
+          },
+          {
+            "id": "11-humanities-002-16",
+            "chapterNo": 16,
+            "title": "अंतरा भाग-1, काव्य 4: संध्या के बाद (सुमित्रानंदन पंत)"
+          },
+          {
+            "id": "11-humanities-002-17",
+            "chapterNo": 17,
+            "title": "अंतरा भाग-1, काव्य 5: जाग तुझको दूर जाना (महादेवी वर्मा)"
+          },
+          {
+            "id": "11-humanities-002-18",
+            "chapterNo": 18,
+            "title": "अंतरा भाग-1, काव्य 6: बादल को घिरते देखा है (नागार्जुन)"
+          },
+          {
+            "id": "11-humanities-002-19",
+            "chapterNo": 19,
+            "title": "अंतरा भाग-1, काव्य 7: हस्तक्षेप (श्रीकांत वर्मा)"
+          },
+          {
+            "id": "11-humanities-002-20",
+            "chapterNo": 20,
+            "title": "अंतरा भाग-1, काव्य 8: घर में वापसी (धूमिल)"
+          },
+          {
+            "id": "11-humanities-002-21",
+            "chapterNo": 21,
+            "title": "अंतराल भाग-1, पाठ 1: हुसैन की कहानी अपनी ज़बानी (मकबूल फ़िदा हुसैन)"
+          },
+          {
+            "id": "11-humanities-002-22",
+            "chapterNo": 22,
+            "title": "अंतराल भाग-1, पाठ 2: आवारा मसीहा (विष्णु प्रभाकर)"
+          }
+        ]
+      },
+      {
+        "code": "048",
+        "name": "Physical Education",
+        "accentColor": "#8c9169",
+        "chapters": [
+          {
+            "id": "11-humanities-048-01",
+            "chapterNo": 1,
+            "title": "Changing Trends and Careers in Physical Education"
+          },
+          {
+            "id": "11-humanities-048-02",
+            "chapterNo": 2,
+            "title": "Olympism Value Education"
+          },
+          {
+            "id": "11-humanities-048-03",
+            "chapterNo": 3,
+            "title": "Yoga"
+          },
+          {
+            "id": "11-humanities-048-04",
+            "chapterNo": 4,
+            "title": "Physical Education and Sports for Children with Special Needs"
+          },
+          {
+            "id": "11-humanities-048-05",
+            "chapterNo": 5,
+            "title": "Physical Fitness, Wellness, and Lifestyle"
+          },
+          {
+            "id": "11-humanities-048-06",
+            "chapterNo": 6,
+            "title": "Test, Measurement and Evaluation"
+          },
+          {
+            "id": "11-humanities-048-07",
+            "chapterNo": 7,
+            "title": "Fundamentals of Anatomy and Physiology in Sports"
+          },
+          {
+            "id": "11-humanities-048-08",
+            "chapterNo": 8,
+            "title": "Fundamentals of Kinesiology and Biomechanics in Sports"
+          },
+          {
+            "id": "11-humanities-048-09",
+            "chapterNo": 9,
+            "title": "Psychology and Sports"
+          },
+          {
+            "id": "11-humanities-048-10",
+            "chapterNo": 10,
+            "title": "Training and Doping in Sports"
           }
         ]
       }
@@ -2261,7 +2921,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "12-science-042-14",
             "chapterNo": 14,
-            "title": "Semiconductor Electronics"
+            "title": "Semiconductor Electronics: Materials, Devices and Simple Circuits"
           }
         ]
       },
@@ -2325,7 +2985,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
       {
         "code": "044",
         "name": "Biology",
-        "accentColor": "#c89b54",
+        "accentColor": "#8ca472",
         "chapters": [
           {
             "id": "12-science-044-01",
@@ -2360,7 +3020,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "12-science-044-07",
             "chapterNo": 7,
-            "title": "Human Health and Disease"
+            "title": "Human Health and Diseases"
           },
           {
             "id": "12-science-044-08",
@@ -2397,7 +3057,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
       {
         "code": "041",
         "name": "Mathematics",
-        "accentColor": "#6e8ca0",
+        "accentColor": "#c89b54",
         "chapters": [
           {
             "id": "12-science-041-01",
@@ -2437,26 +3097,31 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "12-science-041-08",
             "chapterNo": 8,
-            "title": "Differential Equations"
+            "title": "Applications of the Integrals"
           },
           {
             "id": "12-science-041-09",
             "chapterNo": 9,
-            "title": "Vector Algebra"
+            "title": "Differential Equations"
           },
           {
             "id": "12-science-041-10",
             "chapterNo": 10,
-            "title": "Three-dimensional Geometry"
+            "title": "Vector Algebra"
           },
           {
             "id": "12-science-041-11",
             "chapterNo": 11,
-            "title": "Linear Programming"
+            "title": "Three-dimensional Geometry"
           },
           {
             "id": "12-science-041-12",
             "chapterNo": 12,
+            "title": "Linear Programming"
+          },
+          {
+            "id": "12-science-041-13",
+            "chapterNo": 13,
             "title": "Probability"
           }
         ]
@@ -2464,61 +3129,96 @@ export const CBSE_CATALOG: CatalogTrack[] = [
       {
         "code": "083",
         "name": "Computer Science",
-        "accentColor": "#9e7b82",
+        "accentColor": "#6e8599",
         "chapters": [
           {
             "id": "12-science-083-01",
             "chapterNo": 1,
-            "title": "Computational Thinking and Programming"
+            "title": "Functions and Variable Scope"
           },
           {
             "id": "12-science-083-02",
             "chapterNo": 2,
-            "title": "Computer Networks"
+            "title": "Exception Handling (try-except-finally)"
           },
           {
             "id": "12-science-083-03",
             "chapterNo": 3,
-            "title": "Database Management"
+            "title": "Text File Handling"
+          },
+          {
+            "id": "12-science-083-04",
+            "chapterNo": 4,
+            "title": "Binary File Handling (pickle)"
+          },
+          {
+            "id": "12-science-083-05",
+            "chapterNo": 5,
+            "title": "CSV File Handling"
+          },
+          {
+            "id": "12-science-083-06",
+            "chapterNo": 6,
+            "title": "Data Structure: Stack"
+          },
+          {
+            "id": "12-science-083-07",
+            "chapterNo": 7,
+            "title": "Computer Networks and Web Services"
+          },
+          {
+            "id": "12-science-083-08",
+            "chapterNo": 8,
+            "title": "Database Concepts, Relational Model and SQL"
+          },
+          {
+            "id": "12-science-083-09",
+            "chapterNo": 9,
+            "title": "Interface of Python with an SQL Database"
           }
         ]
       },
       {
         "code": "046",
         "name": "Engineering Graphics",
-        "accentColor": "#c96a4b",
+        "accentColor": "#b3835a",
         "chapters": [
           {
             "id": "12-science-046-01",
             "chapterNo": 1,
-            "title": "Isometric Projection"
+            "title": "Isometric Projection of Solids"
           },
           {
             "id": "12-science-046-02",
             "chapterNo": 2,
-            "title": "Machine Drawing"
+            "title": "Machine Parts: Screw Threads, Bolts, Nuts and Washers"
           },
           {
             "id": "12-science-046-03",
             "chapterNo": 3,
-            "title": "Bearings"
+            "title": "Free-Hand Sketches: Studs, Screws and Rivets"
           },
           {
             "id": "12-science-046-04",
             "chapterNo": 4,
-            "title": "Rod Joints"
+            "title": "Assembly & Dis-Assembly: Bearings (Open & Bush)"
           },
           {
             "id": "12-science-046-05",
             "chapterNo": 5,
-            "title": "Tie-rod and Pipe Joint"
+            "title": "Assembly & Dis-Assembly: Rod-Joints (Cotter Joints)"
+          },
+          {
+            "id": "12-science-046-06",
+            "chapterNo": 6,
+            "title": "Assembly & Dis-Assembly: Tie-Rod (Turnbuckle) and Flange Pipe Joint"
           }
         ]
       },
       {
         "code": "064",
         "name": "Home Science",
-        "accentColor": "#7d9b76",
+        "accentColor": "#a87b8a",
         "chapters": [
           {
             "id": "12-science-064-01",
@@ -2558,44 +3258,49 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "12-science-064-08",
             "chapterNo": 8,
-            "title": "Development Communication and Journalism"
+            "title": "Design for Fabric and Apparel"
           },
           {
             "id": "12-science-064-09",
             "chapterNo": 9,
-            "title": "Design for Fabric and Apparel"
+            "title": "Fashion Design and Merchandising"
           },
           {
             "id": "12-science-064-10",
             "chapterNo": 10,
-            "title": "Fashion Design and Merchandising"
+            "title": "Care and Maintenance of Fabrics in Institutions"
           },
           {
             "id": "12-science-064-11",
             "chapterNo": 11,
-            "title": "Care and Maintenance of Fabrics in Institutions"
+            "title": "Hospitality Management"
           },
           {
             "id": "12-science-064-12",
             "chapterNo": 12,
-            "title": "Hospitality Management"
+            "title": "Consumer Education and Protection"
+          },
+          {
+            "id": "12-science-064-13",
+            "chapterNo": 13,
+            "title": "Development Communication and Journalism"
           }
         ]
       },
       {
         "code": "301",
         "name": "English Core",
-        "accentColor": "#c89b54",
+        "accentColor": "#9c7b9e",
         "chapters": [
           {
             "id": "12-science-301-01",
             "chapterNo": 1,
-            "title": "Reading Skills"
+            "title": "Reading Skills (Unseen & Case-Based Passages)"
           },
           {
             "id": "12-science-301-02",
             "chapterNo": 2,
-            "title": "Creative Writing Skills"
+            "title": "Creative Writing Skills (Notice, Invitation, Letter, Article & Report)"
           },
           {
             "id": "12-science-301-03",
@@ -2625,62 +3330,62 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "12-science-301-08",
             "chapterNo": 8,
-            "title": "Flamingo, Poem 1: My Mother at Sixty-six"
+            "title": "Flamingo, Lesson 6: Poets and Pancakes"
           },
           {
             "id": "12-science-301-09",
             "chapterNo": 9,
-            "title": "Flamingo, Poem 2: Keeping Quiet"
+            "title": "Flamingo, Lesson 7: The Interview"
           },
           {
             "id": "12-science-301-10",
             "chapterNo": 10,
-            "title": "Flamingo, Poem 3: A Thing of Beauty"
+            "title": "Flamingo, Lesson 8: Going Places"
           },
           {
             "id": "12-science-301-11",
             "chapterNo": 11,
-            "title": "Vistas, Lesson 1: The Third Level"
+            "title": "Flamingo, Poem 1: My Mother at Sixty-six"
           },
           {
             "id": "12-science-301-12",
             "chapterNo": 12,
-            "title": "Vistas, Lesson 2: The Tiger King"
+            "title": "Flamingo, Poem 2: Keeping Quiet"
           },
           {
             "id": "12-science-301-13",
             "chapterNo": 13,
-            "title": "Vistas, Lesson 3: Journey to the End of the Earth"
+            "title": "Flamingo, Poem 3: A Thing of Beauty"
           },
           {
             "id": "12-science-301-14",
             "chapterNo": 14,
-            "title": "Vistas, Lesson 4: The Enemy"
+            "title": "Flamingo, Poem 4: A Roadside Stand"
           },
           {
             "id": "12-science-301-15",
             "chapterNo": 15,
-            "title": "Flamingo, Lesson 6: Poets and Pancakes"
+            "title": "Flamingo, Poem 5: Aunt Jennifer’s Tigers"
           },
           {
             "id": "12-science-301-16",
             "chapterNo": 16,
-            "title": "Flamingo, Lesson 7: The Interview"
+            "title": "Vistas, Lesson 1: The Third Level"
           },
           {
             "id": "12-science-301-17",
             "chapterNo": 17,
-            "title": "Flamingo, Lesson 8: Going Places"
+            "title": "Vistas, Lesson 2: The Tiger King"
           },
           {
             "id": "12-science-301-18",
             "chapterNo": 18,
-            "title": "Flamingo, Poem 4: A Roadside Stand"
+            "title": "Vistas, Lesson 3: Journey to the End of the Earth"
           },
           {
             "id": "12-science-301-19",
             "chapterNo": 19,
-            "title": "Flamingo, Poem 5: Aunt Jennifer’s Tigers"
+            "title": "Vistas, Lesson 4: The Enemy"
           },
           {
             "id": "12-science-301-20",
@@ -2691,6 +3396,100 @@ export const CBSE_CATALOG: CatalogTrack[] = [
             "id": "12-science-301-21",
             "chapterNo": 21,
             "title": "Vistas, Lesson 6: Memories of Childhood"
+          }
+        ]
+      },
+      {
+        "code": "065",
+        "name": "Informatics Practices",
+        "accentColor": "#7798a8",
+        "chapters": [
+          {
+            "id": "12-science-065-01",
+            "chapterNo": 1,
+            "title": "Data Handling using Pandas (Series & DataFrames)"
+          },
+          {
+            "id": "12-science-065-02",
+            "chapterNo": 2,
+            "title": "Data Visualization using Matplotlib"
+          },
+          {
+            "id": "12-science-065-03",
+            "chapterNo": 3,
+            "title": "SQL Functions (Math, Text, Date & Aggregate)"
+          },
+          {
+            "id": "12-science-065-04",
+            "chapterNo": 4,
+            "title": "SQL Grouping, Having, Order By & Joins"
+          },
+          {
+            "id": "12-science-065-05",
+            "chapterNo": 5,
+            "title": "Introduction to Computer Networks & Internet"
+          },
+          {
+            "id": "12-science-065-06",
+            "chapterNo": 6,
+            "title": "Societal Impacts, Cyber Laws & E-Waste Management"
+          }
+        ]
+      },
+      {
+        "code": "048",
+        "name": "Physical Education",
+        "accentColor": "#8c9169",
+        "chapters": [
+          {
+            "id": "12-science-048-01",
+            "chapterNo": 1,
+            "title": "Management of Sporting Events"
+          },
+          {
+            "id": "12-science-048-02",
+            "chapterNo": 2,
+            "title": "Children and Women in Sports"
+          },
+          {
+            "id": "12-science-048-03",
+            "chapterNo": 3,
+            "title": "Yoga as Preventive Measure for Lifestyle Disease"
+          },
+          {
+            "id": "12-science-048-04",
+            "chapterNo": 4,
+            "title": "Physical Education and Sports for CWSN"
+          },
+          {
+            "id": "12-science-048-05",
+            "chapterNo": 5,
+            "title": "Sports and Nutrition"
+          },
+          {
+            "id": "12-science-048-06",
+            "chapterNo": 6,
+            "title": "Test and Measurement in Sports"
+          },
+          {
+            "id": "12-science-048-07",
+            "chapterNo": 7,
+            "title": "Physiology and Injuries in Sports"
+          },
+          {
+            "id": "12-science-048-08",
+            "chapterNo": 8,
+            "title": "Biomechanics and Sports"
+          },
+          {
+            "id": "12-science-048-09",
+            "chapterNo": 9,
+            "title": "Psychology and Sports"
+          },
+          {
+            "id": "12-science-048-10",
+            "chapterNo": 10,
+            "title": "Training in Sports"
           }
         ]
       }
@@ -2744,26 +3543,31 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "12-commerce-041-08",
             "chapterNo": 8,
-            "title": "Differential Equations"
+            "title": "Applications of the Integrals"
           },
           {
             "id": "12-commerce-041-09",
             "chapterNo": 9,
-            "title": "Vector Algebra"
+            "title": "Differential Equations"
           },
           {
             "id": "12-commerce-041-10",
             "chapterNo": 10,
-            "title": "Three-dimensional Geometry"
+            "title": "Vector Algebra"
           },
           {
             "id": "12-commerce-041-11",
             "chapterNo": 11,
-            "title": "Linear Programming"
+            "title": "Three-dimensional Geometry"
           },
           {
             "id": "12-commerce-041-12",
             "chapterNo": 12,
+            "title": "Linear Programming"
+          },
+          {
+            "id": "12-commerce-041-13",
+            "chapterNo": 13,
             "title": "Probability"
           }
         ]
@@ -2776,12 +3580,12 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "12-commerce-055-01",
             "chapterNo": 1,
-            "title": "Accounting for Partnership Firms"
+            "title": "Accounting for Partnership Firms: Fundamentals"
           },
           {
             "id": "12-commerce-055-02",
             "chapterNo": 2,
-            "title": "Goodwill"
+            "title": "Goodwill: Nature and Valuation"
           },
           {
             "id": "12-commerce-055-03",
@@ -2811,7 +3615,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "12-commerce-055-08",
             "chapterNo": 8,
-            "title": "Issue and Redemption of Debentures"
+            "title": "Accounting for Debentures (Issue & Terms of Redemption)"
           },
           {
             "id": "12-commerce-055-09",
@@ -2821,11 +3625,16 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "12-commerce-055-10",
             "chapterNo": 10,
-            "title": "Analysis of Financial Statements"
+            "title": "Tools for Financial Statement Analysis (Comparative & Common-Size)"
           },
           {
             "id": "12-commerce-055-11",
             "chapterNo": 11,
+            "title": "Accounting Ratios"
+          },
+          {
+            "id": "12-commerce-055-12",
+            "chapterNo": 12,
             "title": "Cash Flow Statement"
           }
         ]
@@ -2900,7 +3709,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
       {
         "code": "030",
         "name": "Economics",
-        "accentColor": "#6e8ca0",
+        "accentColor": "#6e8599",
         "chapters": [
           {
             "id": "12-commerce-030-01",
@@ -2930,34 +3739,49 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "12-commerce-030-06",
             "chapterNo": 6,
-            "title": "Development Experience of India"
+            "title": "Indian Economy (1947–1990) & Five Year Plans"
           },
           {
             "id": "12-commerce-030-07",
             "chapterNo": 7,
-            "title": "Economic Reforms since 1991"
+            "title": "Economic Reforms since 1991 (LPG & GST)"
           },
           {
             "id": "12-commerce-030-08",
             "chapterNo": 8,
-            "title": "Current Challenges facing Indian Economy"
+            "title": "Human Capital Formation in India"
+          },
+          {
+            "id": "12-commerce-030-09",
+            "chapterNo": 9,
+            "title": "Rural Development"
+          },
+          {
+            "id": "12-commerce-030-10",
+            "chapterNo": 10,
+            "title": "Employment & Sustainable Economic Development"
+          },
+          {
+            "id": "12-commerce-030-11",
+            "chapterNo": 11,
+            "title": "Comparative Development Experiences (India, Pakistan & China)"
           }
         ]
       },
       {
         "code": "301",
         "name": "English Core",
-        "accentColor": "#9e7b82",
+        "accentColor": "#9c7b9e",
         "chapters": [
           {
             "id": "12-commerce-301-01",
             "chapterNo": 1,
-            "title": "Reading Skills"
+            "title": "Reading Skills (Unseen & Case-Based Passages)"
           },
           {
             "id": "12-commerce-301-02",
             "chapterNo": 2,
-            "title": "Creative Writing Skills"
+            "title": "Creative Writing Skills (Notice, Invitation, Letter, Article & Report)"
           },
           {
             "id": "12-commerce-301-03",
@@ -2987,62 +3811,62 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "12-commerce-301-08",
             "chapterNo": 8,
-            "title": "Flamingo, Poem 1: My Mother at Sixty-six"
+            "title": "Flamingo, Lesson 6: Poets and Pancakes"
           },
           {
             "id": "12-commerce-301-09",
             "chapterNo": 9,
-            "title": "Flamingo, Poem 2: Keeping Quiet"
+            "title": "Flamingo, Lesson 7: The Interview"
           },
           {
             "id": "12-commerce-301-10",
             "chapterNo": 10,
-            "title": "Flamingo, Poem 3: A Thing of Beauty"
+            "title": "Flamingo, Lesson 8: Going Places"
           },
           {
             "id": "12-commerce-301-11",
             "chapterNo": 11,
-            "title": "Vistas, Lesson 1: The Third Level"
+            "title": "Flamingo, Poem 1: My Mother at Sixty-six"
           },
           {
             "id": "12-commerce-301-12",
             "chapterNo": 12,
-            "title": "Vistas, Lesson 2: The Tiger King"
+            "title": "Flamingo, Poem 2: Keeping Quiet"
           },
           {
             "id": "12-commerce-301-13",
             "chapterNo": 13,
-            "title": "Vistas, Lesson 3: Journey to the End of the Earth"
+            "title": "Flamingo, Poem 3: A Thing of Beauty"
           },
           {
             "id": "12-commerce-301-14",
             "chapterNo": 14,
-            "title": "Vistas, Lesson 4: The Enemy"
+            "title": "Flamingo, Poem 4: A Roadside Stand"
           },
           {
             "id": "12-commerce-301-15",
             "chapterNo": 15,
-            "title": "Flamingo, Lesson 6: Poets and Pancakes"
+            "title": "Flamingo, Poem 5: Aunt Jennifer’s Tigers"
           },
           {
             "id": "12-commerce-301-16",
             "chapterNo": 16,
-            "title": "Flamingo, Lesson 7: The Interview"
+            "title": "Vistas, Lesson 1: The Third Level"
           },
           {
             "id": "12-commerce-301-17",
             "chapterNo": 17,
-            "title": "Flamingo, Lesson 8: Going Places"
+            "title": "Vistas, Lesson 2: The Tiger King"
           },
           {
             "id": "12-commerce-301-18",
             "chapterNo": 18,
-            "title": "Flamingo, Poem 4: A Roadside Stand"
+            "title": "Vistas, Lesson 3: Journey to the End of the Earth"
           },
           {
             "id": "12-commerce-301-19",
             "chapterNo": 19,
-            "title": "Flamingo, Poem 5: Aunt Jennifer’s Tigers"
+            "title": "Vistas, Lesson 4: The Enemy"
           },
           {
             "id": "12-commerce-301-20",
@@ -3057,29 +3881,218 @@ export const CBSE_CATALOG: CatalogTrack[] = [
         ]
       },
       {
-        "code": "302",
+        "code": "002",
         "name": "Hindi (Elective)",
-        "accentColor": "#c96a4b",
+        "accentColor": "#b3835a",
         "chapters": [
           {
-            "id": "12-commerce-302-01",
+            "id": "12-commerce-002-01",
             "chapterNo": 1,
-            "title": "अंतरा भाग-2: काव्य खंड"
+            "title": "अपठित बोध एवं अप्रत्याशित विषयों पर रचनात्मक लेखन"
           },
           {
-            "id": "12-commerce-302-02",
+            "id": "12-commerce-002-02",
             "chapterNo": 2,
-            "title": "अंतरा भाग-2: गद्य खंड"
+            "title": "अभिव्यक्ति और माध्यम: विभिन्न माध्यमों के लिए लेखन एवं पत्रकारीय लेखन"
           },
           {
-            "id": "12-commerce-302-03",
+            "id": "12-commerce-002-03",
             "chapterNo": 3,
-            "title": "अंतराल भाग-2"
+            "title": "अभिव्यक्ति और माध्यम: विशेष लेखन, कविता, नाटक एवं कहानी लेखन"
           },
           {
-            "id": "12-commerce-302-04",
+            "id": "12-commerce-002-04",
             "chapterNo": 4,
-            "title": "अभिव्यक्ति और माध्यम तथा रचनात्मक लेखन"
+            "title": "अंतरा भाग-2, काव्य 1: देवसेना का गीत / कार्नेलिया का गीत (जयशंकर प्रसाद)"
+          },
+          {
+            "id": "12-commerce-002-05",
+            "chapterNo": 5,
+            "title": "अंतरा भाग-2, काव्य 2: सरोज स्मृति (सूर्यकांत त्रिपाठी 'निराला')"
+          },
+          {
+            "id": "12-commerce-002-06",
+            "chapterNo": 6,
+            "title": "अंतरा भाग-2, काव्य 3: यह दीप अकेला / मैंने देखा, एक बूँद (अज्ञेय)"
+          },
+          {
+            "id": "12-commerce-002-07",
+            "chapterNo": 7,
+            "title": "अंतरा भाग-2, काव्य 4: बनारस / दिशा (केदारनाथ सिंह)"
+          },
+          {
+            "id": "12-commerce-002-08",
+            "chapterNo": 8,
+            "title": "अंतरा भाग-2, काव्य 5: वसंत आया / तोड़ो (रघुवीर सहाय)"
+          },
+          {
+            "id": "12-commerce-002-09",
+            "chapterNo": 9,
+            "title": "अंतरा भाग-2, काव्य 6: भरत-राम का प्रेम, पद (तुलसीदास)"
+          },
+          {
+            "id": "12-commerce-002-10",
+            "chapterNo": 10,
+            "title": "अंतरा भाग-2, काव्य 7: बारहमासा (मलिक मुहम्मद जायसी)"
+          },
+          {
+            "id": "12-commerce-002-11",
+            "chapterNo": 11,
+            "title": "अंतरा भाग-2, काव्य 8: पद (विद्यापति)"
+          },
+          {
+            "id": "12-commerce-002-12",
+            "chapterNo": 12,
+            "title": "अंतरा भाग-2, काव्य 9: कवित्त (घनानंद)"
+          },
+          {
+            "id": "12-commerce-002-13",
+            "chapterNo": 13,
+            "title": "अंतरा भाग-2, गद्य 1: प्रेमघन की छाया स्मृति (रामचंद्र शुक्ल)"
+          },
+          {
+            "id": "12-commerce-002-14",
+            "chapterNo": 14,
+            "title": "अंतरा भाग-2, गद्य 2: सुमिरिनी के मनके (पं. चंद्रधर शर्मा गुलेरी)"
+          },
+          {
+            "id": "12-commerce-002-15",
+            "chapterNo": 15,
+            "title": "अंतरा भाग-2, गद्य 3: संवदिया (फणीश्वरनाथ 'रेणु')"
+          },
+          {
+            "id": "12-commerce-002-16",
+            "chapterNo": 16,
+            "title": "अंतरा भाग-2, गद्य 4: गांधी, नेहरू और यास्सेर अराफ़ात (भीष्म साहनी)"
+          },
+          {
+            "id": "12-commerce-002-17",
+            "chapterNo": 17,
+            "title": "अंतरा भाग-2, गद्य 5: शेर, पहचान, चार हाथ, साझा (असगर वजाहत)"
+          },
+          {
+            "id": "12-commerce-002-18",
+            "chapterNo": 18,
+            "title": "अंतरा भाग-2, गद्य 6: जहाँ कोई वापसी नहीं (निर्मल वर्मा)"
+          },
+          {
+            "id": "12-commerce-002-19",
+            "chapterNo": 19,
+            "title": "अंतरा भाग-2, गद्य 7: दूसरा देवदास (ममता कालिया)"
+          },
+          {
+            "id": "12-commerce-002-20",
+            "chapterNo": 20,
+            "title": "अंतरा भाग-2, गद्य 8: कुटज (हजारी प्रसाद द्विवेदी)"
+          },
+          {
+            "id": "12-commerce-002-21",
+            "chapterNo": 21,
+            "title": "अंतराल भाग-2, पाठ 1: सूरदास की झोंपड़ी (प्रेमचंद)"
+          },
+          {
+            "id": "12-commerce-002-22",
+            "chapterNo": 22,
+            "title": "अंतराल भाग-2, पाठ 2: बिस्कोहर की माटी (विश्वनाथ त्रिपाठी)"
+          },
+          {
+            "id": "12-commerce-002-23",
+            "chapterNo": 23,
+            "title": "अंतराल भाग-2, पाठ 3: अपना मालवा — खाऊ-उजाड़ू सभ्यता में (प्रभाष जोशी)"
+          }
+        ]
+      },
+      {
+        "code": "065",
+        "name": "Informatics Practices",
+        "accentColor": "#7798a8",
+        "chapters": [
+          {
+            "id": "12-commerce-065-01",
+            "chapterNo": 1,
+            "title": "Data Handling using Pandas (Series & DataFrames)"
+          },
+          {
+            "id": "12-commerce-065-02",
+            "chapterNo": 2,
+            "title": "Data Visualization using Matplotlib"
+          },
+          {
+            "id": "12-commerce-065-03",
+            "chapterNo": 3,
+            "title": "SQL Functions (Math, Text, Date & Aggregate)"
+          },
+          {
+            "id": "12-commerce-065-04",
+            "chapterNo": 4,
+            "title": "SQL Grouping, Having, Order By & Joins"
+          },
+          {
+            "id": "12-commerce-065-05",
+            "chapterNo": 5,
+            "title": "Introduction to Computer Networks & Internet"
+          },
+          {
+            "id": "12-commerce-065-06",
+            "chapterNo": 6,
+            "title": "Societal Impacts, Cyber Laws & E-Waste Management"
+          }
+        ]
+      },
+      {
+        "code": "048",
+        "name": "Physical Education",
+        "accentColor": "#8c9169",
+        "chapters": [
+          {
+            "id": "12-commerce-048-01",
+            "chapterNo": 1,
+            "title": "Management of Sporting Events"
+          },
+          {
+            "id": "12-commerce-048-02",
+            "chapterNo": 2,
+            "title": "Children and Women in Sports"
+          },
+          {
+            "id": "12-commerce-048-03",
+            "chapterNo": 3,
+            "title": "Yoga as Preventive Measure for Lifestyle Disease"
+          },
+          {
+            "id": "12-commerce-048-04",
+            "chapterNo": 4,
+            "title": "Physical Education and Sports for CWSN"
+          },
+          {
+            "id": "12-commerce-048-05",
+            "chapterNo": 5,
+            "title": "Sports and Nutrition"
+          },
+          {
+            "id": "12-commerce-048-06",
+            "chapterNo": 6,
+            "title": "Test and Measurement in Sports"
+          },
+          {
+            "id": "12-commerce-048-07",
+            "chapterNo": 7,
+            "title": "Physiology and Injuries in Sports"
+          },
+          {
+            "id": "12-commerce-048-08",
+            "chapterNo": 8,
+            "title": "Biomechanics and Sports"
+          },
+          {
+            "id": "12-commerce-048-09",
+            "chapterNo": 9,
+            "title": "Psychology and Sports"
+          },
+          {
+            "id": "12-commerce-048-10",
+            "chapterNo": 10,
+            "title": "Training in Sports"
           }
         ]
       }
@@ -3093,7 +4106,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
       {
         "code": "029",
         "name": "Geography",
-        "accentColor": "#c96a4b",
+        "accentColor": "#7d9b76",
         "chapters": [
           {
             "id": "12-humanities-029-01",
@@ -3128,22 +4141,22 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "12-humanities-029-07",
             "chapterNo": 7,
-            "title": "Transport and Communication"
+            "title": "Transport, Communication and Trade"
           },
           {
             "id": "12-humanities-029-08",
             "chapterNo": 8,
-            "title": "International Trade"
+            "title": "International Trade (World)"
           },
           {
             "id": "12-humanities-029-09",
             "chapterNo": 9,
-            "title": "Human Settlements"
+            "title": "Population: Distribution, Density, Growth and Composition"
           },
           {
             "id": "12-humanities-029-10",
             "chapterNo": 10,
-            "title": "Population: Distribution, Density, Growth and Composition"
+            "title": "Human Settlements (India)"
           },
           {
             "id": "12-humanities-029-11",
@@ -3163,68 +4176,108 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "12-humanities-029-14",
             "chapterNo": 14,
-            "title": "Manufacturing Industries"
+            "title": "Planning and Sustainable Development in Indian Context"
           },
           {
             "id": "12-humanities-029-15",
             "chapterNo": 15,
-            "title": "Planning and Sustainable Development in Indian Context"
+            "title": "Transport and Communication (India)"
           },
           {
             "id": "12-humanities-029-16",
             "chapterNo": 16,
+            "title": "International Trade (India)"
+          },
+          {
+            "id": "12-humanities-029-17",
+            "chapterNo": 17,
             "title": "Geographical Perspective on Selected Issues and Problems"
+          },
+          {
+            "id": "12-humanities-029-18",
+            "chapterNo": 18,
+            "title": "Practical: Data – Its Source and Compilation"
+          },
+          {
+            "id": "12-humanities-029-19",
+            "chapterNo": 19,
+            "title": "Practical: Data Processing"
+          },
+          {
+            "id": "12-humanities-029-20",
+            "chapterNo": 20,
+            "title": "Practical: Graphical Representation of Data"
+          },
+          {
+            "id": "12-humanities-029-21",
+            "chapterNo": 21,
+            "title": "Practical: Spatial Information Technology"
           }
         ]
       },
       {
         "code": "027",
         "name": "History",
-        "accentColor": "#7d9b76",
+        "accentColor": "#c96a4b",
         "chapters": [
           {
             "id": "12-humanities-027-01",
             "chapterNo": 1,
-            "title": "Kings, Farmers and Towns: Early States and Economies"
+            "title": "Bricks, Beads and Bones: The Harappan Civilisation"
           },
           {
             "id": "12-humanities-027-02",
             "chapterNo": 2,
-            "title": "Kinship, Caste and Class: Early Societies"
+            "title": "Kings, Farmers and Towns: Early States and Economies"
           },
           {
             "id": "12-humanities-027-03",
             "chapterNo": 3,
-            "title": "Thinkers, Beliefs and Buildings: Cultural Developments"
+            "title": "Kinship, Caste and Class: Early Societies"
           },
           {
             "id": "12-humanities-027-04",
             "chapterNo": 4,
-            "title": "The Bhakti-Sufi Traditions"
+            "title": "Thinkers, Beliefs and Buildings: Cultural Developments"
           },
           {
             "id": "12-humanities-027-05",
             "chapterNo": 5,
-            "title": "An Imperial Capital: Vijayanagara"
+            "title": "Through the Eyes of Travellers: Perceptions of Society"
           },
           {
             "id": "12-humanities-027-06",
             "chapterNo": 6,
-            "title": "Peasants, Zamindars and the State"
+            "title": "The Bhakti-Sufi Traditions: Religious Beliefs and Devotional Texts"
           },
           {
             "id": "12-humanities-027-07",
             "chapterNo": 7,
-            "title": "Rebels and the Raj"
+            "title": "An Imperial Capital: Vijayanagara"
           },
           {
             "id": "12-humanities-027-08",
             "chapterNo": 8,
-            "title": "Mahatma Gandhi and the Nationalist Movement"
+            "title": "Peasants, Zamindars and the State: Agrarian Society and the Mughal Empire"
           },
           {
             "id": "12-humanities-027-09",
             "chapterNo": 9,
+            "title": "Colonialism and the Countryside: Exploring Official Archives"
+          },
+          {
+            "id": "12-humanities-027-10",
+            "chapterNo": 10,
+            "title": "Rebels and the Raj: The Revolt of 1857 and Its Representations"
+          },
+          {
+            "id": "12-humanities-027-11",
+            "chapterNo": 11,
+            "title": "Mahatma Gandhi and the Nationalist Movement: Civil Disobedience and Beyond"
+          },
+          {
+            "id": "12-humanities-027-12",
+            "chapterNo": 12,
             "title": "Framing the Constitution: The Beginning of a New Era"
           }
         ]
@@ -3314,17 +4367,17 @@ export const CBSE_CATALOG: CatalogTrack[] = [
       {
         "code": "039",
         "name": "Sociology",
-        "accentColor": "#6e8ca0",
+        "accentColor": "#a87b8a",
         "chapters": [
           {
             "id": "12-humanities-039-01",
             "chapterNo": 1,
-            "title": "Introducing Indian Society"
+            "title": "Introducing Indian Society (Non-evaluative)"
           },
           {
             "id": "12-humanities-039-02",
             "chapterNo": 2,
-            "title": "The Demographic Structure of Indian Society"
+            "title": "The Demographic Structure of the Indian Society"
           },
           {
             "id": "12-humanities-039-03",
@@ -3334,41 +4387,36 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "12-humanities-039-04",
             "chapterNo": 4,
-            "title": "The Market as a Social Institution"
+            "title": "Patterns of Social Inequality and Exclusion"
           },
           {
             "id": "12-humanities-039-05",
             "chapterNo": 5,
-            "title": "Patterns of Social Inequality and Exclusion"
+            "title": "The Challenges of Cultural Diversity"
           },
           {
             "id": "12-humanities-039-06",
             "chapterNo": 6,
-            "title": "The Challenges of Cultural Diversity"
+            "title": "Structural Change"
           },
           {
             "id": "12-humanities-039-07",
             "chapterNo": 7,
-            "title": "Structural Change"
+            "title": "Cultural Change"
           },
           {
             "id": "12-humanities-039-08",
             "chapterNo": 8,
-            "title": "Cultural Change"
+            "title": "Change and Development in Rural Society"
           },
           {
             "id": "12-humanities-039-09",
             "chapterNo": 9,
-            "title": "Change and Development in Rural Society"
+            "title": "Change and Development in Industrial Society"
           },
           {
             "id": "12-humanities-039-10",
             "chapterNo": 10,
-            "title": "Change and Development in Industrial Society"
-          },
-          {
-            "id": "12-humanities-039-11",
-            "chapterNo": 11,
             "title": "Social Movements"
           }
         ]
@@ -3376,7 +4424,7 @@ export const CBSE_CATALOG: CatalogTrack[] = [
       {
         "code": "030",
         "name": "Economics",
-        "accentColor": "#9e7b82",
+        "accentColor": "#6e8599",
         "chapters": [
           {
             "id": "12-humanities-030-01",
@@ -3406,34 +4454,49 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "12-humanities-030-06",
             "chapterNo": 6,
-            "title": "Development Experience of India"
+            "title": "Indian Economy (1947–1990) & Five Year Plans"
           },
           {
             "id": "12-humanities-030-07",
             "chapterNo": 7,
-            "title": "Economic Reforms since 1991"
+            "title": "Economic Reforms since 1991 (LPG & GST)"
           },
           {
             "id": "12-humanities-030-08",
             "chapterNo": 8,
-            "title": "Current Challenges facing Indian Economy"
+            "title": "Human Capital Formation in India"
+          },
+          {
+            "id": "12-humanities-030-09",
+            "chapterNo": 9,
+            "title": "Rural Development"
+          },
+          {
+            "id": "12-humanities-030-10",
+            "chapterNo": 10,
+            "title": "Employment & Sustainable Economic Development"
+          },
+          {
+            "id": "12-humanities-030-11",
+            "chapterNo": 11,
+            "title": "Comparative Development Experiences (India, Pakistan & China)"
           }
         ]
       },
       {
         "code": "301",
         "name": "English Core",
-        "accentColor": "#c96a4b",
+        "accentColor": "#9c7b9e",
         "chapters": [
           {
             "id": "12-humanities-301-01",
             "chapterNo": 1,
-            "title": "Reading Skills"
+            "title": "Reading Skills (Unseen & Case-Based Passages)"
           },
           {
             "id": "12-humanities-301-02",
             "chapterNo": 2,
-            "title": "Creative Writing Skills"
+            "title": "Creative Writing Skills (Notice, Invitation, Letter, Article & Report)"
           },
           {
             "id": "12-humanities-301-03",
@@ -3463,62 +4526,62 @@ export const CBSE_CATALOG: CatalogTrack[] = [
           {
             "id": "12-humanities-301-08",
             "chapterNo": 8,
-            "title": "Flamingo, Poem 1: My Mother at Sixty-six"
+            "title": "Flamingo, Lesson 6: Poets and Pancakes"
           },
           {
             "id": "12-humanities-301-09",
             "chapterNo": 9,
-            "title": "Flamingo, Poem 2: Keeping Quiet"
+            "title": "Flamingo, Lesson 7: The Interview"
           },
           {
             "id": "12-humanities-301-10",
             "chapterNo": 10,
-            "title": "Flamingo, Poem 3: A Thing of Beauty"
+            "title": "Flamingo, Lesson 8: Going Places"
           },
           {
             "id": "12-humanities-301-11",
             "chapterNo": 11,
-            "title": "Vistas, Lesson 1: The Third Level"
+            "title": "Flamingo, Poem 1: My Mother at Sixty-six"
           },
           {
             "id": "12-humanities-301-12",
             "chapterNo": 12,
-            "title": "Vistas, Lesson 2: The Tiger King"
+            "title": "Flamingo, Poem 2: Keeping Quiet"
           },
           {
             "id": "12-humanities-301-13",
             "chapterNo": 13,
-            "title": "Vistas, Lesson 3: Journey to the End of the Earth"
+            "title": "Flamingo, Poem 3: A Thing of Beauty"
           },
           {
             "id": "12-humanities-301-14",
             "chapterNo": 14,
-            "title": "Vistas, Lesson 4: The Enemy"
+            "title": "Flamingo, Poem 4: A Roadside Stand"
           },
           {
             "id": "12-humanities-301-15",
             "chapterNo": 15,
-            "title": "Flamingo, Lesson 6: Poets and Pancakes"
+            "title": "Flamingo, Poem 5: Aunt Jennifer’s Tigers"
           },
           {
             "id": "12-humanities-301-16",
             "chapterNo": 16,
-            "title": "Flamingo, Lesson 7: The Interview"
+            "title": "Vistas, Lesson 1: The Third Level"
           },
           {
             "id": "12-humanities-301-17",
             "chapterNo": 17,
-            "title": "Flamingo, Lesson 8: Going Places"
+            "title": "Vistas, Lesson 2: The Tiger King"
           },
           {
             "id": "12-humanities-301-18",
             "chapterNo": 18,
-            "title": "Flamingo, Poem 4: A Roadside Stand"
+            "title": "Vistas, Lesson 3: Journey to the End of the Earth"
           },
           {
             "id": "12-humanities-301-19",
             "chapterNo": 19,
-            "title": "Flamingo, Poem 5: Aunt Jennifer’s Tigers"
+            "title": "Vistas, Lesson 4: The Enemy"
           },
           {
             "id": "12-humanities-301-20",
@@ -3533,29 +4596,181 @@ export const CBSE_CATALOG: CatalogTrack[] = [
         ]
       },
       {
-        "code": "302",
+        "code": "002",
         "name": "Hindi (Elective)",
-        "accentColor": "#7d9b76",
+        "accentColor": "#b3835a",
         "chapters": [
           {
-            "id": "12-humanities-302-01",
+            "id": "12-humanities-002-01",
             "chapterNo": 1,
-            "title": "अंतरा भाग-2: काव्य खंड"
+            "title": "अपठित बोध एवं अप्रत्याशित विषयों पर रचनात्मक लेखन"
           },
           {
-            "id": "12-humanities-302-02",
+            "id": "12-humanities-002-02",
             "chapterNo": 2,
-            "title": "अंतरा भाग-2: गद्य खंड"
+            "title": "अभिव्यक्ति और माध्यम: विभिन्न माध्यमों के लिए लेखन एवं पत्रकारीय लेखन"
           },
           {
-            "id": "12-humanities-302-03",
+            "id": "12-humanities-002-03",
             "chapterNo": 3,
-            "title": "अंतराल भाग-2"
+            "title": "अभिव्यक्ति और माध्यम: विशेष लेखन, कविता, नाटक एवं कहानी लेखन"
           },
           {
-            "id": "12-humanities-302-04",
+            "id": "12-humanities-002-04",
             "chapterNo": 4,
-            "title": "अभिव्यक्ति और माध्यम तथा रचनात्मक लेखन"
+            "title": "अंतरा भाग-2, काव्य 1: देवसेना का गीत / कार्नेलिया का गीत (जयशंकर प्रसाद)"
+          },
+          {
+            "id": "12-humanities-002-05",
+            "chapterNo": 5,
+            "title": "अंतरा भाग-2, काव्य 2: सरोज स्मृति (सूर्यकांत त्रिपाठी 'निराला')"
+          },
+          {
+            "id": "12-humanities-002-06",
+            "chapterNo": 6,
+            "title": "अंतरा भाग-2, काव्य 3: यह दीप अकेला / मैंने देखा, एक बूँद (अज्ञेय)"
+          },
+          {
+            "id": "12-humanities-002-07",
+            "chapterNo": 7,
+            "title": "अंतरा भाग-2, काव्य 4: बनारस / दिशा (केदारनाथ सिंह)"
+          },
+          {
+            "id": "12-humanities-002-08",
+            "chapterNo": 8,
+            "title": "अंतरा भाग-2, काव्य 5: वसंत आया / तोड़ो (रघुवीर सहाय)"
+          },
+          {
+            "id": "12-humanities-002-09",
+            "chapterNo": 9,
+            "title": "अंतरा भाग-2, काव्य 6: भरत-राम का प्रेम, पद (तुलसीदास)"
+          },
+          {
+            "id": "12-humanities-002-10",
+            "chapterNo": 10,
+            "title": "अंतरा भाग-2, काव्य 7: बारहमासा (मलिक मुहम्मद जायसी)"
+          },
+          {
+            "id": "12-humanities-002-11",
+            "chapterNo": 11,
+            "title": "अंतरा भाग-2, काव्य 8: पद (विद्यापति)"
+          },
+          {
+            "id": "12-humanities-002-12",
+            "chapterNo": 12,
+            "title": "अंतरा भाग-2, काव्य 9: कवित्त (घनानंद)"
+          },
+          {
+            "id": "12-humanities-002-13",
+            "chapterNo": 13,
+            "title": "अंतरा भाग-2, गद्य 1: प्रेमघन की छाया स्मृति (रामचंद्र शुक्ल)"
+          },
+          {
+            "id": "12-humanities-002-14",
+            "chapterNo": 14,
+            "title": "अंतरा भाग-2, गद्य 2: सुमिरिनी के मनके (पं. चंद्रधर शर्मा गुलेरी)"
+          },
+          {
+            "id": "12-humanities-002-15",
+            "chapterNo": 15,
+            "title": "अंतरा भाग-2, गद्य 3: संवदिया (फणीश्वरनाथ 'रेणु')"
+          },
+          {
+            "id": "12-humanities-002-16",
+            "chapterNo": 16,
+            "title": "अंतरा भाग-2, गद्य 4: गांधी, नेहरू और यास्सेर अराफ़ात (भीष्म साहनी)"
+          },
+          {
+            "id": "12-humanities-002-17",
+            "chapterNo": 17,
+            "title": "अंतरा भाग-2, गद्य 5: शेर, पहचान, चार हाथ, साझा (असगर वजाहत)"
+          },
+          {
+            "id": "12-humanities-002-18",
+            "chapterNo": 18,
+            "title": "अंतरा भाग-2, गद्य 6: जहाँ कोई वापसी नहीं (निर्मल वर्मा)"
+          },
+          {
+            "id": "12-humanities-002-19",
+            "chapterNo": 19,
+            "title": "अंतरा भाग-2, गद्य 7: दूसरा देवदास (ममता कालिया)"
+          },
+          {
+            "id": "12-humanities-002-20",
+            "chapterNo": 20,
+            "title": "अंतरा भाग-2, गद्य 8: कुटज (हजारी प्रसाद द्विवेदी)"
+          },
+          {
+            "id": "12-humanities-002-21",
+            "chapterNo": 21,
+            "title": "अंतराल भाग-2, पाठ 1: सूरदास की झोंपड़ी (प्रेमचंद)"
+          },
+          {
+            "id": "12-humanities-002-22",
+            "chapterNo": 22,
+            "title": "अंतराल भाग-2, पाठ 2: बिस्कोहर की माटी (विश्वनाथ त्रिपाठी)"
+          },
+          {
+            "id": "12-humanities-002-23",
+            "chapterNo": 23,
+            "title": "अंतराल भाग-2, पाठ 3: अपना मालवा — खाऊ-उजाड़ू सभ्यता में (प्रभाष जोशी)"
+          }
+        ]
+      },
+      {
+        "code": "048",
+        "name": "Physical Education",
+        "accentColor": "#8c9169",
+        "chapters": [
+          {
+            "id": "12-humanities-048-01",
+            "chapterNo": 1,
+            "title": "Management of Sporting Events"
+          },
+          {
+            "id": "12-humanities-048-02",
+            "chapterNo": 2,
+            "title": "Children and Women in Sports"
+          },
+          {
+            "id": "12-humanities-048-03",
+            "chapterNo": 3,
+            "title": "Yoga as Preventive Measure for Lifestyle Disease"
+          },
+          {
+            "id": "12-humanities-048-04",
+            "chapterNo": 4,
+            "title": "Physical Education and Sports for CWSN"
+          },
+          {
+            "id": "12-humanities-048-05",
+            "chapterNo": 5,
+            "title": "Sports and Nutrition"
+          },
+          {
+            "id": "12-humanities-048-06",
+            "chapterNo": 6,
+            "title": "Test and Measurement in Sports"
+          },
+          {
+            "id": "12-humanities-048-07",
+            "chapterNo": 7,
+            "title": "Physiology and Injuries in Sports"
+          },
+          {
+            "id": "12-humanities-048-08",
+            "chapterNo": 8,
+            "title": "Biomechanics and Sports"
+          },
+          {
+            "id": "12-humanities-048-09",
+            "chapterNo": 9,
+            "title": "Psychology and Sports"
+          },
+          {
+            "id": "12-humanities-048-10",
+            "chapterNo": 10,
+            "title": "Training in Sports"
           }
         ]
       }

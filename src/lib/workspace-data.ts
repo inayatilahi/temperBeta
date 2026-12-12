@@ -26,14 +26,19 @@ export interface WorkspaceSnapshot {
   accentByCode: Record<string, string>;
 }
 
-export async function loadLiveWorkspace(): Promise<WorkspaceSnapshot | null> {
+export type LiveWorkspaceResult =
+  | { status: "unauthenticated" }
+  | { status: "needs_setup" }
+  | { status: "ready"; snapshot: WorkspaceSnapshot };
+
+export async function loadLiveWorkspaceState(): Promise<LiveWorkspaceResult> {
   const supabase = await createServerSupabaseClient();
-  if (!supabase) return null;
+  if (!supabase) return { status: "unauthenticated" };
 
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return null;
+  if (!user) return { status: "unauthenticated" };
 
   const { data: profileData } = await supabase
     .from("profiles")
@@ -42,7 +47,7 @@ export async function loadLiveWorkspace(): Promise<WorkspaceSnapshot | null> {
     .maybeSingle();
 
   if (!profileData || !profileData.setup_done) {
-    return null;
+    return { status: "needs_setup" };
   }
 
   const profile = profileData as UserProfile;
@@ -120,22 +125,30 @@ export async function loadLiveWorkspace(): Promise<WorkspaceSnapshot | null> {
         );
 
   return {
-    mode: "live",
-    profile: {
-      ...profile,
-      enabled_widgets: (profile.enabled_widgets?.length
-        ? profile.enabled_widgets
-        : DEFAULT_ENABLED_WIDGETS) as WidgetId[],
+    status: "ready",
+    snapshot: {
+      mode: "live",
+      profile: {
+        ...profile,
+        enabled_widgets: (profile.enabled_widgets?.length
+          ? profile.enabled_widgets
+          : DEFAULT_ENABLED_WIDGETS) as WidgetId[],
+      },
+      chapters,
+      progress: (progressRes.data ?? []) as UserProgressRow[],
+      sittings: (sittingsRes.data ?? []) as ExamSitting[],
+      examPapers: (papersRes.data ?? []) as ExamPaper[],
+      pdfs: (pdfsRes.data ?? []) as UserPdf[],
+      todos: (todosRes.data ?? []) as TodoItem[],
+      scores: (scoresRes.data ?? []) as TestScore[],
+      accentByCode,
     },
-    chapters,
-    progress: (progressRes.data ?? []) as UserProgressRow[],
-    sittings: (sittingsRes.data ?? []) as ExamSitting[],
-    examPapers: (papersRes.data ?? []) as ExamPaper[],
-    pdfs: (pdfsRes.data ?? []) as UserPdf[],
-    todos: (todosRes.data ?? []) as TodoItem[],
-    scores: (scoresRes.data ?? []) as TestScore[],
-    accentByCode,
   };
+}
+
+export async function loadLiveWorkspace(): Promise<WorkspaceSnapshot | null> {
+  const result = await loadLiveWorkspaceState();
+  return result.status === "ready" ? result.snapshot : null;
 }
 
 export function buildSandboxWorkspace(): WorkspaceSnapshot {

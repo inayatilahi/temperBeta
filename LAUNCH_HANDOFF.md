@@ -11,7 +11,7 @@ Follow these 5 steps once to launch publicly at **$0 cost** using your **GitHub 
 2. Click **New Project**, name it `temper`, choose **Mumbai (ap-south-1)** (best latency for India), set a strong database password, and wait ~2 minutes for provisioning.
 3. Open **SQL Editor** in the left sidebar → click **New Query**.
 4. Open `supabase/SETUP_ALL.sql` from this project folder, copy its entire contents, paste into SQL Editor, and click **Run**.
-   - This creates all 9 tables, turns on Row Level Security (`RLS`) on every user table, creates the `user-pdfs` (private) and `exam-papers` (public) storage buckets, and seeds all **624 CBSE Class 9–12 chapters**.
+   - This creates all 9 tables, turns on Row Level Security (`RLS`) on every user table, creates the `user-pdfs` (private) and `exam-papers` (public) storage buckets, and seeds all **853 verified Delhi DoE & CBSE 2026–27 Class 9–12 chapters**.
 5. Go to **Project Settings → API** and copy:
    - **Project URL** (`NEXT_PUBLIC_SUPABASE_URL`)
    - **anon public key** (`NEXT_PUBLIC_SUPABASE_ANON_KEY`)

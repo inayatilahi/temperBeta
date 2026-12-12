@@ -10,6 +10,10 @@ import {
 } from "react";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { getNextSyllabusStatus } from "@/components/ui/StatusPill";
+import {
+  getSubjectChaptersForSelection,
+  getTrackSubjects,
+} from "@/lib/cbse-catalog";
 import type {
   ExamPaper,
   ExamSitting,
@@ -534,10 +538,67 @@ export function WorkspaceProvider({
     setProfile((p) => ({ ...p, ...patch }));
   }, []);
 
+  const effectiveStream =
+    profile.class_code === "9" || profile.class_code === "10"
+      ? "general"
+      : (profile.stream ?? "science");
+
+  const resolvedChapters = useMemo(() => {
+    const sameTrackAsInitial =
+      profile.class_code === initial.profile.class_code &&
+      profile.stream === initial.profile.stream &&
+      profile.selected_subjects.join(",") ===
+        initial.profile.selected_subjects.join(",");
+
+    if (initial.mode === "live" && sameTrackAsInitial) {
+      return initial.chapters;
+    }
+
+    return getSubjectChaptersForSelection(
+      profile.class_code,
+      effectiveStream,
+      profile.selected_subjects
+    );
+  }, [
+    effectiveStream,
+    initial.chapters,
+    initial.mode,
+    initial.profile.class_code,
+    initial.profile.selected_subjects,
+    initial.profile.stream,
+    profile.class_code,
+    profile.selected_subjects,
+    profile.stream,
+  ]);
+
+  const resolvedAccents = useMemo(() => {
+    const sameTrackAsInitial =
+      profile.class_code === initial.profile.class_code &&
+      profile.stream === initial.profile.stream;
+
+    if (initial.mode === "live" && sameTrackAsInitial) {
+      return initial.accentByCode;
+    }
+
+    const map: Record<string, string> = {};
+    for (const subject of getTrackSubjects(profile.class_code, effectiveStream)) {
+      map[subject.code] = subject.accentColor;
+    }
+    return map;
+  }, [
+    effectiveStream,
+    initial.accentByCode,
+    initial.mode,
+    initial.profile.class_code,
+    initial.profile.stream,
+    profile.class_code,
+    profile.stream,
+  ]);
+
   const value: WorkspaceContextValue = {
     mode: initial.mode,
     profile,
-    chapters: initial.chapters,
+    chapters: resolvedChapters,
     statusMap,
     linkedPdfMap,
     sittings,
@@ -545,7 +606,7 @@ export function WorkspaceProvider({
     pdfs,
     todos,
     scores,
-    accentByCode: initial.accentByCode,
+    accentByCode: resolvedAccents,
     errorBanner,
     clearError,
     cycleChapterStatus,
