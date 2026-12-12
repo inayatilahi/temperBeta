@@ -6,11 +6,14 @@ import { HairlineCard } from "@/components/ui/HairlineCard";
 import { useWorkspace } from "@/components/layout/WorkspaceContext";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { getTrackSubjects } from "@/lib/cbse-catalog";
+import { clearAllLocalCache } from "@/lib/indexeddb-cache";
+import { STORAGE_BUCKETS } from "@/lib/storage";
 import type { ClassCode, StreamCode } from "@/lib/types";
 
 export function SettingsView() {
   const router = useRouter();
-  const { mode, profile, updateProfileLocal } = useWorkspace();
+  const { mode, profile, pdfs, removePdfRecord, updateProfileLocal } =
+    useWorkspace();
 
   const [fullName, setFullName] = useState(profile.full_name);
   const [classCode, setClassCode] = useState<ClassCode>(
@@ -24,6 +27,8 @@ export function SettingsView() {
   );
   const [termLabel, setTermLabel] = useState(profile.term_label);
   const [saving, setSaving] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [clearing, setClearing] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
   const effectiveStream: StreamCode =
@@ -118,6 +123,73 @@ export function SettingsView() {
     if (supabase) await supabase.auth.signOut();
     router.push("/login");
     router.refresh();
+  }
+
+  async function handleClearAllData() {
+    setStatusMsg(null);
+    if (mode === "sandbox") {
+      await clearAllLocalCache();
+      for (const p of pdfs) {
+        removePdfRecord(p.id);
+      }
+      setConfirmClear(false);
+      setStatusMsg("Local sandbox browser cache cleared.");
+      router.push("/demo");
+      router.refresh();
+      return;
+    }
+
+    const supabase = createBrowserSupabaseClient();
+    if (!supabase) return;
+
+    setClearing(true);
+    try {
+      const storagePaths = pdfs.map((p) => p.storage_path);
+      if (storagePaths.length > 0) {
+        const { error: storageErr } = await supabase.storage
+          .from(STORAGE_BUCKETS.userPdfs)
+          .remove(storagePaths);
+        if (storageErr) throw storageErr;
+      }
+
+      const cleanupResults = await Promise.all([
+        supabase.from("pdf_chunks").delete().eq("user_id", profile.id),
+        supabase.from("user_progress").delete().eq("user_id", profile.id),
+        supabase.from("exam_sittings").delete().eq("user_id", profile.id),
+        supabase.from("todos").delete().eq("user_id", profile.id),
+        supabase.from("test_scores").delete().eq("user_id", profile.id),
+      ]);
+      for (const res of cleanupResults) {
+        if (res.error) throw res.error;
+      }
+
+      const { error: pdfErr } = await supabase
+        .from("user_pdfs")
+        .delete()
+        .eq("user_id", profile.id);
+      if (pdfErr) throw pdfErr;
+
+      const { error: profileErr } = await supabase
+        .from("profiles")
+        .update({
+          class_code: null,
+          stream: null,
+          selected_subjects: [],
+          setup_done: false,
+        })
+        .eq("id", profile.id);
+      if (profileErr) throw profileErr;
+
+      await clearAllLocalCache();
+      await supabase.auth.signOut();
+      router.push("/login");
+      router.refresh();
+    } catch (err) {
+      setStatusMsg(
+        err instanceof Error ? err.message : "Could not clear study data."
+      );
+      setClearing(false);
+    }
   }
 
   return (
@@ -264,6 +336,50 @@ export function SettingsView() {
             </button>
           </div>
         </form>
+      </HairlineCard>
+
+      <HairlineCard className="p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#c96a4b]">
+              DATA &amp; PRIVACY RESET
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-[#a89f91]">
+              {mode === "sandbox"
+                ? "Clear locally uploaded sandbox PDFs and indexed chunks stored in your browser."
+                : "Permanently wipe your uploaded PDFs, search index, progress, exam dates, to-dos, and test scores, and reset onboarding."}
+            </p>
+          </div>
+
+          {!confirmClear ? (
+            <button
+              type="button"
+              onClick={() => setConfirmClear(true)}
+              className="shrink-0 rounded-full border border-[#c96a4b]/45 bg-[#c96a4b]/10 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#e8a48e] transition-colors hover:border-[#c96a4b] hover:bg-[#c96a4b]/20"
+            >
+              {mode === "sandbox" ? "Clear Sandbox Cache" : "Clear All Study Data"}
+            </button>
+          ) : (
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={clearing}
+                onClick={() => setConfirmClear(false)}
+                className="glass-btn-ghost rounded-full border px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#c2b9aa]"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={clearing}
+                onClick={handleClearAllData}
+                className="rounded-full border border-[#c96a4b] bg-[#c96a4b]/85 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#161412] disabled:opacity-60"
+              >
+                {clearing ? "Clearing..." : "Confirm Wipe"}
+              </button>
+            </div>
+          )}
+        </div>
       </HairlineCard>
     </div>
   );

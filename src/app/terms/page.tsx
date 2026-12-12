@@ -18,9 +18,10 @@ export default function TermsPage() {
       <HairlineCard className="mt-8 space-y-5 p-7 text-sm leading-relaxed text-[#beb6a8]">
         <h1 className="font-serif text-3xl text-[#f0eae0]">Terms of Service</h1>
         <p>
-          Temper v1.0 is provided free of charge for CBSE and Delhi DoE
+          Temper Public Beta is provided free of charge for CBSE and Delhi DoE
           students to organize their syllabus, practice sample question papers,
-          and search their personal study PDFs.
+          and search their personal study PDFs. Because this is a Beta release,
+          features and curated sample paper catalogs may evolve over time.
         </p>
         <p>
           You are responsible for ensuring you have the right to upload any PDF

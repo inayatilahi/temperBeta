@@ -9,7 +9,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
     <section className="mx-auto max-w-5xl px-5 pb-10 pt-14 sm:px-8 sm:pt-20">
       <div className="paper-reveal max-w-2xl">
         <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8a8276]">
-          CBSE CLASS 9–12 · ALL STREAMS
+          CBSE &amp; DELHI DoE · CLASS 9–12 · PUBLIC BETA
         </p>
 
         <h1 className="mt-4 font-serif text-4xl leading-[1.06] tracking-tight text-[#f0eae0] sm:text-6xl">

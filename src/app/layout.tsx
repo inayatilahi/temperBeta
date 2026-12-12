@@ -26,11 +26,11 @@ const ibmMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "temper. — CBSE & Delhi DoE Study Almanac",
+    default: "temper. (Beta) — CBSE & Delhi DoE Study Almanac",
     template: "%s · temper.",
   },
   description:
-    "Track your CBSE Class 9–12 syllabus honestly, practice Delhi DoE sample papers, store your study PDFs, and search notes with grounded N-gram citations.",
+    "Public Beta: track your CBSE & Delhi DoE Class 9–12 syllabus honestly, practice sample papers, store your study PDFs, and search notes with grounded N-gram citations.",
 };
 
 export const viewport: Viewport = {

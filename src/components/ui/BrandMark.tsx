@@ -3,10 +3,11 @@ import Link from "next/link";
 interface BrandMarkProps {
   href?: string;
   subtitle?: string;
+  showBeta?: boolean;
 }
 
 /** Signature Study Almanac [t] temper. emblem in frosted Liquid Glass finish. */
-export function BrandMark({ href = "/", subtitle }: BrandMarkProps) {
+export function BrandMark({ href = "/", subtitle, showBeta = true }: BrandMarkProps) {
   return (
     <Link
       href={href}
@@ -19,8 +20,15 @@ export function BrandMark({ href = "/", subtitle }: BrandMarkProps) {
         t
       </span>
       <span className="flex flex-col">
-        <span className="font-serif text-xl leading-none tracking-tight text-[#f0eae0]">
-          temper.
+        <span className="inline-flex items-center gap-2">
+          <span className="font-serif text-xl leading-none tracking-tight text-[#f0eae0]">
+            temper.
+          </span>
+          {showBeta ? (
+            <span className="rounded-md border border-[#c89b54]/35 bg-[#c89b54]/12 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#e0b872]">
+              BETA
+            </span>
+          ) : null}
         </span>
         {subtitle ? (
           <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8a8276]">

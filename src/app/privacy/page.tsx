@@ -34,9 +34,13 @@ export default function PrivacyPage() {
           PDFs to third-party LLM training endpoints.
         </p>
         <p>
-          You can permanently delete uploaded PDFs (which also deletes their
-          indexed text chunks) or delete your account at any time inside Account
-          Settings.
+          You can permanently delete uploaded PDFs (along with their indexed
+          text chunks) at any time in Library, or clear all stored study data
+          (syllabus progress, exam dates, to-dos, test scores, PDFs, and local
+          browser cache) inside Account Settings. Because Temper is currently in
+          Public Beta, your authentication email record remains in Supabase Auth
+          until full self-serve account deletion is added (after wiping data,
+          simply log out).
         </p>
       </HairlineCard>
     </main>

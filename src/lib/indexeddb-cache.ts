@@ -110,3 +110,18 @@ export async function getSandboxChunks(
     return [];
   }
 }
+
+export async function clearAllLocalCache(): Promise<void> {
+  try {
+    const db = await openDb();
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction([STORE_BLOBS, STORE_CHUNKS], "readwrite");
+      tx.objectStore(STORE_BLOBS).clear();
+      tx.objectStore(STORE_CHUNKS).clear();
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  } catch {
+    // Graceful no-op
+  }
+}

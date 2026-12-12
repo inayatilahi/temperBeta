@@ -184,6 +184,12 @@ body {
   border-color: rgba(201, 106, 75, 0.75);
 }
 
+.glass-input option,
+select.glass-input option {
+  background-color: #1a1815;
+  color: #f0eae0;
+}
+
 /* Hatched progress track matching the Study Almanac reference */
 .hatched-track {
   background-color: var(--track-empty);
