@@ -2,9 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { getTrackSubjects } from "@/lib/cbse-catalog";
-import { DEFAULT_ENABLED_WIDGETS } from "@/components/widgets/widget-registry";
+import { getErrorMessage } from "@/lib/errors";
 import type { ClassCode, StreamCode } from "@/lib/types";
 import { HairlineCard } from "@/components/ui/HairlineCard";
 import { BrandMark } from "@/components/ui/BrandMark";
@@ -13,6 +12,7 @@ interface SetupWizardProps {
   userId: string;
   initialName: string;
   supabaseReady: boolean;
+  initialError?: string | null;
 }
 
 const CLASS_OPTIONS: { code: ClassCode; label: string; note: string }[] = [
@@ -35,9 +35,9 @@ function defaultExamDate(): string {
 }
 
 export function SetupWizard({
-  userId,
   initialName,
   supabaseReady,
+  initialError = null,
 }: SetupWizardProps) {
   const router = useRouter();
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -53,7 +53,7 @@ export function SetupWizard({
   const [examDate, setExamDate] = useState(defaultExamDate);
   const [termLabel, setTermLabel] = useState("2026-27");
   const [saving, setSaving] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(initialError);
 
   const effectiveStream: StreamCode =
     classCode === "9" || classCode === "10" ? "general" : stream;
@@ -97,54 +97,36 @@ export function SetupWizard({
       return;
     }
 
-    const supabase = createBrowserSupabaseClient();
-    if (!supabase) {
-      setErrorMsg("Supabase client unavailable.");
-      return;
-    }
-
     setSaving(true);
     try {
-      const { error: profileErr } = await supabase.from("profiles").upsert(
-        {
-          id: userId,
-          full_name: fullName.trim(),
-          class_code: classCode,
+      const response = await fetch("/api/onboarding", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: fullName.trim(),
+          classCode,
           stream: effectiveStream,
-          selected_subjects: selectedSubjects,
-          term_label: termLabel.trim() || "2026-27",
-          enabled_widgets: DEFAULT_ENABLED_WIDGETS,
-          setup_done: true,
-        },
-        { onConflict: "id" }
-      );
-      if (profileErr) throw profileErr;
+          selectedSubjects,
+          examTitle: examTitle.trim() || "Next Major Examination",
+          examDate,
+          termLabel: termLabel.trim() || "2026-27",
+        }),
+      });
 
-      // Avoid duplicate primary sitting if user retries Step 3
-      const { data: existingSittings } = await supabase
-        .from("exam_sittings")
-        .select("id")
-        .eq("user_id", userId)
-        .limit(1);
+      const payload = (await response.json().catch(() => null)) as
+        | { error?: string; ok?: boolean }
+        | null;
 
-      if (!existingSittings || existingSittings.length === 0) {
-        const { error: sittingErr } = await supabase
-          .from("exam_sittings")
-          .insert({
-            user_id: userId,
-            title: examTitle.trim() || "Next Major Examination",
-            exam_date: examDate,
-            is_primary: true,
-          });
-        if (sittingErr) throw sittingErr;
+      if (!response.ok || !payload?.ok) {
+        throw new Error(
+          payload?.error || `Failed to save onboarding setup (HTTP ${response.status}).`
+        );
       }
 
       router.push("/app");
       router.refresh();
     } catch (err) {
-      setErrorMsg(
-        err instanceof Error ? err.message : "Failed to save onboarding setup."
-      );
+      setErrorMsg(getErrorMessage(err, "Failed to save onboarding setup."));
     } finally {
       setSaving(false);
     }

@@ -48,19 +48,23 @@ create trigger trg_profiles_updated_at
 
 alter table public.profiles enable row level security;
 
+drop policy if exists "profiles_select_own" on public.profiles;
 create policy "profiles_select_own"
   on public.profiles for select
   using (auth.uid() = id);
 
+drop policy if exists "profiles_insert_own" on public.profiles;
 create policy "profiles_insert_own"
   on public.profiles for insert
   with check (auth.uid() = id);
 
+drop policy if exists "profiles_update_own" on public.profiles;
 create policy "profiles_update_own"
   on public.profiles for update
   using (auth.uid() = id)
   with check (auth.uid() = id);
 
+drop policy if exists "profiles_delete_own" on public.profiles;
 create policy "profiles_delete_own"
   on public.profiles for delete
   using (auth.uid() = id);
@@ -105,6 +109,7 @@ create index if not exists idx_syllabus_class_stream
 
 alter table public.syllabus_chapters enable row level security;
 
+drop policy if exists "syllabus_chapters_public_read" on public.syllabus_chapters;
 create policy "syllabus_chapters_public_read"
   on public.syllabus_chapters for select
   to anon, authenticated
@@ -132,19 +137,23 @@ create index if not exists idx_user_pdfs_user_created
 
 alter table public.user_pdfs enable row level security;
 
+drop policy if exists "user_pdfs_select_own" on public.user_pdfs;
 create policy "user_pdfs_select_own"
   on public.user_pdfs for select
   using (auth.uid() = user_id);
 
+drop policy if exists "user_pdfs_insert_own" on public.user_pdfs;
 create policy "user_pdfs_insert_own"
   on public.user_pdfs for insert
   with check (auth.uid() = user_id);
 
+drop policy if exists "user_pdfs_update_own" on public.user_pdfs;
 create policy "user_pdfs_update_own"
   on public.user_pdfs for update
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
+drop policy if exists "user_pdfs_delete_own" on public.user_pdfs;
 create policy "user_pdfs_delete_own"
   on public.user_pdfs for delete
   using (auth.uid() = user_id);
@@ -205,10 +214,12 @@ create trigger trg_user_progress_updated_at
 
 alter table public.user_progress enable row level security;
 
+drop policy if exists "user_progress_select_own" on public.user_progress;
 create policy "user_progress_select_own"
   on public.user_progress for select
   using (auth.uid() = user_id);
 
+drop policy if exists "user_progress_insert_own" on public.user_progress;
 create policy "user_progress_insert_own"
   on public.user_progress for insert
   with check (
@@ -222,6 +233,7 @@ create policy "user_progress_insert_own"
     )
   );
 
+drop policy if exists "user_progress_update_own" on public.user_progress;
 create policy "user_progress_update_own"
   on public.user_progress for update
   using (auth.uid() = user_id)
@@ -236,6 +248,7 @@ create policy "user_progress_update_own"
     )
   );
 
+drop policy if exists "user_progress_delete_own" on public.user_progress;
 create policy "user_progress_delete_own"
   on public.user_progress for delete
   using (auth.uid() = user_id);
@@ -257,10 +270,12 @@ create index if not exists idx_pdf_chunks_user_pdf
 
 alter table public.pdf_chunks enable row level security;
 
+drop policy if exists "pdf_chunks_select_own" on public.pdf_chunks;
 create policy "pdf_chunks_select_own"
   on public.pdf_chunks for select
   using (auth.uid() = user_id);
 
+drop policy if exists "pdf_chunks_insert_own" on public.pdf_chunks;
 create policy "pdf_chunks_insert_own"
   on public.pdf_chunks for insert
   with check (
@@ -271,6 +286,7 @@ create policy "pdf_chunks_insert_own"
     )
   );
 
+drop policy if exists "pdf_chunks_delete_own" on public.pdf_chunks;
 create policy "pdf_chunks_delete_own"
   on public.pdf_chunks for delete
   using (auth.uid() = user_id);
@@ -293,19 +309,23 @@ create index if not exists idx_exam_sittings_user_date
 
 alter table public.exam_sittings enable row level security;
 
+drop policy if exists "exam_sittings_select_own" on public.exam_sittings;
 create policy "exam_sittings_select_own"
   on public.exam_sittings for select
   using (auth.uid() = user_id);
 
+drop policy if exists "exam_sittings_insert_own" on public.exam_sittings;
 create policy "exam_sittings_insert_own"
   on public.exam_sittings for insert
   with check (auth.uid() = user_id);
 
+drop policy if exists "exam_sittings_update_own" on public.exam_sittings;
 create policy "exam_sittings_update_own"
   on public.exam_sittings for update
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
+drop policy if exists "exam_sittings_delete_own" on public.exam_sittings;
 create policy "exam_sittings_delete_own"
   on public.exam_sittings for delete
   using (auth.uid() = user_id);
@@ -336,6 +356,7 @@ create index if not exists idx_exam_papers_filter
 
 alter table public.exam_papers enable row level security;
 
+drop policy if exists "exam_papers_public_read" on public.exam_papers;
 create policy "exam_papers_public_read"
   on public.exam_papers for select
   to anon, authenticated
@@ -366,19 +387,23 @@ create trigger trg_todos_updated_at
 
 alter table public.todos enable row level security;
 
+drop policy if exists "todos_select_own" on public.todos;
 create policy "todos_select_own"
   on public.todos for select
   using (auth.uid() = user_id);
 
+drop policy if exists "todos_insert_own" on public.todos;
 create policy "todos_insert_own"
   on public.todos for insert
   with check (auth.uid() = user_id);
 
+drop policy if exists "todos_update_own" on public.todos;
 create policy "todos_update_own"
   on public.todos for update
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
+drop policy if exists "todos_delete_own" on public.todos;
 create policy "todos_delete_own"
   on public.todos for delete
   using (auth.uid() = user_id);
@@ -403,23 +428,26 @@ create index if not exists idx_test_scores_user_date
 
 alter table public.test_scores enable row level security;
 
+drop policy if exists "test_scores_select_own" on public.test_scores;
 create policy "test_scores_select_own"
   on public.test_scores for select
   using (auth.uid() = user_id);
 
+drop policy if exists "test_scores_insert_own" on public.test_scores;
 create policy "test_scores_insert_own"
   on public.test_scores for insert
   with check (auth.uid() = user_id);
 
+drop policy if exists "test_scores_update_own" on public.test_scores;
 create policy "test_scores_update_own"
   on public.test_scores for update
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
+drop policy if exists "test_scores_delete_own" on public.test_scores;
 create policy "test_scores_delete_own"
   on public.test_scores for delete
   using (auth.uid() = user_id);
-
 
 -- ============================================================================
 -- Temper v1.0 — Supabase Storage Buckets & Folder Access Policies
@@ -497,11 +525,6 @@ create policy "exam_papers_bucket_public_read"
   to anon, authenticated
   using (bucket_id = 'exam-papers');
 
-
--- ============================================================================
--- Temper v1.0 — CBSE Class 9 to 12 (All Streams) Master Syllabus Seed
--- Total chapters seeded: 624
--- Safe to re-run (uses ON CONFLICT DO UPDATE).
 -- ============================================================================
 -- Temper v1.0 — Delhi DoE & CBSE 2026-27 Class 9 to 12 Master Syllabus Seed
 -- Total chapters seeded: 853

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
+import { getErrorMessage } from "@/lib/errors";
 
 export type AuthMode = "login" | "signup" | "forgot" | "reset";
 
@@ -101,9 +102,7 @@ export function AuthForm({ mode, supabaseReady, nextPath = "/app" }: AuthFormPro
         router.refresh();
       }
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Authentication failed.";
-      setErrorMsg(message);
+      setErrorMsg(getErrorMessage(err, "Authentication failed."));
     } finally {
       setLoading(false);
     }

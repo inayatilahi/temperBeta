@@ -7,6 +7,7 @@ import { useWorkspace } from "@/components/layout/WorkspaceContext";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { getTrackSubjects } from "@/lib/cbse-catalog";
 import { clearAllLocalCache } from "@/lib/indexeddb-cache";
+import { getErrorMessage } from "@/lib/errors";
 import { STORAGE_BUCKETS } from "@/lib/storage";
 import type { ClassCode, StreamCode } from "@/lib/types";
 
@@ -185,9 +186,7 @@ export function SettingsView() {
       router.push("/login");
       router.refresh();
     } catch (err) {
-      setStatusMsg(
-        err instanceof Error ? err.message : "Could not clear study data."
-      );
+      setStatusMsg(getErrorMessage(err, "Could not clear study data."));
       setClearing(false);
     }
   }

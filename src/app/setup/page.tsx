@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { getSupabaseEnv } from "@/lib/env";
 import { SetupWizard } from "@/components/onboarding/SetupWizard";
+import { getErrorMessage } from "@/lib/errors";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +28,7 @@ export default async function SetupPage() {
     redirect("/login");
   }
 
-  const { data: profile } = await supabase
+  const { data: profile, error: profileErr } = await supabase
     .from("profiles")
     .select("full_name, setup_done")
     .eq("id", user.id)
@@ -42,11 +43,16 @@ export default async function SetupPage() {
     (user.user_metadata?.name as string | undefined) ??
     "";
 
+  const initialError = profileErr
+    ? `Database check failed (${getErrorMessage(profileErr, "Schema missing")}). Make sure supabase/SETUP_ALL.sql has been executed in Supabase SQL Editor.`
+    : null;
+
   return (
     <SetupWizard
       userId={user.id}
       initialName={profile?.full_name || metaName}
       supabaseReady={true}
+      initialError={initialError}
     />
   );
 }

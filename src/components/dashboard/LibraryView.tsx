@@ -21,6 +21,7 @@ import {
   putSandboxChunks,
 } from "@/lib/indexeddb-cache";
 import { getTrackSubjects } from "@/lib/cbse-catalog";
+import { getErrorMessage } from "@/lib/errors";
 import type { UserPdf } from "@/lib/types";
 
 interface LibraryViewProps {
@@ -123,7 +124,7 @@ export function LibraryView({ basePath = "/app" }: LibraryViewProps) {
         setViewerUrl(resolved.url);
         setViewerSourceLabel(resolved.label);
       } catch (err) {
-        setErrorMsg(err instanceof Error ? err.message : "Could not open PDF.");
+        setErrorMsg(getErrorMessage(err, "Could not open PDF."));
         setViewerPdf(null);
       }
     },
@@ -157,7 +158,7 @@ export function LibraryView({ basePath = "/app" }: LibraryViewProps) {
       })
       .catch((err) => {
         if (!cancelled) {
-          setErrorMsg(err instanceof Error ? err.message : "Could not open PDF.");
+          setErrorMsg(getErrorMessage(err, "Could not open PDF."));
         }
       });
 
@@ -286,7 +287,7 @@ export function LibraryView({ basePath = "/app" }: LibraryViewProps) {
       addPdfRecord(savedPdf);
       setUploadStage(null);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Upload failed.");
+      setErrorMsg(getErrorMessage(err, "Upload failed."));
       setUploadStage(null);
     }
   }
