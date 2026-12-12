@@ -6,7 +6,7 @@ const PROTECTED_PREFIXES = ["/app", "/setup"];
 const AUTH_ROUTES = ["/login", "/signup", "/forgot-password"];
 
 export async function handleSessionProxy(request: NextRequest) {
-  const { url, anonKey, isConfigured } = getSupabaseEnv();
+  const { url, publishableKey, isConfigured } = getSupabaseEnv();
 
   // Before Supabase keys are added locally, allow inspecting routes cleanly.
   if (!isConfigured) {
@@ -15,7 +15,7 @@ export async function handleSessionProxy(request: NextRequest) {
 
   let response = NextResponse.next({ request });
 
-  const supabase = createServerClient(url, anonKey, {
+  const supabase = createServerClient(url, publishableKey, {
     cookies: {
       getAll() {
         return request.cookies.getAll();

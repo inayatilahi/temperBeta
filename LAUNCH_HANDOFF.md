@@ -12,10 +12,10 @@ Follow these 5 steps once to launch publicly at **$0 cost** using your **GitHub 
 3. Open **SQL Editor** in the left sidebar → click **New Query**.
 4. Open `supabase/SETUP_ALL.sql` from this project folder, copy its entire contents, paste into SQL Editor, and click **Run**.
    - This creates all 9 tables, turns on Row Level Security (`RLS`) on every user table, creates the `user-pdfs` (private) and `exam-papers` (public) storage buckets, and seeds all **853 verified Delhi DoE & CBSE 2026–27 Class 9–12 chapters**.
-5. Go to **Project Settings → API** and copy:
-   - **Project URL** (`NEXT_PUBLIC_SUPABASE_URL`)
-   - **anon public key** (`NEXT_PUBLIC_SUPABASE_ANON_KEY`)
-6. Optional (Google Login): In **Authentication → Providers → Google**, toggle on and add your Google OAuth Client ID/Secret when ready. Email/Password login works immediately out of the box!
+5. Go to **Connect** (top bar → **App Frameworks → Next.js**) or **Project Settings → Data API** & **Project Settings → API Keys**, and copy:
+   - **Project URL** (`NEXT_PUBLIC_SUPABASE_URL`, looks like `https://<ref>.supabase.co`)
+   - **Publishable key** (`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, starts with `sb_publishable_...` — `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` also works)
+6. Optional (Google Login): In **Authentication → Sign In / Providers → Google**, toggle on and add your Google OAuth Client ID/Secret when ready. Email/Password login works immediately out of the box!
 
 *(Local test tip: Copy `.env.example` to `.env.local`, paste those 2 values, and run `npm.cmd run dev`.)*
 
@@ -36,8 +36,8 @@ Follow these 5 steps once to launch publicly at **$0 cost** using your **GitHub 
 1. Go to [https://vercel.com](https://vercel.com) and sign in with **GitHub**.
 2. Click **Add New → Project** and import your `temper` repository.
 3. Expand **Environment Variables** and add:
-   - `NEXT_PUBLIC_SUPABASE_URL` = *(your Supabase Project URL)*
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = *(your Supabase anon key)*
+   - `NEXT_PUBLIC_SUPABASE_URL` = *(your Supabase Project URL from Data API / Connect)*
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` = *(your `sb_publishable_...` key)*
    - `NEXT_PUBLIC_SITE_URL` = `https://your-domain.me` *(or your temporary `.vercel.app` URL first)*
 4. Click **Deploy**. In ~1 minute, your app is live on HTTPS.
 

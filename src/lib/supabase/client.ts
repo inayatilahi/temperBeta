@@ -6,10 +6,10 @@ import { getSupabaseEnv } from "@/lib/env";
  * Returns null if environment keys are not configured yet.
  */
 export function createBrowserSupabaseClient() {
-  const { url, anonKey, isConfigured } = getSupabaseEnv();
+  const { url, publishableKey, isConfigured } = getSupabaseEnv();
   if (!isConfigured) {
     return null;
   }
 
-  return createBrowserClient(url, anonKey);
+  return createBrowserClient(url, publishableKey);
 }

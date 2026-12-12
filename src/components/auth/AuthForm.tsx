@@ -30,7 +30,7 @@ export function AuthForm({ mode, supabaseReady, nextPath = "/app" }: AuthFormPro
     const supabase = createBrowserSupabaseClient();
     if (!supabase) {
       setErrorMsg(
-        "Supabase keys are not configured yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local, or try the Interactive Sandbox."
+        "Supabase keys are not configured yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY to .env.local, or try the Interactive Sandbox."
       );
       return;
     }
